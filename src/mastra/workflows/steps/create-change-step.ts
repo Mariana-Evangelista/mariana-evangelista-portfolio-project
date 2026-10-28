@@ -86,6 +86,10 @@ export const createChangeStep = createStep({
 
       You are a technical planner. Given the PageSpec below, produce a minimal, reviewable list of tasks.
 
+      CRITICAL: For every task, you MUST fill the "sectionId" field.
+      - If the task modifies a specific section, use the exact "id" from the PageSpec's content.sections.
+      - If the task is a global setup (like configuring Tailwind or Fonts), use "global".
+
       CRITICAL FORMATTING RULES:
       1. You must group tasks under a markdown heading (##).
       2. Each task must be a markdown checkbox (- [ ]).
@@ -145,7 +149,7 @@ export const createChangeStep = createStep({
          
           `## ${t.title}`,
           "",
-          `- [ ] ${t.id} ${t.description}`,
+          `- [ ] ${t.id} [section:${t.sectionId || "global"}] ${t.description}`,
           "",
           `**Files:** ${t.files.join(", ")}`,
           "",
