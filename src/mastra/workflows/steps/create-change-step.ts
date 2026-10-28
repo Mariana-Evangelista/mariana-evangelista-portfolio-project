@@ -79,44 +79,47 @@ export const createChangeStep = createStep({
     const specPlanner = createSpecPlanner();
 
     const prompt = `
-    Return ONLY valid JSON. No prose, no markdown fences, no explanations.
+      Return ONLY valid JSON. No prose, no markdown fences, no explanations.
 
-    JSON schema:
-    ${JSON.stringify(z.toJSONSchema(specTasksResponseSchema), null, 2)}
+      JSON schema:
+      ${JSON.stringify(z.toJSONSchema(specTasksResponseSchema), null, 2)}
 
-    You are a technical planner. Given the PageSpec below, produce a minimal, reviewable list of tasks.
+      You are a technical planner. Given the PageSpec below, produce a minimal, reviewable list of tasks.
 
-    CRITICAL FORMATTING RULES:
-    1. You must group tasks under a markdown heading (##).
-    2. Each task must be a markdown checkbox (- [ ]).
-    3. The heading MUST be on its own line.
-    4. The checkbox MUST be on the next line, starting with the task ID.
-    5. Do NOT put the heading and the checkbox on the same line.
+      CRITICAL FORMATTING RULES:
+      1. You must group tasks under a markdown heading (##).
+      2. Each task must be a markdown checkbox (- [ ]).
+      3. The heading MUST be on its own line.
+      4. The checkbox MUST be on the next line, starting with the task ID.
+      5. Do NOT put the heading and the checkbox on the same line.
+      6. Do NOT merge the task ID into the heading.
 
-    CORRECT FORMAT EXAMPLE:
-    ## 1. Theme Foundation
-    - [ ] 1.1 Configure Tailwind theme and design tokens
-    - [ ] 1.2 Set up global CSS and fonts
+      CORRECT FORMAT EXAMPLE:
+      ## 1. Theme Foundation
+      - [ ] 1.1 Configure Tailwind theme and design tokens
+      - [ ] 1.2 Set up global CSS and fonts
 
-    ## 2. Hero Section
-    - [ ] 2.1 Implement the Hero component
-    - [ ] 2.2 Add hero decorations and CTA
+      ## 2. Hero Section
+      - [ ] 2.1 Implement the Hero component
+      - [ ] 2.2 Add hero decorations and CTA
 
-    INCORRECT FORMAT (DO NOT DO THIS):
-    ## 1.1 — - [ ] 1.1 Set up design tokens
-    - [ ] Set up design tokens
-      
-    Task:
-    Given a PageSpec JSON, produce a minimal, reviewable list of tasks.
+      INCORRECT FORMAT (DO NOT DO THIS):
+      ## 1.1 — - [ ] 1.1 Set up design tokens
+      - [ ] Set up design tokens
+      ## 1.1 — Configure theme foundation and global typography
+      - [ ] 1.1 Configure theme foundation and global typography
 
-    Rules:
-    - Each task must be small enough to produce one reviewable PR.
-    - Group by vertical slice (hero, social proof, FAQ, form), not by layer.
-    - Do NOT mix theme foundation, hero, form, and SEO in the same task.
+      Task:
+      Given a PageSpec JSON, produce a minimal, reviewable list of tasks.
 
-    PageSpec:
-    ${JSON.stringify(inputData.pageSpec, null, 2)}
-    `.trim();
+      Rules:
+      - Each task must be small enough to produce one reviewable PR.
+      - Group by vertical slice (hero, social proof, FAQ, form), not by layer.
+      - Do NOT mix theme foundation, hero, form, and SEO in the same task.
+
+      PageSpec:
+      ${JSON.stringify(inputData.pageSpec, null, 2)}
+      `.trim();
 
     const response = await specPlanner.generate(prompt);
     const raw = extractJson(response.text);
