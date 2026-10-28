@@ -142,9 +142,10 @@ export const createChangeStep = createStep({
       "",
       ...tasks.map((t) =>
         [
-          `## ${t.id} — ${t.title}`,
+         
+          `## ${t.title}`,
           "",
-          t.description,
+          `- [ ] ${t.id} ${t.description}`,
           "",
           `**Files:** ${t.files.join(", ")}`,
           "",
