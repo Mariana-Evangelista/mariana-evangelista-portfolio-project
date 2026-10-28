@@ -1,77 +1,494 @@
 {
   "$schema": "./page-spec.schema.json",
   "project": {
-    "id": "acme-saas",
-    "name": "ACME SaaS Landing",
-    "language": "en"
+    "id": "mariana-evangelista",
+    "name": "Mariana Evangelista - Portfolio",
+    "language": "en",
+    "baseUrl": "https://mevangelista.com"
   },
   "visualReference": {
-    "imagePath": "tests/fixtures/reference.png",
-    "viewport": { "width": 1440, "height": 1200 },
-    "notes": []
+    "imagePath": "src/assets/reference.png",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "notes": [
+      "Handcrafted editorial style with the precision of a digital product",
+      "Navy canvas as a background; gold guides action, while pale blue ensures readability",
+      "Torn-paper textures, scribbles, and Polaroid-style frames",
+      "Centered layout at 1116px with generous 162px gutters"
+    ]
   },
   "brand": {
     "tokens": {
       "colors": {
-        "brand-primary": "#2563eb",
-        "surface": "#ffffff"
+        "surface-canvas": "#011526",
+        "surface-canvas-muted": "#011526D9",
+        "content-primary": "#DFEFF8",
+        "content-muted": "#DFEFF8C2",
+        "action-primary": "#CC9C33",
+        "action-hover": "#D4A84A",
+        "action-pressed": "#B98C2E",
+        "technology-primary": "#28A2ADDE",
+        "utility-footer-icon": "#828A91"
       },
       "typography": {
-        "font-sans": "Inter, sans-serif"
+        "display": "BBH Bartle, sans-serif",
+        "handwritten": "Delicious Handrawn, cursive",
+        "body": "Josefin Sans, sans-serif",
+        "ui": "Roboto, sans-serif",
+        "mono": "Roboto Mono, monospace"
+      },
+      "radii": {
+        "pill": "999px"
+      },
+      "spacing": {
+        "1": "8px",
+        "2": "16px",
+        "3": "24px",
+        "4": "32px",
+        "5": "48px",
+        "6": "64px",
+        "7": "96px"
+      },
+      "shadows": {
+        "asset": "0 4px 4px #00000040"
       }
     },
-    "fonts": ["Inter"]
+    "fonts": [
+      "BBH Bartle",
+      "Delicious Handrawn",
+      "Josefin Sans",
+      "Roboto",
+      "Roboto Mono"
+    ]
   },
   "content": {
     "sections": [
       {
-        "id": "hero",
-        "type": "hero",
+        "id": "header",
+        "type": "header",
         "order": 0,
         "copy": {
-          "headline": "Build faster",
-          "subheadline": "..."
+          "pt-BR": {
+            "home": "Home",
+            "aboutMe": "Sobre mim",
+            "services": "Serviços",
+            "projects": "Projetos",
+            "contactMe": "Contato",
+            "languageLabel": "Idioma",
+            "cta": "Vamos conversar!"
+          },
+          "en": {
+            "home": "Home",
+            "aboutMe": "About Me",
+            "services": "Services",
+            "projects": "Projects",
+            "contactMe": "Contact Me",
+            "languageLabel": "Language",
+            "cta": "Let's Talk!"
+          }
+        }
+      },
+      {
+        "id": "hero",
+        "type": "hero",
+        "order": 1,
+        "copy": {
+          "pt-BR": {
+            "name": "Mariana Evangelista",
+            "role": "Software Developer | UI/UX Designer",
+            "subtitle": "Construindo soluções únicas que convertem com criatividade.",
+            "supportText": "Eu te ajudo a transformar suas ideias em realidade.",
+            "cta": "Vamos conversar!",
+            "seeMyWork": "Conheça meu trabalho"
+          },
+          "en": {
+            "name": "Mariana Evangelista",
+            "role": "Software Developer | UI/UX Designer",
+            "subtitle": "Building unique solutions that convert with creativity.",
+            "supportText": "I'll help you bring your ideas to life.",
+            "cta": "Let's Talk!",
+            "seeMyWork": "See my work"
+          }
+        }
+      },
+      {
+        "id": "about-me",
+        "type": "about",
+        "order": 2,
+        "copy": {
+          "pt-BR": {
+            "heading": "Sobre mim",
+            "education": "Bacharel em Ciência da Computação (2026).",
+            "experience": "3 anos entregando produtos digitais testados e otimizados usando React, Next.js, TypeScript e Node.js.",
+            "hackathons": "2x campeã do Hack Barão (2023 e 2025), transformando ideias em produtos funcionais mesmo em prazos apertados."
+          },
+          "en": {
+            "heading": "About Me",
+            "education": "Computer Science degree (2026).",
+            "experience": "3 years delivering tested and optimized digital products using React, Next.js, TypeScript, and Node.js.",
+            "hackathons": "2x Hack Barão champion (2023 and 2025), turning ideas into working products on tight deadlines."
+          }
+        }
+      },
+      {
+        "id": "services",
+        "type": "services",
+        "order": 3,
+        "copy": {
+          "pt-BR": {
+            "heading": "Serviços",
+            "item1Title": "Websites",
+            "item1Description": "Construo landing pages, sites corporativos, blogs e lojas online focadas em SEO, performance e conversão. Tudo pensado para ser encontrado no Google e transformar visitas em vendas.",
+            "item2Title": "Design e Redesenho",
+            "item2Description": "Crio interfaces customizadas e intuitivas que se adaptam à sua marca. Seja criando uma nova experiência ou atualizando seu site atual, cada detalhe conecta design e usabilidade.",
+            "item3Title": "Manutenção e otimização",
+            "item3Description": "Seu site está lento, desatualizado ou com problemas no mobile? Encontro e corrijo os problemas, otimizo desempenho e mantenho a segurança em dia, para seus visitantes terem a melhor experiência.",
+            "item4Title": "SASS",
+            "item4Description": "Tiro sua ideia do papel e construo soluções que resolvem problemas reais. Do cadastro ao pagamento, crio uma experiência intuitiva com foco em segurança, performance e escalabilidade.",
+            "numbers": ["1", "2", "3", "4"]
+          },
+          "en": {
+            "heading": "Services",
+            "item1Title": "Websites",
+            "item1Description": "I build landing pages, corporate websites, blogs and online stores focused on SEO, performance and conversion. Everything is designed to be found on Google and to turn visits into sales.",
+            "item2Title": "Design and Redesign",
+            "item2Description": "I create custom, intuitive interfaces that fit your brand. Whether you're building a new experience or refreshing your current site, every detail connects design and usability.",
+            "item3Title": "Maintenance and optimization",
+            "item3Description": "Is your site slow, outdated or broken on mobile? I find and fix the problems, optimize performance and keep security up to date, so your visitors get a better experience.",
+            "item4Title": "SASS",
+            "item4Description": "I take your idea off the paper and build solutions that solve real problems. From signup to payment, I create an intuitive experience with a focus on security, performance and scalability.",
+            "numbers": ["1", "2", "3", "4"]
+          }
+        }
+      },
+      {
+        "id": "projects",
+        "type": "projects",
+        "order": 4,
+        "copy": {
+          "pt-BR": {
+            "heading": "Projetos",
+            "dataSource": "src/data/projects.json",
+            "instruction": "A lista de projetos deve ser iterável. Importe o arquivo JSON especificado em dataSource e renderize os cards usando um .map() no componente Astro. NÃO hardcode os projetos no HTML. Para cada projeto, renderize a imagem (campo 'image') e itere sobre o array 'links', usando o campo 'type' para escolher o ícone correspondente via react-icons.",
+            "cardLayout": {
+              "placeholderTitle": "Título",
+              "placeholderDescription": "Lorem Ipsum é simplesmente texto fictício da indústria de impressão e diagramação.",
+              "imagePlaceholder": "src/assets/projects/project-preview.png"
+            },
+            "expectedJsonStructure": {
+              "pt-BR": [
+                {
+                  "id": "string",
+                  "title": "string",
+                  "description": "string",
+                  "image": "string",
+                  "tags": ["string"],
+                  "links": [{ "type": "string", "url": "string" }]
+                }
+              ],
+              "en": [
+                {
+                  "id": "string",
+                  "title": "string",
+                  "description": "string",
+                  "image": "string",
+                  "tags": ["string"],
+                  "links": [{ "type": "string", "url": "string" }]
+                }
+              ]
+            }
+          },
+          "en": {
+            "heading": "Projects",
+            "dataSource": "src/data/projects.json",
+            "instruction": "The project list must be iterable. Import the JSON file specified in dataSource and render the cards using a .map() in the Astro component. Do NOT hardcode the projects in the HTML. For each project, render the image (field 'image') and iterate over the 'links' array, using the 'type' field to choose the corresponding icon via react-icons.",
+            "cardLayout": {
+              "placeholderTitle": "Title",
+              "placeholderDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+              "imagePlaceholder": "src/assets/projects/project-preview.png"
+            },
+            "expectedJsonStructure": {
+              "pt-BR": [
+                {
+                  "id": "string",
+                  "title": "string",
+                  "description": "string",
+                  "image": "string",
+                  "tags": ["string"],
+                  "links": [{ "type": "string", "url": "string" }]
+                }
+              ],
+              "en": [
+                {
+                  "id": "string",
+                  "title": "string",
+                  "description": "string",
+                  "image": "string",
+                  "tags": ["string"],
+                  "links": [{ "type": "string", "url": "string" }]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "contact-me",
+        "type": "contact",
+        "order": 5,
+        "copy": {
+          "pt-BR": {
+            "heading": "Contato",
+            "supportText": "Um projeto customizado para o seu negócio. Entre em contato hoje e solicite um orçamento gratuito.",
+            "email": "marianadonascimentoevangelista@gmail.com",
+            "phone": "+55 (16) 98833-0890",
+            "github": "https://github.com/Mariana-Evangelista",
+            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/",
+            "cta": "Vamos conversar!"
+          },
+          "en": {
+            "heading": "Contact Me",
+            "supportText": "A custom project built for your business. Get in touch today and request a free quote.",
+            "email": "marianadonascimentoevangelista@gmail.com",
+            "phone": "+55 (16) 98833-0890",
+            "github": "https://github.com/Mariana-Evangelista",
+            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/",
+            "cta": "Let's Talk!"
+          }
+        }
+      },
+      {
+        "id": "footer",
+        "type": "footer",
+        "order": 6,
+        "copy": {
+          "pt-BR": {
+            "name": "Mariana Evangelista",
+            "role": "Software Developer | UI/UX Designer",
+            "home": "Home",
+            "aboutMe": "Sobre mim",
+            "services": "Serviços",
+            "projects": "Projetos",
+            "contactMe": "Contato",
+            "cta": "Vamos conversar!"
+          },
+          "en": {
+            "name": "Mariana Evangelista",
+            "role": "Software Developer | UI/UX Designer",
+            "home": "Home",
+            "aboutMe": "About Me",
+            "services": "Services",
+            "projects": "Projects",
+            "contactMe": "Contact Me",
+            "cta": "Let's Talk!"
+          }
         }
       }
     ]
   },
   "behaviors": [
     {
-      "id": "open-mobile-menu",
+      "id": "language-switch",
       "trigger": "click",
-      "target": "[data-testid='menu-button']",
-      "action": "Open the mobile menu",
-      "expectedResult": "The menu should become visible",
-      "accessibilityAssertion": "The button must have aria-expanded='true'"
+      "target": "#language-toggle",
+      "action": "Toggle language between pt-BR and en",
+      "expectedResult": "All text content updates to the selected language without page reload",
+      "accessibilityAssertion": "The toggle button must have aria-label describing the action and visible focus"
+    },
+    {
+      "id": "mobile-menu",
+      "trigger": "click",
+      "target": "#mobile-menu-button",
+      "action": "Open mobile navigation menu",
+      "expectedResult": "Menu items become visible and the button aria-expanded is set to true",
+      "accessibilityAssertion": "Menu must be navigable by keyboard and close with Escape key"
+    },
+    {
+      "id": "hero-cta-hover",
+      "trigger": "hover",
+      "target": "#hero-cta",
+      "action": "Hover over primary call to action",
+      "expectedResult": "Background color changes to action.hover token (#D4A84A)",
+      "accessibilityAssertion": "Focus state must show a 2px ring with 3px offset"
     }
   ],
   "assets": [
     {
-      "id": "hero-image",
-      "path": "assets/images/hero.png",
+      "id": "header-footer-logo",
+      "path": "src/assets/shared/logo.svg",
+      "type": "icon",
+      "usage": "Logo for header and footer",
+      "alt": "ME Anagram Logo"
+    },
+    {
+      "id": "hero-thought-bubble",
+      "path": "src/assets/hero/thought-bubble.svg",
       "type": "image",
-      "alt": "Product dashboard",
-      "usage": "Main hero image"
+      "usage": "A sketch-style Illustration of a thought bubble with the text 'Hello World! I'm'",
+      "alt": "A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
+    },
+    {
+      "id": "hero-lamp-illustration",
+      "path": "src/assets/hero/lamp.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of a light bulb, to be aligned to the right of the text 'I'll help you bring your ideas to life.'",
+      "alt": "A sketch-style illustration of a light bulb"
+    },
+    {
+      "id": "hero-text-underline",
+      "path": "src/assets/shared/underline.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of an underline, designed to be positioned beneath the text 'I'll help you bring your ideas to life.'",
+      "alt": "A sketch-style illustration of an underline"
+    },
+    {
+      "id": "hero-coffee-illustration",
+      "path": "src/assets/hero/coffee.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of a coffee cup, which should be aligned to the left of the 'Let's Talk!' CTA button.",
+      "alt": "A sketch-style illustration of a coffee cup"
+    },
+    {
+      "id": "hero-about-separator",
+      "path": "src/assets/shared/partition.png",
+      "type": "image",
+      "usage": "Section separator that mimics a torn paper edge."
+    },
+    {
+      "id": "about-photo",
+      "path": "src/assets/aboutme/polaroids-section.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration featuring Polaroids—including a photo of me—designed to be placed on the left side of the 'About Me' section.",
+      "alt": "A sketch-style illustration using Polaroids and a photo of me."
+    },
+    {
+      "id": "about-arrow-illustration",
+      "path": "src/assets/aboutme/left-arrow.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of an arrow pointing to the left, intended to be positioned to the top-left of the 'About Me' title.",
+      "alt": "A sketch-style illustration of an arrow pointing to the left."
+    },
+    {
+      "id": "services-arrow-illustration",
+      "path": "src/assets/services/right-arrow.svg",
+      "type": "image",
+      "usage": "Sketch-style illustration of an arrow pointing to the right, to be positioned to the right of the 'Services' heading",
+      "alt": "A sketch-style illustration of an arrow pointing to the right."
+    },
+    {
+      "id": "services-list-background",
+      "path": "src/assets/services/realistic-paper-bg-services.png",
+      "type": "image",
+      "usage": "Paper-style background to be used in the list of services."
+    },
+    {
+      "id": "projects-left-mockup-illustration",
+      "path": "src/assets/projects/mockup-frame-left.svg",
+      "type": "image",
+      "usage": "Illustration of a mobile mockup in a sketch style, to be placed in the left corner of the Projects section",
+      "alt": "A sketch-style illustration of a mobile mockup"
+    },
+    {
+      "id": "projects-left-assets-illustration",
+      "path": "src/assets/projects/assets-frame-right.svg",
+      "type": "image",
+      "usage": "Sketch-style illustrations of icons and buttons for a mockup, to be placed in the right-hand corner of the Projects section.",
+      "alt": "Sketch-style illustrations of icons and buttons for a mockup"
+    },
+    {
+      "id": "projects-title-underline",
+      "path": "src/assets/shared/underline.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of an underline, designed to be positioned beneath the title 'Projects'",
+      "alt": "A sketch-style illustration of an underline"
+    },
+    {
+      "id": "projects-contact-separator",
+      "path": "src/assets/shared/partition.png",
+      "type": "image",
+      "usage": "Section separator that mimics a torn paper edge."
+    },
+    {
+      "id": "contact-emphasis",
+      "path": "src/assets/contactme/emphasis-bright.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration consisting of two strokes, intended to add emphasis to text, should be positioned to the top left of the title 'Contact Me'.",
+      "alt": "A sketch-style illustration consisting of two strokes, intended to add emphasis to text"
+    },
+    {
+      "id": "contact-phone-illustration",
+      "path": "src/assets/contactme/vintage-phone.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of a vintage telephone ringing; it should be positioned to the right of the contact information.",
+      "alt": "A sketch-style illustration of a vintage telephone ringing"
+    },
+    {
+      "id": "footer-background",
+      "path": "src/assets/footer/realistic-paper-bg-footer.png",
+      "type": "image",
+      "usage": "Paper-style background to be used in the footer section."
     }
   ],
   "libraries": {
-    "allowed": ["astro", "react", "react-dom", "react-icons"],
-    "forbidden": ["jquery"]
+    "allowed": ["astro", "react", "react-dom", "react-icons", "tailwindcss"],
+    "forbidden": ["jquery", "bootstrap"]
   },
   "skills": [
     {
-      "id": "astro-foundations",
-      "path": ".opencode/skills/astro-foundations",
-      "purpose": "Astro foundations",
-      "required": true
+      "id": "building-components",
+      "path": ".opencode/skills/building-components",
+      "purpose": "Use this when creating or reviewing reusable UI components to follow best practices for composition, accessibility, and distribution (based on Vercel’s `components.build` specification)."
+    },
+    {
+      "id": "git-commit",
+      "path": ".opencode/skills/git-commit",
+      "purpose": "Use this when committing code: analyze the diff, group related changes, and write messages following the Conventional Commits standard (type(scope): description)."
+    },
+    {
+      "id": "landing-page-convertion-audit",
+      "path": ".opencode/skills/landing-page-convertion-audit",
+      "purpose": "Use it to audit an existing landing page, sales page, or checkout flow, diagnosing structural and messaging issues that hinder conversions, and receive a list of fixes prioritized by their expected impact."
+    },
+    {
+      "id": "frontend-design",
+      "path": ".opencode/skills/frontend-design",
+      "purpose": "Use this when building pages, components, or visual apps to define an intentional aesthetic direction (typography, color, composition) and deliver functional code that avoids a generic AI-generated look."
+    },
+    {
+      "id": "playwright-cli",
+      "path": ".opencode/skills/playwright-cli",
+      "purpose": "Use this when you need to control a real browser from the terminal (browsing, filling out forms, taking screenshots, extracting data, debugging workflows)—always take a snapshot before referencing any elements."
+    },
+    {
+      "id": "seo-audit",
+      "path": ".opencode/skills/seo-audit",
+      "purpose": "Use this when diagnosing a website's SEO issues—analyzing crawling, indexing, technical aspects, on-page elements, and content—to generate a prioritized plan of fixes."
+    },
+    {
+      "id": "web-design-guidelines",
+      "path": ".opencode/skills/web-design-guidelines",
+      "purpose": "Use this to review UI code against Vercel’s Web Interface Guidelines (covering accessibility, UX, and consistency), fetching the latest rules with each execution and reporting any issues in a `file:line` format."
     }
   ],
   "seo": {
-    "title": "ACME — Build faster",
-    "description": "The platform for teams that want to deliver faster."
+    "title": "Mariana Evangelista - Software Developer | UI/UX Designer",
+    "description": "Software Developer and designer building web apps with React, Next.js, TypeScript and Node.js. Explore my projects and get in touch.",
+    "canonical": "https://mevangelista.com",
+    "keywords": [
+      "Software Developer",
+      "UI/UX Designer",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Portfolio"
+    ],
+    "robots": "index,follow"
   },
   "acceptance": {
     "routes": ["/"],
+    "visualTolerance": 0.1,
     "maxRepairAttempts": 3
   }
 }
