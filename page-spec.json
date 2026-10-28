@@ -170,7 +170,7 @@
         "copy": {
           "pt-BR": {
             "heading": "Projetos",
-            "dataSource": "src/data/projects.json",
+            "dataSource": "src/static-data/projects.json",
             "instruction": "A lista de projetos deve ser iterável. Importe o arquivo JSON especificado em dataSource e renderize os cards usando um .map() no componente Astro. NÃO hardcode os projetos no HTML. Para cada projeto, renderize a imagem (campo 'image') e itere sobre o array 'links', usando o campo 'type' para escolher o ícone correspondente via react-icons.",
             "cardLayout": {
               "placeholderTitle": "Título",
@@ -202,7 +202,7 @@
           },
           "en": {
             "heading": "Projects",
-            "dataSource": "src/data/projects.json",
+            "dataSource": "src/static-data/projects.json",
             "instruction": "The project list must be iterable. Import the JSON file specified in dataSource and render the cards using a .map() in the Astro component. Do NOT hardcode the projects in the HTML. For each project, render the image (field 'image') and iterate over the 'links' array, using the 'type' field to choose the corresponding icon via react-icons.",
             "cardLayout": {
               "placeholderTitle": "Title",
