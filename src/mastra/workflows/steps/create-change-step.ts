@@ -89,7 +89,11 @@ export const createChangeStep = createStep({
     - X.Y is a numbered hierarchy (e.g., 1.1, 1.2, 2.1).
     - Do NOT use headings like "## 1. Setup" followed by plain bullets.
     - The checkbox "- [ ]" is REQUIRED for every task.
-
+    - Example of CORRECT output:
+      - [ ] 1.1 Implement the Header component
+      - [ ] 1.2 Implement the Hero section
+      - [ ] 2.1 Implement the About section
+      
     Task:
     Given a PageSpec JSON, produce a minimal, reviewable list of tasks.
 
