@@ -84,15 +84,27 @@ export const createChangeStep = createStep({
     JSON schema:
     ${JSON.stringify(z.toJSONSchema(specTasksResponseSchema), null, 2)}
 
-    CRITICAL FORMAT RULES for the tasks array:
-    - Each task MUST be a single line in the format: "- [ ] X.Y Description"
-    - X.Y is a numbered hierarchy (e.g., 1.1, 1.2, 2.1).
-    - Do NOT use headings like "## 1. Setup" followed by plain bullets.
-    - The checkbox "- [ ]" is REQUIRED for every task.
-    - Example of CORRECT output:
-      - [ ] 1.1 Implement the Header component
-      - [ ] 1.2 Implement the Hero section
-      - [ ] 2.1 Implement the About section
+    You are a technical planner. Given the PageSpec below, produce a minimal, reviewable list of tasks.
+
+    CRITICAL FORMATTING RULES:
+    1. You must group tasks under a markdown heading (##).
+    2. Each task must be a markdown checkbox (- [ ]).
+    3. The heading MUST be on its own line.
+    4. The checkbox MUST be on the next line, starting with the task ID.
+    5. Do NOT put the heading and the checkbox on the same line.
+
+    CORRECT FORMAT EXAMPLE:
+    ## 1. Theme Foundation
+    - [ ] 1.1 Configure Tailwind theme and design tokens
+    - [ ] 1.2 Set up global CSS and fonts
+
+    ## 2. Hero Section
+    - [ ] 2.1 Implement the Hero component
+    - [ ] 2.2 Add hero decorations and CTA
+
+    INCORRECT FORMAT (DO NOT DO THIS):
+    ## 1.1 — - [ ] 1.1 Set up design tokens
+    - [ ] Set up design tokens
       
     Task:
     Given a PageSpec JSON, produce a minimal, reviewable list of tasks.
