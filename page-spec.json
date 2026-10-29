@@ -10,7 +10,7 @@
     "imagePath": "src/assets/reference.png",
     "viewport": {
       "width": 1440,
-      "height": 900
+      "height": 1024
     },
     "notes": [
       "Handcrafted editorial style with the precision of a digital product",
@@ -69,6 +69,12 @@
         "id": "header",
         "type": "header",
         "order": 0,
+        "boundingBox": {
+          "width": 1440,
+          "height": 90,
+          "x": 0,
+          "y": 90
+        },
         "copy": {
           "pt-BR": {
             "home": "Home",
@@ -94,6 +100,12 @@
         "id": "hero",
         "type": "hero",
         "order": 1,
+        "boundingBox": {
+          "width": 1440,
+          "height": 1169,
+          "x": 90,
+          "y": 1259
+        },
         "copy": {
           "pt-BR": {
             "name": "Mariana Evangelista",
@@ -116,6 +128,12 @@
       {
         "id": "about-me",
         "type": "about",
+        "boundingBox": {
+          "width": 1440,
+          "height": 646,
+          "x": 1259,
+          "y": 1905
+        },
         "order": 2,
         "copy": {
           "pt-BR": {
@@ -136,6 +154,12 @@
         "id": "services",
         "type": "services",
         "order": 3,
+        "boundingBox": {
+          "width": 1440,
+          "height": 765,
+          "x": 1905,
+          "y": 2670
+        },
         "copy": {
           "pt-BR": {
             "heading": "Serviços",
@@ -167,6 +191,12 @@
         "id": "projects",
         "type": "projects",
         "order": 4,
+        "boundingBox": {
+          "width": 1440,
+          "height": 1474,
+          "x": 2670,
+          "y": 4144
+        },
         "copy": {
           "pt-BR": {
             "heading": "Projetos",
@@ -238,6 +268,12 @@
         "id": "contact-me",
         "type": "contact",
         "order": 5,
+        "boundingBox": {
+          "width": 1440,
+          "height": 624,
+          "x": 4144,
+          "y": 4768
+        },
         "copy": {
           "pt-BR": {
             "heading": "Contato",
@@ -263,6 +299,12 @@
         "id": "footer",
         "type": "footer",
         "order": 6,
+        "boundingBox": {
+          "width": 1440,
+          "height": 288,
+          "x": 4768,
+          "y": 5056
+        },
         "copy": {
           "pt-BR": {
             "name": "Mariana Evangelista",
@@ -302,7 +344,7 @@
       "trigger": "click",
       "target": "#mobile-menu-button",
       "action": "Open mobile navigation menu",
-      "expectedResult": "Menu items become visible and the button aria-expanded is set to true",
+      "expectedResult": "Menu items become visible and the button aria-expanded is set to true, the menu must occupy the entire screen without obscuring the header, and it should contain the navigation links and the CTA button. In the header (which remains visible), the logo should be placed at the far left, with the language switcher positioned next to the hamburger menu. ",
       "accessibilityAssertion": "Menu must be navigable by keyboard and close with Escape key"
     },
     {
