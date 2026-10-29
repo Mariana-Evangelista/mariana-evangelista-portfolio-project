@@ -50,33 +50,19 @@ export class TaskRunRepository {
   }
 
   create(run: TaskRun): void {
-    this.db
-      .prepare(
-        `
-      INSERT INTO task_runs (
+    this.db.prepare(`
+      INSERT OR REPLACE INTO task_runs (
         run_id, project_id, change_id, task_id, branch, worktree_path,
         base_ref, commit_sha, pr_number, pr_url, status, attempts,
         created_at, updated_at, last_error
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `,
-      )
-      .run(
-        run.runId,
-        run.projectId,
-        run.changeId,
-        run.taskId,
-        run.branch,
-        run.worktreePath,
-        run.baseRef,
-        run.commitSha ?? null,
-        run.pullRequestNumber ?? null,
-        run.pullRequestUrl ?? null,
-        run.status,
-        run.attempts,
-        run.createdAt,
-        run.updatedAt,
-        run.lastError ?? null,
-      );
+    `).run(
+      run.runId, run.projectId, run.changeId, run.taskId,
+      run.branch, run.worktreePath, run.baseRef,
+      run.commitSha ?? null, run.pullRequestNumber ?? null,
+      run.pullRequestUrl ?? null, run.status, run.attempts,
+      run.createdAt, run.updatedAt, run.lastError ?? null,
+    );
   }
 
   updateStatus(
