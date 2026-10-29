@@ -3,19 +3,21 @@
  * Keeping them in one module prevents the canonical URL and social metadata
  * from drifting apart as the landing page evolves.
  */
+
+
 export const site = {
-  name: "ACME",
-  title: "ACME — Build faster",
-  description: "The platform for teams that want to deliver faster.",
-  url: "https://acme.dev",
+  name: "",
+  title: "",
+  description: "",
+  url: "http://testurl.com",
   locale: "en_US",
   language: "en",
   robots: "index,follow",
   keywords: [] as string[],
-  themeColor: "#011526",
+  themeColor: "",
   ogImage: {
-    path: "/assets/images/hero.png",
-    alt: "The ACME product dashboard",
+    path: "",
+    alt: "",
     width: 1200,
     height: 800,
     type: "image/png",
