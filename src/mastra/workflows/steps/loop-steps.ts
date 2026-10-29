@@ -1,10 +1,6 @@
 import { createStep } from "@mastra/core/workflows";
 import { z } from "zod";
 import { visualTreeSchema } from "../../agents/visual-analyzer";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-
-const execFileAsync = promisify(execFile);
 
 export const initLoopStep = createStep({
   id: "init-loop",
@@ -14,9 +10,6 @@ export const initLoopStep = createStep({
     projectId: z.string(),
     changeId: z.string(),
     taskId: z.string(),
-    taskTitle: z.string(),      
-    taskDescription: z.string(), 
-    sectionId: z.string(),    
     worktreePath: z.string(),
     branch: z.string(),
     baseRef: z.string(),
@@ -28,9 +21,6 @@ export const initLoopStep = createStep({
     projectId: z.string(),
     changeId: z.string(),
     taskId: z.string(),
-    taskTitle: z.string(),      
-    taskDescription: z.string(), 
-    sectionId: z.string(),   
     worktreePath: z.string(),
     branch: z.string(),
     baseRef: z.string(),
@@ -53,6 +43,7 @@ export const FinalGateSchema = z.object({
   title: z.string(),
   body: z.string(),
   pageSpec: z.any(),
+  gateError: z.string().optional(),
 });
 
 
@@ -65,9 +56,6 @@ export const finalCheckStep = createStep({
     projectId: z.string(),
     changeId: z.string(),
     taskId: z.string(),
-    taskTitle: z.string(),      
-    taskDescription: z.string(), 
-    sectionId: z.string(), 
     worktreePath: z.string(),
     branch: z.string(),
     baseRef: z.string(),
@@ -78,58 +66,26 @@ export const finalCheckStep = createStep({
   }),
   outputSchema: FinalGateSchema,
   execute: async ({ inputData }) => {
+    let title = `feat(${inputData.projectId}): ${inputData.taskId}`;
+    let body = `Change: ${inputData.changeId}\nTask: ${inputData.taskId}`;
+
     if (inputData.gateError) {
-    console.warn("🚨 [final-check] Self-healing failed. Starting automatic cleanup...");
+    console.warn("🚨 [final-check] Gates failed. The worktree will be kept, and a fix PR will be opened.");
 
-    try {
-      await execFileAsync(
-        "git",
-        ["worktree", "remove", "--force", inputData.worktreePath],
-        {
-          cwd: process.cwd(),
-        }
-      );
-
-      console.warn(`  ✅ Worktree removed: ${inputData.worktreePath}`);
-    } catch (err) {
-      console.warn(
-        `  ⚠️ Failed to remove worktree: ${(err as Error).message}`
-      );
+    title = `⚠️ [GATES FAILED] ${title}`;
+    body += `\n\n### 🚨 Errors detected in Quality Gates:\n\`\`\`\n${inputData.gateError}\n\`\`\`\n\n*The code has been committed to the worktree. Please review the errors above and perform a merge or a manual commit.*`;
     }
 
-    try {
-      await execFileAsync(
-        "git",
-        ["branch", "-D", inputData.branch],
-        {
-          cwd: process.cwd(),
-        }
-      );
-
-      console.warn(`  ✅ Branch removed: ${inputData.branch}`);
-    } catch (err) {
-      console.warn(
-        `  ⚠️ Failed to remove branch: ${(err as Error).message}`
-      );
-    }
-
-    await execFileAsync("git", ["worktree", "prune"], {
-      cwd: process.cwd(),
-    }).catch(() => {});
-
-    throw new Error(
-      `Task failed after ${inputData.attempts} attempts. Last error:\n${inputData.gateError}`
-    );
-      }
 
     return {
       runId: inputData.runId,
       worktreePath: inputData.worktreePath,
       branch: inputData.branch,
       baseBranch: inputData.baseRef.replace(/^origin\//, ""),
-      title: `feat(${inputData.projectId}): ${inputData.taskId}`,
-      body: `Change: ${inputData.changeId}\nTask: ${inputData.taskId}`,
+      title: title,
+      body: body,
       pageSpec: inputData.pageSpec,
+      gateError: inputData.gateError,
     };
   },
 });
