@@ -69,7 +69,7 @@ export const parseTasksStep = createStep({
           projectId: inputData.projectId,
           changeId: inputData.changeId,
           taskId: idPart ? `task-${idPart.replace(/\./g, "-")}` : `task-${tasks.length + 1}`,
-          taskTitle: currentTitle || "General Tasks",
+          taskTitle: currentGroupTitle || "General Tasks",
           taskDescription: descPart.trim(),
           sectionId: sectionId || "global", 
         });
