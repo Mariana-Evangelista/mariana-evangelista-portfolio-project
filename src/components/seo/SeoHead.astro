@@ -48,13 +48,12 @@ const jsonLd = structuredData.map((entry) =>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-  rel="stylesheet"
-/>
-<link rel="preload" as="image" href={site.ogImage.path} fetchpriority="high" />
+<!-- Brand typefaces are self-hosted and declared in src/styles/global.css -->
+{
+  image && (
+    <link rel="preload" as="image" href={image} fetchpriority="high" />
+  )
+}
 
 <meta name="theme-color" content={site.themeColor} />
 <meta name="color-scheme" content="dark" />
