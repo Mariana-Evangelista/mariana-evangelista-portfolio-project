@@ -45,7 +45,7 @@ export const parseTasksStep = createStep({
       sectionId: string
     }[] = [];
 
-    let currentTitle = "";
+    let currentGroupTitle = "";
 
     for (const line of lines) {
       
