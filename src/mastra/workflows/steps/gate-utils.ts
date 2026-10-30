@@ -6,6 +6,10 @@ import type { PageSpec } from "../../../engine/schemas";
 
 type ScanViolation = { file: string; rule: string; line: number; snippet: string };
 
+// Compiled from raw strings so this scanner never matches its own source.
+const STYLE_TAG_PATTERN = new RegExp(String.raw`<\s*style\b`, "i");
+const INLINE_STYLE_PATTERN = new RegExp(String.raw`\sstyle\s*=\s*["']`, "i");
+
 export async function scanCode(worktreePath: string, allowedLibraries: string[]): Promise<ScanViolation[]> {
   const violations: ScanViolation[] = [];
 
@@ -22,7 +26,7 @@ export async function scanCode(worktreePath: string, allowedLibraries: string[])
     lines.forEach((line, index) => {
       const lineNumber = index + 1;
 
-      if (/<style\b/i.test(line)) {
+      if (STYLE_TAG_PATTERN.test(line)) {
         violations.push({
           file: file.replace(worktreePath, "").replace(/^[\\/]/, ""),
           rule: "no-style-tag",
@@ -31,7 +35,7 @@ export async function scanCode(worktreePath: string, allowedLibraries: string[])
         });
       }
 
-      if (/ style\s*=\s*["']/i.test(line)) {
+      if (INLINE_STYLE_PATTERN.test(line)) {
         violations.push({
           file: file.replace(worktreePath, "").replace(/^[\\/]/, ""),
           rule: "no-inline-style",
@@ -74,13 +78,19 @@ export async function scanSeo(worktreePath: string, pageSpec: PageSpec): Promise
   try {
     html = await readFile(htmlPath, "utf-8");
   } catch {
-    violations.push({
-      file: "dist/index.html",
-      rule: "seo-html-missing",
-      line: 0,
-      snippet: "HTML file not found. The build may have failed.",
-    });
-    return violations;
+    // Adapter-based builds (e.g. @astrojs/node) emit prerendered routes under
+    // dist/client, so fall back to that location before reporting a failure.
+    try {
+      html = await readFile(join(worktreePath, "dist", "client", "index.html"), "utf-8");
+    } catch {
+      violations.push({
+        file: "dist/index.html",
+        rule: "seo-html-missing",
+        line: 0,
+        snippet: "HTML file not found. The build may have failed.",
+      });
+      return violations;
+    }
   }
 
   const $ = cheerio.load(html);

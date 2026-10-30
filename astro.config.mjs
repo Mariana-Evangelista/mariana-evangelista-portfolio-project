@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 
-import node from '@astrojs/node';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -17,9 +16,10 @@ const hoistedNodeModules = resolve(
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: node({
-    mode: 'standalone'
-  }),
+  // The portfolio is fully prerendered: this keeps the emitted HTML at
+  // `dist/index.html` (instead of the adapter-specific `dist/client/` layout)
+  // and ships zero server runtime.
+  output: 'static',
 
   integrations: [react()],
 

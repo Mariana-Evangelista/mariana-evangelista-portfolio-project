@@ -30,7 +30,10 @@ const {
   type = "website",
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const canonicalUrl =
+  Astro.url.pathname === "/"
+    ? site.url
+    : new URL(Astro.url.pathname, site.url).href;
 const imageUrl = absoluteUrl(image);
 
 // Escape "<" so untrusted JSON-LD values cannot close the script element.
@@ -48,13 +51,12 @@ const jsonLd = structuredData.map((entry) =>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-  rel="stylesheet"
-/>
-<link rel="preload" as="image" href={site.ogImage.path} fetchpriority="high" />
+<!-- Brand typefaces are self-hosted and declared in src/styles/global.css -->
+{
+  image && (
+    <link rel="preload" as="image" href={image} fetchpriority="high" />
+  )
+}
 
 <meta name="theme-color" content={site.themeColor} />
 <meta name="color-scheme" content="dark" />
@@ -65,16 +67,28 @@ const jsonLd = structuredData.map((entry) =>
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
-<meta property="og:image" content={imageUrl} />
-<meta property="og:image:type" content={site.ogImage.type} />
-<meta property="og:image:width" content={String(site.ogImage.width)} />
-<meta property="og:image:height" content={String(site.ogImage.height)} />
-<meta property="og:image:alt" content={imageAlt} />
+{
+  image && (
+    <>
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:type" content={site.ogImage.type} />
+      <meta property="og:image:width" content={String(site.ogImage.width)} />
+      <meta property="og:image:height" content={String(site.ogImage.height)} />
+      <meta property="og:image:alt" content={imageAlt} />
+    </>
+  )
+}
 
 <meta name="twitter:card" content={site.twitterCard} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={imageUrl} />
-<meta name="twitter:image:alt" content={imageAlt} />
+{
+  image && (
+    <>
+      <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={imageAlt} />
+    </>
+  )
+}
 
 {jsonLd.map((data) => <script type="application/ld+json" set:html={data} />)}
