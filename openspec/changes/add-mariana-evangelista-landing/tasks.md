@@ -1,0 +1,169 @@
+# Tasks for add-mariana-evangelista-landing
+
+## Scaffold project, fonts, and design tokens
+
+- [ ] 1.1 [section:global] Set up the Astro + Tailwind foundation: configure the navy/gold/pale-blue color tokens, spacing scale, pill radius, asset shadow, and the five brand fonts (BBH Bartle, Delicious Handrawn, Josefin Sans, Roboto, Roboto Mono) as Tailwind theme extensions, then expose them via a global stylesheet and a base layout that imports it.
+
+**Files:** tailwind.config.mjs, src/styles/global.css, src/layouts/BaseLayout.astro, src/pages/index.astro, package.json
+
+**Acceptance:**
+- Tailwind theme exposes every brand token (surface-canvas, content-primary, action-primary/hover/pressed, technology-primary, utility-footer-icon) as usable classes
+- All five fonts load and are mapped to display/handwritten/body/ui/mono font families
+- BaseLayout renders a navy surface-canvas canvas with no unstyled flash
+- No <style> tags or inline style attributes are introduced
+
+## Build header navigation and desktop layout
+
+- [ ] 2.1 [section:header] Implement the fixed header at the 1116px centered content width: ME anagram logo on the far left, nav links (Home, About Me, Services, Projects, Contact Me) in the center, and the gold pill CTA plus language switcher on the right. Wire copy from the header section for both locales.
+
+**Files:** src/components/Header.astro, src/components/ui/CtaButton.astro, src/assets/shared/logo.svg, src/pages/index.astro
+
+**Acceptance:**
+- Header matches the reference at 1440px wide with logo left, links centered, CTA right
+- Logo renders from src/assets/shared/logo.svg with the provided alt text
+- CTA uses the action-primary pill token and is keyboard focusable
+- Header markup includes the #language-toggle hook for the switcher
+
+## Implement language switching behavior
+
+- [ ] 2.2 [section:header] Add a client-side language toggle that swaps all section copy between pt-BR and en without a page reload, driven by a shared locale store and per-section copy objects rather than duplicated markup.
+
+**Files:** src/components/LanguageToggle.tsx, src/i18n/copy.ts, src/i18n/store.ts, src/components/Header.astro
+
+**Acceptance:**
+- Clicking #language-toggle updates every section's text without a reload
+- Toggle has an aria-label describing the action and a visible focus ring
+- Copy for both locales comes from the PageSpec copy objects, not hardcoded strings
+- No forbidden libraries (jquery, bootstrap) are added
+
+## Build mobile menu overlay
+
+- [ ] 3.1 [section:header] Implement the hamburger menu that opens a full-screen navigation overlay containing all nav links and the CTA. The header stays visible above the overlay with the logo far left and the language switcher beside the hamburger button.
+
+**Files:** src/components/MobileMenu.tsx, src/components/Header.astro
+
+**Acceptance:**
+- Clicking #mobile-menu-button sets aria-expanded=true and shows a full-screen menu
+- Header remains visible and not obscured by the overlay
+- Menu contains all nav links plus the CTA and is fully keyboard navigable with a visible focus order
+- Escape closes the menu and returns focus to the trigger
+
+## Build hero composition and CTAs
+
+- [ ] 4.1 [section:hero] Implement the hero vertical slice: thought bubble with "Hello World! I'm", the name in BBH Bartle display type, role line, subtitle, supporting text with underline, and the primary "Let's Talk!" CTA paired with the secondary "See my work" link.
+
+**Files:** src/components/Hero.astro, src/components/ui/CtaButton.astro
+
+**Acceptance:**
+- Hero renders name, role, subtitle, support text, and both CTAs from hero copy for the active locale
+- #hero-cta is present and styled with action-primary
+- CTA hover changes background to #D4A84A and focus shows a 2px ring with 3px offset
+- Layout is centered at 1116px with 162px gutters at 1440px
+
+## Place hero illustrations and separator
+
+- [ ] 4.2 [section:hero] Position the hero decorative assets: thought bubble above the name, lamp to the right of the support text, underline beneath the supporting text, and coffee cup to the left of the CTA. Add the torn-paper separator between hero and about.
+
+**Files:** src/components/Hero.astro, src/components/ui/SectionDivider.astro, src/assets/hero/thought-bubble.svg, src/assets/hero/lamp.svg, src/assets/hero/coffee.svg, src/assets/shared/underline.svg, src/assets/shared/partition.png
+
+**Acceptance:**
+- All four hero illustrations render with correct alt text from the assets spec
+- Decorations use the asset shadow token and do not overlap text at 1440px
+- Torn-paper separator spans full width between hero and about sections
+- Decorative images are aria-hidden where they duplicate adjacent text
+
+## Build About Me section
+
+- [ ] 5.1 [section:about-me] Implement the About Me slice with the polaroid illustration on the left, the left-pointing arrow above the heading, and the education, experience, and hackathons copy on the right.
+
+**Files:** src/components/AboutMe.astro, src/assets/aboutme/polaroids-section.svg, src/assets/aboutme/left-arrow.svg
+
+**Acceptance:**
+- Polaroid SVG sits on the left and arrow renders top-left of the heading
+- Education, experience, and hackathon text come from about-me copy in the active locale
+- Section aligns to the 1116px content column
+- Images include the specified alt text
+
+## Build Services list
+
+- [ ] 6.1 [section:services] Implement the Services slice: heading with the right-pointing arrow, and a numbered paper-textured list of the four services (Websites, Design and Redesign, Maintenance and optimization, SASS) using the services background asset.
+
+**Files:** src/components/Services.astro, src/components/ui/ServiceItem.astro, src/assets/services/right-arrow.svg, src/assets/services/realistic-paper-bg-services.png
+
+**Acceptance:**
+- All four services render title, description, and number from services copy for the active locale
+- Both arrows and paper background render without stretching or tiling artifacts
+- List stack is readable against the paper texture using content-primary text
+- Layout stays within the 1116px column with consistent spacing tokens
+
+## Create projects data and iterate project cards
+
+- [ ] 7.1 [section:projects] Create src/static-data/projects.json following the expected structure for pt-BR and en, then build the Projects section that imports it and renders cards with a .map(). Each card shows image, title, description, tags, and per-link icons chosen by the link type via react-icons.
+
+**Files:** src/static-data/projects.json, src/components/Projects.astro, src/components/ui/ProjectCard.astro, src/assets/projects/project-preview.png
+
+**Acceptance:**
+- projects.json matches the expected structure with id, title, description, image, tags, and links for both locales
+- Projects.astro imports the JSON and renders cards with .map(); no project is hardcoded in the markup
+- Each card renders its image and one icon per link selected from the link.type via react-icons
+- Card grid uses the placeholder preview asset when an image is missing
+
+## Add projects decorations and separator
+
+- [ ] 7.2 [section:projects] Place the mobile mockup illustration in the left corner, the assets-frame illustration in the right corner, the underline beneath the Projects title, and the torn-paper separator between projects and contact.
+
+**Files:** src/components/Projects.astro, src/components/ui/SectionDivider.astro, src/assets/projects/mockup-frame-left.svg, src/assets/projects/assets-frame-right.svg, src/assets/shared/underline.svg, src/assets/shared/partition.png
+
+**Acceptance:**
+- Both corner illustrations are positioned without overlapping project cards at 1440px
+- Underline sits beneath the Projects heading
+- Torn-paper separator spans full width between projects and contact
+- Decorative assets carry alt text or aria-hidden as appropriate
+
+## Build Contact section
+
+- [ ] 8.1 [section:contact-me] Implement the Contact slice with the emphasis strokes above the heading, the support text, email/phone links, GitHub and LinkedIn links, and the "Let's Talk!" CTA, with the vintage phone illustration on the right.
+
+**Files:** src/components/ContactMe.astro, src/assets/contactme/emphasis-bright.svg, src/assets/contactme/vintage-phone.svg
+
+**Acceptance:**
+- Email uses a mailto: link and phone uses a tel: link with the exact values from the spec
+- GitHub and LinkedIn render as external links with rel="noopener noreferrer"
+- Vintage phone illustration renders to the right of the contact information
+- All text switches with the active locale
+
+## Build footer
+
+- [ ] 9.1 [section:footer] Implement the footer with the paper-textured background, logo, name, role, nav links mirroring the header, and the CTA button in the muted footer-icon styling.
+
+**Files:** src/components/Footer.astro, src/assets/footer/realistic-paper-bg-footer.png, src/assets/shared/logo.svg
+
+**Acceptance:**
+- Footer renders name, role, all five nav links, and the CTA from footer copy for the active locale
+- Paper background asset covers the footer without distortion
+- Footer icon color uses the utility-footer-icon token
+- Footer links are keyboard accessible with visible focus
+
+## Add SEO metadata and final page assembly
+
+- [ ] 10.1 [section:global] Wire the page-level SEO head (title, description, canonical https://mevangelista.com, keywords, robots index,follow, Open Graph) and assemble all section components in order on the single route so the page matches the reference top to bottom.
+
+**Files:** src/layouts/BaseLayout.astro, src/pages/index.astro
+
+**Acceptance:**
+- Page title, meta description, canonical, keywords, and robots tags match the spec exactly
+- Sections render in order: header, hero, about-me, services, projects, contact-me, footer
+- Root route / builds and serves without errors
+- Single H1 exists on the page and heading order is sequential
+
+## Responsive and accessibility pass
+
+- [ ] 10.2 [section:global] Verify the page across mobile, tablet, and desktop with Playwright screenshots at 1440px and mobile widths, then fix layout, contrast, focus, and keyboard issues found against the Web Interface Guidelines.
+
+**Files:** src/styles/global.css, src/components/Header.astro, src/components/Hero.astro, src/components/Projects.astro, src/components/ContactMe.astro
+
+**Acceptance:**
+- No horizontal overflow at 375px, 768px, or 1440px
+- All interactive elements have visible focus states and accessible names
+- Visual output matches the reference within the 0.1 tolerance at 1440px
+- No accessibility violations reported by the web-design-guidelines review
