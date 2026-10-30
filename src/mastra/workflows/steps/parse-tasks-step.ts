@@ -49,14 +49,16 @@ export const parseTasksStep = createStep({
 
     for (const line of lines) {
       
-      const groupMatch = line.match(/^##\s+(\d+)\.\s+(.+)$/);
+      const trimmed = line.trim();
+      
+     
+      const groupMatch = trimmed.match(/^##\s+(\d+\.)\s+(?!- \[)/);
       if (groupMatch) {
-        currentTitle = groupMatch[2].trim();
+        currentGroupTitle = trimmed.replace(/^##\s+/, "").trim();
         continue;
       }
 
-     
-      const taskMatch = line.match(/^[-*]\s+\[\s*\]\s+(?:(\d+(?:\.\d+)*)[\s—–-]+)?(?:\[section:([^\]]+)\]\s+)?(.+)$/);
+      const taskMatch = trimmed.match(/^[-*]\s+\[\s*\]\s+(?:(\d+(?:\.\d+)*)[\s—–-]+)?(?:\[section:([^\]]+)\]\s+)?(.+)$/);
       if (taskMatch) {
         const idPart = taskMatch[1];      
         const sectionId = taskMatch[2];   
