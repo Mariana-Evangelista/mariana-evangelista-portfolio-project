@@ -7,6 +7,7 @@
  * through the default slot so pages stay focused on their content.
  */
 import BaseLayout from "./BaseLayout.astro";
+import { site } from "../config/site";
 
 interface Props {
   title?: string;
@@ -45,6 +46,12 @@ const {
     
 
     <main id="main" class="flex-1">
+      <!--
+        The document keeps a single, always-present top-level heading while the
+        page is still just a scaffold. The hero section replaces it with the
+        visible headline once that slice lands.
+      -->
+      <h1 class="sr-only">{site.title}</h1>
       <slot />
     </main>
 
