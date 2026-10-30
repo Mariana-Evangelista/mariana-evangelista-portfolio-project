@@ -2,7 +2,7 @@
 
 ## Scaffold project, fonts, and design tokens
 
-- [ ] 1.1 [section:global] Set up the Astro + Tailwind foundation: configure the navy/gold/pale-blue color tokens, spacing scale, pill radius, asset shadow, and the five brand fonts (BBH Bartle, Delicious Handrawn, Josefin Sans, Roboto, Roboto Mono) as Tailwind theme extensions, then expose them via a global stylesheet and a base layout that imports it.
+- [x] 1.1 [section:global] Set up the Astro + Tailwind foundation: configure the navy/gold/pale-blue color tokens, spacing scale, pill radius, asset shadow, and the five brand fonts (BBH Bartle, Delicious Handrawn, Josefin Sans, Roboto, Roboto Mono) as Tailwind theme extensions, then expose them via a global stylesheet and a base layout that imports it.
 
 **Files:** tailwind.config.mjs, src/styles/global.css, src/layouts/BaseLayout.astro, src/pages/index.astro, package.json
 
