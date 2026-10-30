@@ -4,20 +4,29 @@
  * from drifting apart as the landing page evolves.
  */
 
+const keywords: string[] = [
+  "Software Developer",
+  "UI/UX Designer",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Portfolio",
+];
 
 export const site = {
-  name: "",
-  title: "",
-  description: "",
-  url: "http://testurl.com",
+  name: "Mariana Evangelista",
+  title: "Mariana Evangelista - Software Developer | UI/UX Designer",
+  description:
+    "Software Developer and designer building web apps with React, Next.js, TypeScript and Node.js. Explore my projects and get in touch.",
+  url: "https://mevangelista.com",
   locale: "en_US",
   language: "en",
   robots: "index,follow",
-  keywords: [] as string[],
-  themeColor: "",
+  keywords,
+  themeColor: "#011526",
   ogImage: {
     path: "",
-    alt: "",
+    alt: "Mariana Evangelista - Software Developer | UI/UX Designer",
     width: 1200,
     height: 800,
     type: "image/png",
