@@ -84,7 +84,6 @@
   --spacing-5: 48px;
   --spacing-6: 64px;
   --spacing-7: 96px;
-  --spacing-8: 128px;
 
   /* The only brand radius: fully rounded pills */
   --radius-pill: 999px;
@@ -103,6 +102,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Prevent a white flash on overscroll before the canvas paints */
+    background-color: var(--color-surface-canvas);
   }
 
   body {
