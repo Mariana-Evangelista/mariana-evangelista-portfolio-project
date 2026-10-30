@@ -1,0 +1,340 @@
+---
+/**
+ * Fixed site header.
+ *
+ * Lays out on the 1116px centered content column: the ME anagram logo on the
+ * far left, the primary navigation centered on the page, and the language
+ * switcher plus gold pill CTA on the right. Below the `lg` breakpoint the nav
+ * collapses into the hamburger overlay while the language switcher moves next
+ * to the hamburger, keeping the header visible above the overlay.
+ *
+ * Copy for both locales comes from `src/i18n/header.ts`. The rendered text is
+ * the default locale; the other locale travels in data attributes and the
+ * inline script swaps text without a reload, updating <html lang> as it goes.
+ */
+import { FiGlobe, FiMenu, FiX } from "react-icons/fi";
+
+import CtaButton from "./ui/CtaButton.astro";
+import logo from "../assets/shared/logo.svg";
+import { defaultLocale, headerCopy, headerNav } from "../i18n/header";
+
+const copy = headerCopy[defaultLocale];
+const altCopy = headerCopy["pt-BR"];
+
+const languageCode = defaultLocale === "pt-BR" ? "PT" : "EN";
+const languageToggleLabel = `${copy.languageLabel}: ${copy.languageToggleLabel}`;
+const languageToggleLabelAlt = `${altCopy.languageLabel}: ${altCopy.languageToggleLabel}`;
+
+const navLinkClass =
+  "font-body text-[18px] leading-none text-content-muted transition-colors duration-200 hover:text-content-primary xl:text-[20px]";
+const mobileNavLinkClass =
+  "block py-3 font-body text-[28px] leading-tight text-content-primary transition-colors duration-200 hover:text-action-primary";
+---
+
+<header id="header" class="fixed inset-x-0 top-0 z-50 h-[90px] bg-surface-canvas">
+  <div
+    class="mx-auto grid h-full w-full max-w-page grid-cols-[1fr_auto] items-center px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr] xl:px-0"
+  >
+    <a
+      href="#hero"
+      class="inline-flex shrink-0 items-center justify-self-start rounded-pill"
+    >
+      <img
+        src={logo.src}
+        alt="ME Anagram Logo"
+        width={logo.width}
+        height={logo.height}
+        class="h-[66px] w-[66px]"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+
+    <nav
+      aria-label={copy.primaryNavLabel}
+      data-i18n-aria-en={copy.primaryNavLabel}
+      data-i18n-aria-pt-br={altCopy.primaryNavLabel}
+      class="hidden items-center justify-self-center gap-4 lg:flex xl:gap-5"
+    >
+      {
+        headerNav.map((item) => (
+          <a
+            href={item.href}
+            data-i18n-en={copy[item.key]}
+            data-i18n-pt-br={altCopy[item.key]}
+            class={navLinkClass}
+          >
+            {copy[item.key]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center justify-self-end gap-2 lg:gap-4">
+      <button
+        id="language-toggle"
+        type="button"
+        aria-label={languageToggleLabel}
+        data-i18n-aria-en={languageToggleLabel}
+        data-i18n-aria-pt-br={languageToggleLabelAlt}
+        class="inline-flex items-center gap-[6px] rounded-pill px-1 py-2 text-content-muted transition-colors duration-200 hover:text-content-primary lg:px-2"
+      >
+        <FiGlobe aria-hidden="true" className="size-[16px]" />
+        <span
+          data-language-code
+          class="font-ui text-[13px] font-medium leading-none tracking-[0.14em]"
+        >
+          {languageCode}
+        </span>
+      </button>
+
+      <div class="hidden lg:block">
+        <CtaButton href="#contact-me" id="header-cta">
+          <span data-i18n-en={copy.cta} data-i18n-pt-br={altCopy.cta}>
+            {copy.cta}
+          </span>
+        </CtaButton>
+      </div>
+
+      <button
+        id="mobile-menu-button"
+        type="button"
+        aria-label={copy.openMenuLabel}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-open-menu-en={copy.openMenuLabel}
+        data-open-menu-pt-br={altCopy.openMenuLabel}
+        data-close-menu-en={copy.closeMenuLabel}
+        data-close-menu-pt-br={altCopy.closeMenuLabel}
+        class="inline-flex h-[44px] w-[44px] items-center justify-center rounded-pill text-content-primary transition-colors duration-200 hover:text-action-primary lg:hidden"
+      >
+        <FiMenu
+          data-menu-icon="open"
+          aria-hidden="true"
+          className="size-[22px]"
+        />
+        <FiX
+          data-menu-icon="close"
+          aria-hidden="true"
+          className="hidden size-[22px]"
+        />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="fixed inset-x-0 top-[90px] bottom-0 z-40 overflow-y-auto bg-surface-canvas lg:hidden"
+  >
+    <nav
+      aria-label={copy.primaryNavLabel}
+      data-i18n-aria-en={copy.primaryNavLabel}
+      data-i18n-aria-pt-br={altCopy.primaryNavLabel}
+      class="flex min-h-full flex-col px-4 pt-6 pb-7"
+    >
+      <ul class="flex flex-col">
+        {
+          headerNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                data-i18n-en={copy[item.key]}
+                data-i18n-pt-br={altCopy[item.key]}
+                class={mobileNavLinkClass}
+              >
+                {copy[item.key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <CtaButton
+        href="#contact-me"
+        id="mobile-menu-cta"
+        size="lg"
+        class="mt-auto w-full"
+      >
+        <span data-i18n-en={copy.cta} data-i18n-pt-br={altCopy.cta}>
+          {copy.cta}
+        </span>
+      </CtaButton>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import type { Locale } from "../i18n/header";
+
+  const STORAGE_KEY = "mariana-locale";
+  const DESKTOP_QUERY = "(min-width: 1024px)";
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const root = document.documentElement;
+  const languageToggle =
+    document.querySelector<HTMLButtonElement>("#language-toggle");
+  const languageCode = document.querySelector<HTMLElement>(
+    "[data-language-code]",
+  );
+  const menuButton =
+    document.querySelector<HTMLButtonElement>("#mobile-menu-button");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+
+  let currentLocale: Locale = "en";
+
+  const isLocale = (value: string | null): value is Locale =>
+    value === "en" || value === "pt-BR";
+
+  const readStoredLocale = (): Locale | null => {
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      return isLocale(stored) ? stored : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const storeLocale = (locale: Locale) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, locale);
+    } catch {
+      // Private browsing or a blocked storage partition: the toggle still works.
+    }
+  };
+
+  /** Swap every string the header owns, plus any section that opts in later. */
+  const translate = (locale: Locale) => {
+    currentLocale = locale;
+    root.lang = locale;
+    root.dataset.locale = locale;
+
+    document.querySelectorAll<HTMLElement>("[data-i18n-en]").forEach((el) => {
+      const value =
+        locale === "pt-BR" ? el.dataset.i18nPtBr : el.dataset.i18nEn;
+      if (value) el.textContent = value;
+    });
+
+    document
+      .querySelectorAll<HTMLElement>("[data-i18n-aria-en]")
+      .forEach((el) => {
+        const value =
+          locale === "pt-BR"
+            ? el.dataset.i18nAriaPtBr
+            : el.dataset.i18nAriaEn;
+        if (value) el.setAttribute("aria-label", value);
+      });
+
+    if (languageCode) {
+      languageCode.textContent = locale === "pt-BR" ? "PT" : "EN";
+    }
+
+    syncMenuButtonLabel();
+  };
+
+  const setLanguage = (locale: Locale) => {
+    if (locale === currentLocale) return;
+    translate(locale);
+    storeLocale(locale);
+    document.dispatchEvent(
+      new CustomEvent<{ locale: Locale }>("localechange", {
+        detail: { locale },
+      }),
+    );
+  };
+
+  const isMenuOpen = () => Boolean(menu && !menu.hidden);
+
+  function syncMenuButtonLabel() {
+    if (!menuButton) return;
+
+    const ptBR = currentLocale === "pt-BR";
+    const labels = isMenuOpen()
+      ? {
+          en: menuButton.dataset.closeMenuEn,
+          pt: menuButton.dataset.closeMenuPtBr,
+        }
+      : {
+          en: menuButton.dataset.openMenuEn,
+          pt: menuButton.dataset.openMenuPtBr,
+        };
+
+    const label = ptBR ? labels.pt : labels.en;
+    if (label) menuButton.setAttribute("aria-label", label);
+  }
+
+  const getMenuFocusables = (): HTMLElement[] =>
+    menu ? Array.from(menu.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
+
+  const setMenuOpen = (
+    open: boolean,
+    { restoreFocus = false }: { restoreFocus?: boolean } = {},
+  ) => {
+    if (!menu || !menuButton) return;
+
+    menu.hidden = !open;
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.dataset.state = open ? "open" : "closed";
+    root.classList.toggle("overflow-hidden", open);
+
+    document.querySelectorAll<SVGElement>("[data-menu-icon]").forEach((icon) => {
+      const closesMenu = icon.dataset.menuIcon === "close";
+      icon.classList.toggle("hidden", open !== closesMenu);
+    });
+
+    syncMenuButtonLabel();
+
+    if (open) {
+      getMenuFocusables()[0]?.focus();
+    } else if (restoreFocus) {
+      menuButton.focus();
+    }
+  };
+
+  languageToggle?.addEventListener("click", () => {
+    setLanguage(currentLocale === "en" ? "pt-BR" : "en");
+  });
+
+  menuButton?.addEventListener("click", () => {
+    setMenuOpen(!isMenuOpen());
+  });
+
+  menu?.querySelectorAll<HTMLElement>("[data-mobile-nav-link]").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!isMenuOpen()) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setMenuOpen(false, { restoreFocus: true });
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusable = getMenuFocusables();
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window
+    .matchMedia(DESKTOP_QUERY)
+    .addEventListener("change", (event) => {
+      if (event.matches) setMenuOpen(false);
+    });
+
+  translate(readStoredLocale() ?? "en");
+</script>

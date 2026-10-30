@@ -1,0 +1,34 @@
+---
+/**
+ * Primary call to action: a gold pill on the navy canvas.
+ *
+ * Shared by the header, the mobile overlay, the hero, and the contact block so
+ * every primary action keeps the same action-primary/hover/pressed behaviour.
+ * Focus styling comes from the global `:focus-visible` rule (2px ring, 3px
+ * offset), so the button stays keyboard-visible without local overrides.
+ */
+interface Props {
+  href: string;
+  id?: string;
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { href, id, size = "md", class: className } = Astro.props;
+
+const sizes = {
+  md: "h-[38px] px-[22px] text-[14px]",
+  lg: "h-[48px] px-[28px] text-[15px]",
+};
+
+const styles = [
+  "inline-flex items-center justify-center gap-2 rounded-pill",
+  "bg-action-primary font-ui font-bold leading-none text-surface-canvas",
+  "transition-colors duration-200 hover:bg-action-hover active:bg-action-pressed",
+  sizes[size],
+];
+---
+
+<a id={id} href={href} class:list={[styles, className]}>
+  <slot />
+</a>

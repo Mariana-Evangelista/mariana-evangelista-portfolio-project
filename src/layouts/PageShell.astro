@@ -7,6 +7,7 @@
  * through the default slot so pages stay focused on their content.
  */
 import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
 import { site } from "../config/site";
 
 interface Props {
@@ -43,9 +44,9 @@ const {
   type={type}
 >
   <div data-testid="page-shell" class="flex min-h-screen flex-col">
-    
+    <Header />
 
-    <main id="main" class="flex-1">
+    <main id="main" class="flex-1 pt-[90px]">
       <!--
         The document keeps a single, always-present top-level heading while the
         page is still just a scaffold. The hero section replaces it with the
@@ -55,6 +56,5 @@ const {
       <slot />
     </main>
 
-    
   </div>
 </BaseLayout>
