@@ -34,12 +34,12 @@ async function main() {
   const run = await workflow.createRun({ runId });
 
   try {
-    const result = await run.resume({
-      step: "open-pr",
+     const result = await run.resume({
+      step: "task-workflow", 
       forEachIndex: taskIndex,
       resumeData: {
         decision: "approve",
-        comment: "LGTM! Code validated.",
+        comment: "LGTM! Merged.",
       },
     });
 
