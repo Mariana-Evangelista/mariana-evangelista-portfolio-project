@@ -48,7 +48,7 @@
 /* ---------------------------------------------------------------------------
    Design tokens
    Every value below is a Tailwind theme extension: it generates utilities such
-   as bg-surface-canvas, text-content-muted, font-display, rounded-pill,
+   as bg-surface-canvas, text-content-muted, font-display,
    shadow-asset and max-w-page.
    --------------------------------------------------------------------------- */
 @theme {
@@ -85,14 +85,8 @@
   --spacing-6: 64px;
   --spacing-7: 96px;
 
-  /* The only brand radius: fully rounded pills */
-  --radius-pill: 999px;
-
   /* Lift applied to floating assets (Polaroids, mockups) */
   --shadow-asset: 0 4px 4px #00000040;
-
-  /* Centered 1116px content column with 162px gutters at 1440px */
-  --container-page: 1116px;
 }
 
 /* ---------------------------------------------------------------------------

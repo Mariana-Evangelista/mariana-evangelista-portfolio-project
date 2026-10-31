@@ -41,9 +41,9 @@ test("design tokens are exposed as Tailwind utilities", async ({ page }) => {
       surface,
       bodyBackground: bodyStyles.backgroundColor,
       bodyFont: bodyStyles.fontFamily,
-      radius: stylesFor("rounded-pill").borderRadius,
+      radius: stylesFor("rounded-full").borderRadius,
       shadow: stylesFor("shadow-asset").boxShadow,
-      maxWidth: stylesFor("max-w-page").maxWidth,
+      maxWidth: stylesFor("max-w-6xl").maxWidth,
       fonts: {
         display: stylesFor("font-display").fontFamily,
         handwritten: stylesFor("font-handwritten").fontFamily,

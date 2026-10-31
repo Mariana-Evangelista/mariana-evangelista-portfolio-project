@@ -39,9 +39,6 @@
         "ui": "Roboto, sans-serif",
         "mono": "Roboto Mono, monospace"
       },
-      "radii": {
-        "pill": "999px"
-      },
       "spacing": {
         "1": "8px",
         "2": "16px",

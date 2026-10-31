@@ -26,35 +26,38 @@ const languageToggleLabel = `${copy.languageLabel}: ${copy.languageToggleLabel}`
 const languageToggleLabelAlt = `${altCopy.languageLabel}: ${altCopy.languageToggleLabel}`;
 
 const navLinkClass =
-  "font-body text-[18px] leading-none text-content-muted transition-colors duration-200 hover:text-content-primary xl:text-[20px]";
+  "font-body leading-none text-content-muted transition-colors duration-200 hover:text-content-primary";
 const mobileNavLinkClass =
-  "block py-3 font-body text-[28px] leading-tight text-content-primary transition-colors duration-200 hover:text-action-primary";
+  "block py-3 font-body leading-tight text-content-primary transition-colors duration-200 hover:text-action-primary";
 ---
 
-<header id="header" class="fixed inset-x-0 top-0 z-50 h-[90px] bg-surface-canvas">
+<header id="header" class="fixed inset-x-0 top-0 z-50 h-12 bg-surface-canvas">
   <div
-    class="mx-auto grid h-full w-full max-w-page grid-cols-[1fr_auto] items-center px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr] xl:px-0"
+    class="flex h-full w-full tems-center justify-between px-2 sm:px-4 2xl:px-0"
   >
-    <a
+
+    <div class="flex items-center justify-center">
+      <a
       href="#hero"
-      class="inline-flex shrink-0 items-center justify-self-start rounded-pill"
     >
       <img
         src={logo.src}
         alt="ME Anagram Logo"
         width={logo.width}
         height={logo.height}
-        class="h-[66px] w-[66px]"
+        class="h-5 w-5 m-auto"
         loading="eager"
         decoding="async"
       />
     </a>
+    </div>
+    
 
     <nav
       aria-label={copy.primaryNavLabel}
       data-i18n-aria-en={copy.primaryNavLabel}
       data-i18n-aria-pt-br={altCopy.primaryNavLabel}
-      class="hidden items-center justify-self-center gap-4 lg:flex xl:gap-5"
+      class="hidden items-center justify-self-center gap-4 md:flex xl:gap-5 text-sm lg:text-base"
     >
       {
         headerNav.map((item) => (
@@ -77,18 +80,18 @@ const mobileNavLinkClass =
         aria-label={languageToggleLabel}
         data-i18n-aria-en={languageToggleLabel}
         data-i18n-aria-pt-br={languageToggleLabelAlt}
-        class="inline-flex items-center gap-[6px] rounded-pill px-1 py-2 text-content-muted transition-colors duration-200 hover:text-content-primary lg:px-2"
+        class="inline-flex items-center gap-1 cursor-pointer rounded-full px-1 py-2 text-content-muted transition-colors duration-200 hover:text-content-primary lg:px-2"
       >
-        <FiGlobe aria-hidden="true" className="size-[16px]" />
+        <FiGlobe aria-hidden="true" className="size-2" />
         <span
           data-language-code
-          class="font-ui text-[13px] font-medium leading-none tracking-[0.14em]"
+          class="font-ui text-xs lg:text-sm font-medium leading-none "
         >
           {languageCode}
         </span>
       </button>
 
-      <div class="hidden lg:block">
+      <div class="hidden md:block">
         <CtaButton href="#contact-me" id="header-cta">
           <span data-i18n-en={copy.cta} data-i18n-pt-br={altCopy.cta}>
             {copy.cta}
@@ -106,17 +109,17 @@ const mobileNavLinkClass =
         data-open-menu-pt-br={altCopy.openMenuLabel}
         data-close-menu-en={copy.closeMenuLabel}
         data-close-menu-pt-br={altCopy.closeMenuLabel}
-        class="inline-flex h-[44px] w-[44px] items-center justify-center rounded-pill text-content-primary transition-colors duration-200 hover:text-action-primary lg:hidden"
+        class="inline-flex items-center justify-center rounded-full text-content-primary transition-colors duration-200 hover:text-action-primary md:hidden"
       >
         <FiMenu
           data-menu-icon="open"
           aria-hidden="true"
-          className="size-[22px]"
+          className="size-3"
         />
         <FiX
           data-menu-icon="close"
           aria-hidden="true"
-          className="hidden size-[22px]"
+          className="hidden size-3"
         />
       </button>
     </div>
@@ -125,7 +128,7 @@ const mobileNavLinkClass =
   <div
     id="mobile-menu"
     hidden
-    class="fixed inset-x-0 top-[90px] bottom-0 z-40 overflow-y-auto bg-surface-canvas lg:hidden"
+    class="fixed inset-x-0 top-12 bottom-0 z-40 overflow-y-auto bg-surface-canvas lg:hidden"
   >
     <nav
       aria-label={copy.primaryNavLabel}
@@ -154,7 +157,7 @@ const mobileNavLinkClass =
       <CtaButton
         href="#contact-me"
         id="mobile-menu-cta"
-        size="lg"
+        size="md"
         class="mt-auto w-full"
       >
         <span data-i18n-en={copy.cta} data-i18n-pt-br={altCopy.cta}>

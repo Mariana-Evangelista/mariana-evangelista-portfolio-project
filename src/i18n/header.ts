@@ -57,7 +57,7 @@ export const headerCopy: Record<Locale, HeaderCopy> = {
     projects: "Projetos",
     contactMe: "Contato",
     languageLabel: "Idioma",
-    cta: "Vamos conversar!",
+    cta: "Saiba Mais!",
     languageToggleLabel: "Mudar para inglês",
     primaryNavLabel: "Principal",
     openMenuLabel: "Abrir menu",
