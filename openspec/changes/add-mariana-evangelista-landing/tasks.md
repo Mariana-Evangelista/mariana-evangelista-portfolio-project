@@ -14,7 +14,7 @@
 
 ## Build header navigation and desktop layout
 
-- [ ] 2.1 [section:header] Implement the fixed, full-bleed header (it ignores the max-w content column): ME anagram logo on the far left, nav links (Home, About Me, Services, Projects, Contact Me) in the middle, and the gold pill CTA plus language switcher on the right. Wire copy from the header section for both locales.
+- [x] 2.1 [section:header] Implement the fixed, full-bleed header (it ignores the max-w content column): ME anagram logo on the far left, nav links (Home, About Me, Services, Projects, Contact Me) in the middle, and the gold pill CTA plus language switcher on the right. Wire copy from the header section for both locales.
 
 **Files:** src/components/Header.astro, src/components/ui/CtaButton.astro, src/assets/shared/logo.svg, src/pages/index.astro
 
