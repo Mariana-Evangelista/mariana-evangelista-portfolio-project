@@ -48,8 +48,9 @@
 /* ---------------------------------------------------------------------------
    Design tokens
    Every value below is a Tailwind theme extension: it generates utilities such
-   as bg-surface-canvas, text-content-muted, font-display,
-   shadow-asset and max-w-page.
+   as bg-surface-canvas, text-content-muted, font-display, shadow-asset and
+   max-w-7xl. Lengths are expressed in rem so the scale follows the root font
+   size instead of fixed pixels.
    --------------------------------------------------------------------------- */
 @theme {
   /* Palette — navy canvas, gold action, pale-blue content */
@@ -75,19 +76,38 @@
   --default-font-family: var(--font-body);
   --default-mono-font-family: var(--font-mono);
 
-  /* Eight-pixel spacing rhythm: 1 = 8px … 7 = 96px */
+  /*
+   * Eight-pixel spacing rhythm, expressed in rem (16px root):
+   * 1 = 0.5rem (8px) … 7 = 6rem (96px).
+   *
+   * Use only keys 1–7 for spacing and sizing utilities. Numeric utilities
+   * above 7 fall back to the linear `--spacing` scale and do not follow this
+   * rhythm (e.g. p-7 is 96px while p-8 is 64px).
+   */
   --spacing: 0.5rem;
-  --spacing-1: 8px;
-  --spacing-2: 16px;
-  --spacing-3: 24px;
-  --spacing-4: 32px;
-  --spacing-5: 48px;
-  --spacing-6: 64px;
-  --spacing-7: 96px;
+  --spacing-1: 0.5rem;
+  --spacing-2: 1rem;
+  --spacing-3: 1.5rem;
+  --spacing-4: 2rem;
+  --spacing-5: 3rem;
+  --spacing-6: 4rem;
+  --spacing-7: 6rem;
 
   /* Lift applied to floating assets (Polaroids, mockups) */
-  --shadow-asset: 0 4px 4px #00000040;
+  --shadow-asset: 0 0.25rem 0.25rem #00000040;
 }
+
+/* ---------------------------------------------------------------------------
+   Token safelist
+   Tailwind only emits utilities that appear in scanned sources. Listing the
+   full token set here keeps the design system usable from future sections and
+   lets the foundation test probe every token at runtime.
+   --------------------------------------------------------------------------- */
+@source inline("bg-surface-canvas bg-surface-canvas-muted bg-content-primary bg-content-muted bg-action-primary bg-action-hover bg-action-pressed bg-technology-primary bg-utility-footer-icon");
+@source inline("text-surface-canvas text-surface-canvas-muted text-content-primary text-content-muted text-action-primary text-action-hover text-action-pressed text-technology-primary text-utility-footer-icon");
+@source inline("font-display font-handwritten font-body font-ui font-mono");
+@source inline("p-1 p-2 p-3 p-4 p-5 p-6 p-7");
+@source inline("shadow-asset max-w-7xl");
 
 /* ---------------------------------------------------------------------------
    Document defaults

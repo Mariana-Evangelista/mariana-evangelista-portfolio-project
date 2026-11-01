@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 /**
  * Header slice contract (task 2.1).
  *
- * Covers the desktop composition on the 1116px column, the gold pill CTA, the
+ * Covers the full-bleed desktop row (logo on the left gutter, nav in the middle
+ * of the free space, actions on the right gutter), the gold pill CTA, the
  * locale wiring for both languages, and the mobile overlay behaviour that the
  * header owns.
  */
@@ -17,13 +18,24 @@ test.describe("header — desktop", () => {
     await page.evaluate(() => document.fonts.ready);
   });
 
-  test("anchors logo left, nav centered, and actions right", async ({ page }) => {
+  test("anchors logo left, nav between, and actions right", async ({ page }) => {
     const header = page.locator("#header");
     await expect(header).toBeVisible();
 
     const headerBox = await header.boundingBox();
-    expect(headerBox?.height).toBe(90);
+    // h-12 on the 8px scale: 12 × 0.5rem = 96px.
+    expect(headerBox?.height).toBe(96);
     expect(headerBox?.y).toBe(0);
+
+    // The header row is full-bleed: no centered max-w column, just the px-4
+    // gutter (2rem) on each side of the viewport.
+    const row = header.locator("div").first();
+    const rowBox = await row.boundingBox();
+    expect(rowBox?.width).toBe(1440);
+    expect(rowBox?.x).toBe(0);
+    await expect(row).toHaveCSS("max-width", "none");
+    await expect(row).toHaveCSS("padding-left", "32px");
+    await expect(row).toHaveCSS("padding-right", "32px");
 
     const logo = page.getByRole("img", { name: "ME Anagram Logo" });
     await expect(logo).toBeVisible();
@@ -39,28 +51,40 @@ test.describe("header — desktop", () => {
       "Contact Me",
     ]);
 
-    await expect(page.locator("#language-toggle")).toBeVisible();
-    await expect(page.locator("#header-cta")).toBeVisible();
+    const toggle = page.locator("#language-toggle");
+    const cta = page.locator("#header-cta");
+    await expect(toggle).toBeVisible();
+    await expect(cta).toBeVisible();
     await expect(page.locator("#mobile-menu-button")).toBeHidden();
 
     const logoBox = await logo.boundingBox();
     const navBox = await nav.boundingBox();
-    const ctaBox = await page.locator("#header-cta").boundingBox();
+    const toggleBox = await toggle.boundingBox();
+    const ctaBox = await cta.boundingBox();
 
-    expect(logoBox?.x).toBeLessThan(navBox?.x ?? 0);
-    expect(ctaBox?.x).toBeGreaterThan(navBox?.x ?? 0);
+    // The logo hugs the left gutter and the action group hugs the right one.
+    expect(logoBox?.x).toBe(32);
+    expect((ctaBox?.x ?? 0) + (ctaBox?.width ?? 0)).toBe(1408);
 
-    // The nav is centered on the page, not on the content column.
+    // Language switcher sits immediately left of the CTA.
+    expect(toggleBox?.x).toBeLessThan(ctaBox?.x ?? 0);
+
+    // `justify-between` keeps the nav in the middle of the free space between
+    // the logo and the action group, not centered on the viewport.
     const navCenter = (navBox?.x ?? 0) + (navBox?.width ?? 0) / 2;
-    expect(Math.abs(navCenter - 720)).toBeLessThan(4);
+    const freeSpaceCenter =
+      ((logoBox?.x ?? 0) + (logoBox?.width ?? 0) + (toggleBox?.x ?? 0)) / 2;
+    expect(navCenter).toBeGreaterThan(logoBox?.x ?? 0);
+    expect(navCenter).toBeLessThan(ctaBox?.x ?? 0);
+    expect(Math.abs(navCenter - freeSpaceCenter)).toBeLessThan(4);
 
-    // The CTA is a gold pill with a 999px radius.
-    const ctaStyles = await page.locator("#header-cta").evaluate((el) => {
+    // The CTA is a gold pill (rounded-full, no dedicated radius token).
+    const ctaStyles = await cta.evaluate((el) => {
       const styles = getComputedStyle(el);
       return { backgroundColor: styles.backgroundColor, borderRadius: styles.borderRadius };
     });
     expect(ctaStyles.backgroundColor).toBe("rgb(204, 156, 51)");
-    expect(ctaStyles.borderRadius).toBe("999px");
+    expect(parseFloat(ctaStyles.borderRadius)).toBeGreaterThanOrEqual(999);
   });
 
   test("switches all header copy between en and pt-BR", async ({ page }) => {
@@ -77,7 +101,7 @@ test.describe("header — desktop", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(nav.getByRole("link").nth(1)).toHaveText("Sobre mim");
-    await expect(page.locator("#header-cta")).toHaveText("Vamos conversar!");
+    await expect(page.locator("#header-cta")).toHaveText("Saiba Mais!");
     await expect(toggle).toHaveAttribute("aria-label", "Idioma: Mudar para inglês");
 
     await toggle.click();

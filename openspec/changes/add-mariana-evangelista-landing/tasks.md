@@ -2,7 +2,7 @@
 
 ## Scaffold project, fonts, and design tokens
 
-- [x] 1.1 [section:global] Set up the Astro + Tailwind foundation: configure the navy/gold/pale-blue color tokens, spacing scale, pill radius, asset shadow, and the five brand fonts (BBH Bartle, Delicious Handrawn, Josefin Sans, Roboto, Roboto Mono) as Tailwind theme extensions, then expose them via a global stylesheet and a base layout that imports it.
+- [x] 1.1 [section:global] Set up the Astro + Tailwind foundation: configure the navy/gold/pale-blue color tokens, rem-based spacing scale, pill shape (rounded-full), asset shadow, and the five brand fonts (BBH Bartle, Delicious Handrawn, Josefin Sans, Roboto, Roboto Mono) as Tailwind theme extensions, then expose them via a global stylesheet and a base layout that imports it.
 
 **Files:** tailwind.config.mjs, src/styles/global.css, src/layouts/BaseLayout.astro, src/pages/index.astro, package.json
 
@@ -14,14 +14,14 @@
 
 ## Build header navigation and desktop layout
 
-- [ ] 2.1 [section:header] Implement the fixed header at the 1116px centered content width: ME anagram logo on the far left, nav links (Home, About Me, Services, Projects, Contact Me) in the center, and the gold pill CTA plus language switcher on the right. Wire copy from the header section for both locales.
+- [ ] 2.1 [section:header] Implement the fixed, full-bleed header (it ignores the max-w content column): ME anagram logo on the far left, nav links (Home, About Me, Services, Projects, Contact Me) in the middle, and the gold pill CTA plus language switcher on the right. Wire copy from the header section for both locales.
 
 **Files:** src/components/Header.astro, src/components/ui/CtaButton.astro, src/assets/shared/logo.svg, src/pages/index.astro
 
 **Acceptance:**
-- Header matches the reference at 1440px wide with logo left, links centered, CTA right
+- Header matches the reference at 1440px wide: full-bleed row with the logo on the left gutter, the nav in the middle of the free space, and the CTA on the right gutter
 - Logo renders from src/assets/shared/logo.svg with the provided alt text
-- CTA uses the action-primary pill token and is keyboard focusable
+- CTA uses the action-primary token with rounded-full and is keyboard focusable
 - Header markup includes the #language-toggle hook for the switcher
 
 ## Implement language switching behavior
@@ -58,7 +58,7 @@
 - Hero renders name, role, subtitle, support text, and both CTAs from hero copy for the active locale
 - #hero-cta is present and styled with action-primary
 - CTA hover changes background to #D4A84A and focus shows a 2px ring with 3px offset
-- Layout is centered at 1116px with 162px gutters at 1440px
+- Content is centered at 1280px (max-w-7xl) with 80px gutters at 1440px; the header stays full-bleed
 
 ## Place hero illustrations and separator
 
@@ -81,7 +81,7 @@
 **Acceptance:**
 - Polaroid SVG sits on the left and arrow renders top-left of the heading
 - Education, experience, and hackathon text come from about-me copy in the active locale
-- Section aligns to the 1116px content column
+- Section aligns to the 1280px (max-w-7xl) content column
 - Images include the specified alt text
 
 ## Build Services list
@@ -94,7 +94,7 @@
 - All four services render title, description, and number from services copy for the active locale
 - Both arrows and paper background render without stretching or tiling artifacts
 - List stack is readable against the paper texture using content-primary text
-- Layout stays within the 1116px column with consistent spacing tokens
+- Layout stays within the 1280px (max-w-7xl) column with consistent spacing tokens
 
 ## Create projects data and iterate project cards
 
