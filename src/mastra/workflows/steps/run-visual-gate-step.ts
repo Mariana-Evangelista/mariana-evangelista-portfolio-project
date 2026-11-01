@@ -7,28 +7,15 @@ import { PNG } from "pngjs";
 import sharp from "sharp";
 import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import z from "zod";
 import type { PageSpec } from "../../../engine/schemas";
+import { FinalGateSchema } from "./loop-steps";
 
 const execFileAsync = promisify(execFile);
 
-const GateSchema = z.object({
-  runId: z.string(),
-  worktreePath: z.string(),
-  branch: z.string(),
-  baseBranch: z.string(),
-  title: z.string(),
-  body: z.string(),
-  pageSpec: z.any(),
-  gateError: z.string().optional(),
-  sectionId: z.string().optional(),
-});
-
-
 export const runVisualGateStep = createStep({
   id: "run-visual-gate",
-  inputSchema: GateSchema,
-  outputSchema: GateSchema,
+  inputSchema: FinalGateSchema,
+  outputSchema: FinalGateSchema,
   retries: 0,
   execute: async ({ inputData }) => {
     if (inputData.gateError) {

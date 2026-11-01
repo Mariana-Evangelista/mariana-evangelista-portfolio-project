@@ -1,25 +1,14 @@
 import { createStep } from "@mastra/core/workflows";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import z from "zod";
+import { FinalGateSchema } from "./loop-steps";
 
 const execFileAsync = promisify(execFile);
 
-const GateSchema = z.object({
-  runId: z.string(),
-  worktreePath: z.string(),
-  branch: z.string(),
-  baseBranch: z.string(),
-  title: z.string(),
-  body: z.string(),
-  pageSpec: z.any(),
-  gateError: z.string().optional(),
-});
-
 export const runBehaviorGateStep = createStep({
   id: "run-behavior-gate",
-  inputSchema: GateSchema,
-  outputSchema: GateSchema,
+  inputSchema: FinalGateSchema,
+  outputSchema: FinalGateSchema,
   retries: 0,
   execute: async ({ inputData }) => {
 

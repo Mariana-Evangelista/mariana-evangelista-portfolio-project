@@ -16,7 +16,7 @@
       "Handcrafted editorial style with the precision of a digital product",
       "Navy canvas as a background; gold guides action, while pale blue ensures readability",
       "Torn-paper textures, scribbles, and Polaroid-style frames",
-      "Centered layout at 1116px with generous 162px gutters"
+      "Content column at 1280px (max-w-7xl) with 80px gutters at 1440px; the header is full-bleed and ignores max-w"
     ]
   },
   "brand": {
@@ -39,20 +39,17 @@
         "ui": "Roboto, sans-serif",
         "mono": "Roboto Mono, monospace"
       },
-      "radii": {
-        "pill": "999px"
-      },
       "spacing": {
-        "1": "8px",
-        "2": "16px",
-        "3": "24px",
-        "4": "32px",
-        "5": "48px",
-        "6": "64px",
-        "7": "96px"
+        "1": "0.5rem",
+        "2": "1rem",
+        "3": "1.5rem",
+        "4": "2rem",
+        "5": "3rem",
+        "6": "4rem",
+        "7": "6rem"
       },
       "shadows": {
-        "asset": "0 4px 4px #00000040"
+        "asset": "0 0.25rem 0.25rem #00000040"
       }
     },
     "fonts": [
@@ -71,9 +68,9 @@
         "order": 0,
         "boundingBox": {
           "width": 1440,
-          "height": 90,
+          "height": 96,
           "x": 0,
-          "y": 90
+          "y": 96
         },
         "copy": {
           "pt-BR": {
@@ -83,7 +80,7 @@
             "projects": "Projetos",
             "contactMe": "Contato",
             "languageLabel": "Idioma",
-            "cta": "Vamos conversar!"
+            "cta": "Saiba Mais!"
           },
           "en": {
             "home": "Home",

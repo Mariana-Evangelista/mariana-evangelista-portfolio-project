@@ -1,0 +1,37 @@
+---
+/**
+ * Language switcher. Renders the current code (EN/PT); the visible label and
+ * accessible name are rewritten by the client behaviour on toggle.
+ */
+import { FiGlobe } from "react-icons/fi";
+
+import {
+  defaultLocale,
+  headerText,
+  headerTextAlt,
+  localizedAria,
+} from "../../i18n";
+
+const label = localizedAria(
+  `${headerText.languageLabel}: ${headerText.languageToggleLabel}`,
+  `${headerTextAlt.languageLabel}: ${headerTextAlt.languageToggleLabel}`,
+);
+
+const languageCode = defaultLocale === "pt-BR" ? "PT" : "EN";
+---
+
+<button
+  id="language-toggle"
+  type="button"
+  aria-label={label.label}
+  {...label.attrs}
+  class="inline-flex items-center gap-1 cursor-pointer rounded-full px-1 py-2 text-content-muted transition-colors duration-200 hover:text-content-primary lg:px-2"
+>
+  <FiGlobe aria-hidden="true" className="size-2" />
+  <span
+    data-language-code
+    class="font-ui text-xs lg:text-sm font-medium leading-none "
+  >
+    {languageCode}
+  </span>
+</button>

@@ -46,6 +46,7 @@ export const FinalGateSchema = z.object({
   worktreePath: z.string(),
   branch: z.string(),
   baseBranch: z.string(),
+  sectionId: z.string(),
   title: z.string(),
   body: z.string(),
   pageSpec: z.any(),
@@ -62,6 +63,7 @@ export const finalCheckStep = createStep({
     projectId: z.string(),
     changeId: z.string(),
     taskId: z.string(),
+    sectionId: z.string(),
     worktreePath: z.string(),
     branch: z.string(),
     baseRef: z.string(),
@@ -92,6 +94,7 @@ export const finalCheckStep = createStep({
       body: body,
       pageSpec: inputData.pageSpec,
       gateError: inputData.gateError,
+      sectionId: inputData.sectionId
     };
   },
 });

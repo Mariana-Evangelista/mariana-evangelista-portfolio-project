@@ -1,109 +1,111 @@
 import { test, expect } from "@playwright/test";
+import fg from "fast-glob";
+import { readFileSync } from "node:fs";
+
+import pageSpec from "../../../page-spec.json" with { type: "json" };
 
 /**
  * Foundation contract for task-1-1.
  *
- * Guards the design tokens exposed by `src/styles/global.css`: the navy/gold/
- * pale-blue palette, the 8px spacing rhythm, the pill radius, the asset
- * shadow, and the five brand typefaces (plus the import chain that makes them
- * available through the base layout).
+ * `page-spec.json` is the single source of truth for the brand tokens. This
+ * spec guards that every declared color, type family, spacing step, and shadow
+ * is exposed by `src/styles/global.css` as a Tailwind theme token/utility, and
+ * that components stay on the relative (rem-based) 8px scale.
  */
-test("design tokens are exposed as Tailwind utilities", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
 
-  const tokens = await page.evaluate(() => {
-    const stylesFor = (className: string) => {
-      const probe = document.createElement("div");
-      probe.className = className;
-      probe.style.position = "fixed";
-      probe.style.left = "-9999px";
-      probe.style.top = "0";
-      document.body.appendChild(probe);
-      const styles = getComputedStyle(probe);
+const brandTokens = pageSpec.brand.tokens;
+const colorTokens = brandTokens.colors as Record<string, string>;
+const typographyTokens = brandTokens.typography as Record<string, string>;
+const spacingTokens = brandTokens.spacing as Record<string, string>;
+const shadowTokens = brandTokens.shadows as Record<string, string>;
+const spacingSteps = Object.keys(spacingTokens);
+
+const firstFamily = (value: string): string => value.split(",")[0].trim();
+
+const normalize = (value: string): string =>
+  value.replace(/["']/g, "").replace(/\s+/g, " ").trim();
+
+const remToPx = (value: string): string => `${Number.parseFloat(value) * 16}px`;
+
+test("brand palette tokens map to Tailwind utilities", async ({ page }) => {
+  await page.goto("/");
+
+  const result = await page.evaluate((colors) => {
+    const probe = (className: string) => {
+      const el = document.createElement("div");
+      el.className = className;
+      el.style.position = "fixed";
+      el.style.left = "-9999px";
+      el.style.top = "0";
+      document.body.appendChild(el);
+      const styles = getComputedStyle(el);
       const snapshot = {
         backgroundColor: styles.backgroundColor,
         color: styles.color,
-        borderRadius: styles.borderRadius,
-        boxShadow: styles.boxShadow,
-        maxWidth: styles.maxWidth,
-        fontFamily: styles.fontFamily,
       };
-      probe.remove();
+      el.remove();
       return snapshot;
     };
 
-    const rootStyles = getComputedStyle(document.documentElement);
-    const bodyStyles = getComputedStyle(document.body);
-    const surface = stylesFor("bg-surface-canvas text-content-primary");
+    // Let the browser serialize the reference value so alpha hex colors and
+    // the utility output are compared in the same format.
+    const expected = (property: "backgroundColor" | "color", value: string) => {
+      const el = document.createElement("div");
+      el.style[property] = value;
+      el.style.position = "fixed";
+      el.style.left = "-9999px";
+      document.body.appendChild(el);
+      const computed = getComputedStyle(el)[property];
+      el.remove();
+      return computed;
+    };
+
+    const root = getComputedStyle(document.documentElement);
+    const body = getComputedStyle(document.body);
 
     return {
-      surface,
-      bodyBackground: bodyStyles.backgroundColor,
-      bodyFont: bodyStyles.fontFamily,
-      radius: stylesFor("rounded-pill").borderRadius,
-      shadow: stylesFor("shadow-asset").boxShadow,
-      maxWidth: stylesFor("max-w-page").maxWidth,
-      fonts: {
-        display: stylesFor("font-display").fontFamily,
-        handwritten: stylesFor("font-handwritten").fontFamily,
-        body: stylesFor("font-body").fontFamily,
-        ui: stylesFor("font-ui").fontFamily,
-        mono: stylesFor("font-mono").fontFamily,
-      },
-      vars: {
-        canvas: rootStyles.getPropertyValue("--color-surface-canvas").trim(),
-        canvasMuted: rootStyles.getPropertyValue("--color-surface-canvas-muted").trim(),
-        contentMuted: rootStyles.getPropertyValue("--color-content-muted").trim(),
-        actionPrimary: rootStyles.getPropertyValue("--color-action-primary").trim(),
-        actionHover: rootStyles.getPropertyValue("--color-action-hover").trim(),
-        actionPressed: rootStyles.getPropertyValue("--color-action-pressed").trim(),
-        technology: rootStyles.getPropertyValue("--color-technology-primary").trim(),
-        footerIcon: rootStyles.getPropertyValue("--color-utility-footer-icon").trim(),
-        pill: rootStyles.getPropertyValue("--radius-pill").trim(),
-        assetShadow: rootStyles.getPropertyValue("--shadow-asset").trim(),
-      },
+      bodyBackground: body.backgroundColor,
+      bodyColor: body.color,
+      bodyFont: body.fontFamily,
+      colors: Object.fromEntries(
+        Object.entries(colors).map(([name, hex]) => {
+          const content = name.startsWith("content-");
+          const property = content ? "color" : "backgroundColor";
+          return [
+            name,
+            {
+              variable: root.getPropertyValue(`--color-${name}`).trim(),
+              utility: probe(`${content ? "text" : "bg"}-${name}`)[property],
+              expected: expected(property, hex),
+            },
+          ];
+        }),
+      ),
     };
-  });
+  }, colorTokens);
 
-  // Navy canvas and pale-blue content.
-  expect(tokens.surface.backgroundColor).toBe("rgb(1, 21, 38)");
-  expect(tokens.surface.color).toBe("rgb(223, 239, 248)");
-  expect(tokens.bodyBackground).toBe("rgb(1, 21, 38)");
+  // Navy canvas and pale-blue content on the document defaults.
+  expect(result.bodyBackground).toBe("rgb(1, 21, 38)");
+  expect(result.bodyColor).toBe("rgb(223, 239, 248)");
+  expect(result.bodyFont).toContain("Josefin Sans");
 
-  // Every palette token round-trips through CSS custom properties.
-  expect(tokens.vars).toMatchObject({
-    canvas: "#011526",
-    canvasMuted: "#011526d9",
-    contentMuted: "#dfeff8c2",
-    actionPrimary: "#cc9c33",
-    actionHover: "#d4a84a",
-    actionPressed: "#b98c2e",
-    technology: "#28a2adde",
-    footerIcon: "#828a91",
-    pill: "999px",
-    assetShadow: "0 4px 4px #00000040",
-  });
+  // Every palette token round-trips through CSS custom properties and a
+  // matching Tailwind utility.
+  for (const [name, hex] of Object.entries(colorTokens)) {
+    const token = result.colors[name];
 
-  // Pill radius, floating-asset shadow, and the 1116px centered column.
-  expect(tokens.radius).toBe("999px");
-  expect(tokens.shadow).toContain("rgba(0, 0, 0, 0.25) 0px 4px 4px 0px");
-  expect(tokens.maxWidth).toBe("1116px");
-
-  // Type families are wired to the brand faces, in order.
-  expect(tokens.fonts.display).toContain("BBH Bartle");
-  expect(tokens.fonts.handwritten).toContain("Delicious Handrawn");
-  expect(tokens.fonts.body).toContain("Josefin Sans");
-  expect(tokens.fonts.ui).toContain("Roboto");
-  expect(tokens.fonts.mono).toContain("Roboto Mono");
-  expect(tokens.bodyFont).toContain("Josefin Sans");
+    expect(token, `color token ${name}`).toBeDefined();
+    expect(token.variable, `--color-${name}`).toBe(hex.toLowerCase());
+    expect(token.utility, `${name} utility`).toBe(token.expected);
+  }
 });
 
-test("design tokens keep the 8px spacing rhythm", async ({ page }) => {
+test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
   await page.goto("/");
 
-  const spacing = await page.evaluate(() => {
-    const read = (className: string) => {
+  const result = await page.evaluate((steps) => {
+    const root = getComputedStyle(document.documentElement);
+    const readPadding = (className: string) => {
       const el = document.createElement("div");
       el.className = className;
       el.style.position = "fixed";
@@ -114,42 +116,177 @@ test("design tokens keep the 8px spacing rhythm", async ({ page }) => {
       return value;
     };
 
+    return Object.fromEntries(
+      steps.map((step) => [
+        step,
+        {
+          variable: root.getPropertyValue(`--spacing-${step}`).trim(),
+          padding: readPadding(`p-${step}`),
+        },
+      ]),
+    );
+  }, spacingSteps);
+
+  for (const step of spacingSteps) {
+    const token = spacingTokens[step];
+
+    // Tokens are declared in rem, never in fixed pixels. The production
+    // build minifies `0.5rem` to `.5rem`, so compare numerically.
+    expect(Number.parseFloat(result[step].variable), `--spacing-${step}`).toBe(
+      Number.parseFloat(token),
+    );
+    expect(result[step].variable.endsWith("rem"), `--spacing-${step}`).toBe(true);
+
+    // The computed utility still lands on the designed 8px step.
+    expect(result[step].padding, `p-${step}`).toBe(remToPx(token));
+  }
+});
+
+test("asset shadow and the 7xl content column are exposed", async ({ page }) => {
+  await page.goto("/");
+
+  const result = await page.evaluate(() => {
+    const read = (className: string, property: "boxShadow" | "maxWidth") => {
+      const el = document.createElement("div");
+      el.className = className;
+      el.style.position = "fixed";
+      el.style.left = "-9999px";
+      document.body.appendChild(el);
+      const value = getComputedStyle(el)[property];
+      el.remove();
+      return value;
+    };
+
+    const root = getComputedStyle(document.documentElement);
+
     return {
-      step1: read("p-1"),
-      step2: read("p-2"),
-      step3: read("p-3"),
-      step4: read("p-4"),
-      step5: read("p-5"),
-      step6: read("p-6"),
-      step7: read("p-7"),
+      shadowVariable: root.getPropertyValue("--shadow-asset").trim(),
+      shadow: read("shadow-asset", "boxShadow"),
+      maxWidth: read("max-w-7xl", "maxWidth"),
     };
   });
 
-  expect(spacing).toEqual({
-    step1: "8px",
-    step2: "16px",
-    step3: "24px",
-    step4: "32px",
-    step5: "48px",
-    step6: "64px",
-    step7: "96px",
-  });
+  const remLengths = (value: string) =>
+    (value.match(/-?(?:\d+|\d*\.\d+)rem/g) ?? []).map((length) =>
+      Number.parseFloat(length),
+    );
+
+  expect(result.shadowVariable).not.toContain("px");
+  expect(remLengths(result.shadowVariable).length).toBeGreaterThan(0);
+  expect(remLengths(result.shadowVariable)).toEqual(
+    remLengths(shadowTokens.asset),
+  );
+  expect(result.shadow).toContain("rgba(0, 0, 0, 0.25) 0px 4px 4px 0px");
+  // The content column is Tailwind's 7xl (80rem); the header opts out of it.
+  expect(result.maxWidth).toBe("1280px");
 });
 
 test("all five brand typefaces are available", async ({ page }) => {
   await page.goto("/");
 
-  const families = ["BBH Bartle", "Delicious Handrawn", "Josefin Sans", "Roboto", "Roboto Mono"];
-  const loaded = await page.evaluate(async (names) => {
-    await Promise.all(names.map((name) => document.fonts.load(`40px "${name}"`)));
-    await document.fonts.ready;
-    return names.map((name) => ({
-      name,
-      available: document.fonts.check(`40px "${name}"`),
-    }));
-  }, families);
+  const families = pageSpec.brand.fonts;
 
-  for (const font of loaded) {
+  const result = await page.evaluate(
+    async ({ families, typography }) => {
+      await Promise.all(
+        families.map((name) => document.fonts.load(`40px "${name}"`)),
+      );
+      await document.fonts.ready;
+
+      const root = getComputedStyle(document.documentElement);
+      const readFamily = (className: string) => {
+        const el = document.createElement("div");
+        el.className = className;
+        el.style.position = "fixed";
+        el.style.left = "-9999px";
+        document.body.appendChild(el);
+        const value = getComputedStyle(el).fontFamily;
+        el.remove();
+        return value;
+      };
+
+      return {
+        loaded: families.map((name) => ({
+          name,
+          available: document.fonts.check(`40px "${name}"`),
+        })),
+        tokens: Object.fromEntries(
+          Object.keys(typography).map((key) => [
+            key,
+            {
+              variable: root.getPropertyValue(`--font-${key}`).trim(),
+              utility: readFamily(`font-${key}`),
+            },
+          ]),
+        ),
+      };
+    },
+    { families, typography: typographyTokens },
+  );
+
+  for (const font of result.loaded) {
     expect(font.available, `${font.name} should be loaded`).toBe(true);
   }
+
+  for (const [key, value] of Object.entries(typographyTokens)) {
+    const family = firstFamily(value);
+
+    expect(normalize(result.tokens[key].variable), `--font-${key}`).toContain(
+      family,
+    );
+    expect(result.tokens[key].utility, `font-${key}`).toContain(family);
+  }
+});
+
+test("source code only uses relative measurements on the token scale", async () => {
+  const files = await fg(["src/**/*.{astro,tsx,jsx}"], { cwd: process.cwd() });
+
+  // Any fixed pixel arbitrary value, e.g. h-[38px], is off-contract.
+  const arbitraryPx = /\[[^\]]*\d+(?:\.\d+)?px[^\]]*\]/g;
+  // Numeric spacing utilities resolve either from the named token (`p-5` is
+  // `--spacing-5`) or from the linear scale (`h-12` is 12 × `--spacing`). The
+  // named steps are not evenly spaced (p-7 is 96px while p-8 is 64px), so a
+  // utility is only on-contract when its resolved length matches a declared
+  // step: h-12 is fine because 12 × 0.5rem is the step-7 value, while p-9 is
+  // not because 4.5rem is not on the scale.
+  const spacingUtility =
+    /(?:^|[\s"'`:{(])(?:-)?(?:h|w|size|min-h|min-w|max-h|max-w|p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|top|right|bottom|left|inset|inset-x|inset-y|scroll-pt|scroll-mt)-(\d+)\b/g;
+  // Tokens that were removed from the theme and must not come back.
+  const removedToken = /\b(?:rounded-pill|max-w-page|radius-pill|container-page)\b/g;
+
+  const spacingBase = Number.parseFloat(
+    /--spacing:\s*([\d.]+)rem/.exec(
+      readFileSync("src/styles/global.css", "utf8"),
+    )?.[1] ?? "0.5",
+  );
+  const tokenLengths = new Set(
+    Object.values(spacingTokens).map((value) => Number.parseFloat(value)),
+  );
+  const lengthFor = (step: number): number =>
+    Number.parseFloat(
+      spacingTokens[String(step)] ?? String(step * spacingBase),
+    );
+
+  const violations: string[] = [];
+
+  for (const file of files) {
+    const source = readFileSync(file, "utf8");
+
+    for (const match of source.matchAll(arbitraryPx)) {
+      violations.push(`${file}: fixed pixel value "${match[0]}"`);
+    }
+
+    for (const match of source.matchAll(spacingUtility)) {
+      const step = Number(match[1]);
+      if (step !== 0 && !tokenLengths.has(lengthFor(step))) {
+        violations.push(`${file}: off-scale spacing "${match[0].trim()}"`);
+      }
+    }
+
+    for (const match of source.matchAll(removedToken)) {
+      violations.push(`${file}: removed token "${match[0]}"`);
+    }
+  }
+
+  expect(violations, violations.join("\n")).toEqual([]);
 });
