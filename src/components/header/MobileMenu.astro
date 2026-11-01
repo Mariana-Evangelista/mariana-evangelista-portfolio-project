@@ -1,0 +1,60 @@
+---
+/**
+ * Full-screen mobile navigation overlay.
+ *
+ * Rendered next to the header row so it covers the viewport below the fixed
+ * header (which stays visible). `hidden` keeps it out of the a11y tree and the
+ * tab order while closed; the hamburger in `HeaderRow.astro` toggles it.
+ */
+import CtaButton from "../ui/CtaButton.astro";
+import {
+  copy,
+  headerLinks,
+  headerText,
+  headerTextAlt,
+  localizedAria,
+  localizedText,
+} from "../../i18n";
+
+const navLabel = localizedAria(
+  headerText.primaryNavLabel,
+  headerTextAlt.primaryNavLabel,
+);
+const cta = localizedText(copy.header, "cta");
+
+const navLinkClass =
+  "block py-3 font-body leading-tight text-content-primary transition-colors duration-200 hover:text-action-primary";
+---
+
+<div
+  id="mobile-menu"
+  hidden
+  class="fixed inset-x-0 top-12 bottom-0 z-40 overflow-y-auto bg-surface-canvas lg:hidden"
+>
+  <nav
+    aria-label={navLabel.label}
+    {...navLabel.attrs}
+    class="flex min-h-full flex-col px-4 pt-6 pb-7"
+  >
+    <ul class="flex flex-col">
+      {
+        headerLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-mobile-nav-link
+              {...link.attrs}
+              class={navLinkClass}
+            >
+              {link.text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <CtaButton href="#contact-me" id="mobile-menu-cta" class="mt-auto w-full">
+      <span {...cta.attrs}>{cta.text}</span>
+    </CtaButton>
+  </nav>
+</div>

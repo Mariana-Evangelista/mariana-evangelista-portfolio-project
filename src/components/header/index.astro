@@ -1,0 +1,28 @@
+---
+/**
+ * Fixed site header.
+ *
+ * Full-bleed row (the header deliberately ignores the max-w content column):
+ * the ME anagram logo on the left gutter, the primary navigation in the middle
+ * of the free space, and the language switcher plus gold pill CTA on the right.
+ * Below `lg` the nav collapses into the hamburger overlay while the language
+ * switcher moves next to the hamburger, keeping the header visible above the
+ * overlay.
+ *
+ * Copy for both locales comes from `src/i18n/index.ts`. The rendered text is
+ * the default locale; the other locale travels in data attributes and
+ * `scripts/header-behavior.ts` swaps text without a reload, updating the
+ * document language as it goes.
+ */
+import HeaderRow from "./HeaderRow.astro";
+import MobileMenu from "./MobileMenu.astro";
+---
+
+<header id="header" class="fixed inset-x-0 top-0 z-50 h-12 bg-surface-canvas">
+  <HeaderRow />
+  <MobileMenu />
+</header>
+
+<script>
+  import "./scripts/header-behavior";
+</script>
