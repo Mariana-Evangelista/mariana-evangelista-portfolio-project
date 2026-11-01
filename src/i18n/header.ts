@@ -1,42 +1,16 @@
 /**
  * Header copy, sourced from the `header` section of the PageSpec.
  *
- * Both locales live side by side so the markup can render the active locale
- * while carrying the other one in data attributes for the client-side
+ * Both locales live side by side so `src/i18n/index.ts` can render the default
+ * locale while carrying the other one in data attributes for the client-side
  * language switcher. Keeping the strings here means no copy is duplicated in
  * the template and the two locales can never drift apart.
  */
 
-export const locales = ["en", "pt-BR"] as const;
+import type { HeaderCopy, HeaderNavItem } from "../types/header";
+import type { LocaleCopy } from "../types/i18n";
 
-export type Locale = (typeof locales)[number];
-
-export const defaultLocale: Locale = "en";
-
-/** Nav entries rendered in the header and in the mobile overlay. */
-export type HeaderNavKey =
-  | "home"
-  | "aboutMe"
-  | "services"
-  | "projects"
-  | "contactMe";
-
-export interface HeaderCopy {
-  home: string;
-  aboutMe: string;
-  services: string;
-  projects: string;
-  contactMe: string;
-  languageLabel: string;
-  cta: string;
-  /** Accessible names for controls that have no visible text label. */
-  languageToggleLabel: string;
-  primaryNavLabel: string;
-  openMenuLabel: string;
-  closeMenuLabel: string;
-}
-
-export const headerCopy: Record<Locale, HeaderCopy> = {
+export const headerCopy: LocaleCopy<HeaderCopy> = {
   en: {
     home: "Home",
     aboutMe: "About Me",
@@ -66,7 +40,7 @@ export const headerCopy: Record<Locale, HeaderCopy> = {
 };
 
 /** Section anchors the nav points at, in display order. */
-export const headerNav: ReadonlyArray<{ key: HeaderNavKey; href: string }> = [
+export const headerNav: readonly HeaderNavItem[] = [
   { key: "home", href: "#hero" },
   { key: "aboutMe", href: "#about-me" },
   { key: "services", href: "#services" },
