@@ -25,11 +25,10 @@ import type { Locale } from "../../../types/i18n";
 import type { HeaderElements } from "../../../types/header";
 import { localeStore } from "../../../i18n/store";
 import { applyDocumentLocale } from "../../../utils/locale-dom";
+import { getFocusableElements, trapFocus } from "../utils/focus";
 
 /** Matches the `sm` breakpoint where the desktop navigation takes over. */
 const DESKTOP_QUERY = "(min-width: 640px)";
-const FOCUSABLE =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const findHeaderElements = (): HeaderElements => ({
   root: document.documentElement,
@@ -78,18 +77,6 @@ const initHeader = ({
   // and again on every change, so first paint and toggles share one path.
   localeStore.subscribe(renderLocale);
 
-  /**
-   * Every focusable element the open header exposes, in DOM/visual order.
-   * Hidden desktop links report no client rects, so they are skipped.
-   */
-  const getFocusables = (): HTMLElement[] => {
-    if (!header) return [];
-
-    return Array.from(header.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-      (element) => element.getClientRects().length > 0,
-    );
-  };
-
   const setMenuOpen = (
     open: boolean,
     { restoreFocus = false }: { restoreFocus?: boolean } = {},
@@ -113,7 +100,7 @@ const initHeader = ({
     syncMenuButtonLabel(localeStore.getLocale());
 
     if (open) {
-      menu.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+      getFocusableElements(menu)[0]?.focus();
     } else if (restoreFocus) {
       menuButton.focus();
     }
@@ -145,20 +132,9 @@ const initHeader = ({
       return;
     }
 
-    if (event.key !== "Tab") return;
+    if (event.key !== "Tab" || !header) return;
 
-    const focusable = getFocusables();
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (!first || !last) return;
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    trapFocus(event, header);
   });
 
   window.matchMedia(DESKTOP_QUERY).addEventListener("change", (event) => {
