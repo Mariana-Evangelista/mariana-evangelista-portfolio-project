@@ -61,10 +61,14 @@ const persistLocale = (locale: Locale): void => {
 export const getLocale = (): Locale => {
   if (activeLocale) return activeLocale;
 
-  return resolveInitialLocale(
+  // Cache the resolved locale so reads, subscribers, and `setLocale` all agree
+  // on the same value instead of re-deriving it on every call.
+  activeLocale = resolveInitialLocale(
     readStoredLocale(),
     hasBrowser() ? document.documentElement.lang : null,
   );
+
+  return activeLocale;
 };
 
 const notify = (locale: Locale): void => {

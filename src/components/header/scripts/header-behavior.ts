@@ -8,13 +8,14 @@
  *    module, which applies all localized copy through `applyDocumentLocale`.
  *    Copy is imported nowhere in this file, so the browser bundle stays free of
  *    translation strings and every section keeps a single copy of its markup.
+ *    The visible locale code is just another localized node, so the switcher
+ *    adds no update path of its own.
  * 2. The mobile overlay (open/close, focus trap, Escape) is wired once by
  *    `initHeader` against the elements the header renders.
  */
 
 import type { Locale } from "../../../types/i18n";
 import type { HeaderElements } from "../../../types/header";
-import { localeCodes } from "../../../i18n/locale";
 import { localeStore } from "../../../i18n/store";
 import { applyDocumentLocale } from "../../../utils/locale-dom";
 
@@ -25,7 +26,6 @@ const FOCUSABLE =
 const findHeaderElements = (): HeaderElements => ({
   root: document.documentElement,
   languageToggle: document.querySelector<HTMLButtonElement>("#language-toggle"),
-  languageCode: document.querySelector<HTMLElement>("[data-language-code]"),
   menuButton: document.querySelector<HTMLButtonElement>("#mobile-menu-button"),
   menu: document.querySelector<HTMLElement>("#mobile-menu"),
 });
@@ -33,7 +33,6 @@ const findHeaderElements = (): HeaderElements => ({
 const initHeader = ({
   root,
   languageToggle,
-  languageCode,
   menuButton,
   menu,
 }: HeaderElements) => {
@@ -62,11 +61,6 @@ const initHeader = ({
   /** Applies the active locale to the document and to header-only chrome. */
   const renderLocale = (locale: Locale) => {
     applyDocumentLocale(locale);
-
-    if (languageCode) {
-      languageCode.textContent = localeCodes[locale];
-    }
-
     syncMenuButtonLabel(locale);
   };
 

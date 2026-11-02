@@ -36,7 +36,6 @@ export interface HeaderNavItem {
 export interface HeaderElements {
   root: HTMLElement;
   languageToggle: HTMLButtonElement | null;
-  languageCode: HTMLElement | null;
   menuButton: HTMLButtonElement | null;
   menu: HTMLElement | null;
 }

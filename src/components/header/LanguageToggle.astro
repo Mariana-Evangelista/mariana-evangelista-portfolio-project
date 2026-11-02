@@ -6,21 +6,26 @@
  * visible code and the accessible name on toggle, so the button itself holds
  * no language state. The accessible name always describes the action rather
  * than the current value ("Language: Switch to Portuguese").
+ *
+ * Both pieces of copy travel through the same `localized*` contract as every
+ * other section, which keeps the switcher free of its own DOM update path.
  */
 import { FiGlobe } from "react-icons/fi";
 
 import {
-  defaultLocale,
   headerText,
   headerTextAlt,
   localeCodes,
   localizedAria,
+  localizedPair,
 } from "../../i18n";
 
 const label = localizedAria(
   `${headerText.languageLabel}: ${headerText.languageToggleLabel}`,
   `${headerTextAlt.languageLabel}: ${headerTextAlt.languageToggleLabel}`,
 );
+
+const code = localizedPair(localeCodes.en, localeCodes["pt-BR"]);
 ---
 
 <button
@@ -32,9 +37,9 @@ const label = localizedAria(
 >
   <FiGlobe aria-hidden="true" className="size-2" />
   <span
-    data-language-code
+    {...code.attrs}
     class="font-ui text-xs leading-none font-medium lg:text-sm"
   >
-    {localeCodes[defaultLocale]}
+    {code.text}
   </span>
 </button>

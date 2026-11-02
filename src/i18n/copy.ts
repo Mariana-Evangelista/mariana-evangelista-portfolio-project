@@ -29,6 +29,22 @@ export type SectionId = keyof typeof copy;
 export const copyFor = <T extends SectionId>(section: T) => copy[section];
 
 /**
+ * Resolves a one-off string pair — a value that is not part of a section copy
+ * object, such as the short locale code inside the switcher — to the rendered
+ * text plus the attributes the locale store rewrites. Keeping this on the same
+ * contract as `localizedText` means the switcher needs no bespoke update path.
+ */
+export function localizedPair(en: string, ptBR: string): LocalizedText {
+  return {
+    text: defaultLocale === "en" ? en : ptBR,
+    attrs: {
+      "data-i18n-en": en,
+      "data-i18n-pt-br": ptBR,
+    },
+  };
+}
+
+/**
  * Resolves one copy key to its rendered text plus the attributes the locale
  * store rewrites. Rendering happens in `defaultLocale`; the alternate locale
  * waits in `data-i18n-pt-br` / `data-i18n-en`.
@@ -37,13 +53,7 @@ export function localizedText<T extends { [K in keyof T]: string }>(
   source: LocaleCopy<T>,
   key: keyof T & string,
 ): LocalizedText {
-  return {
-    text: source[defaultLocale][key],
-    attrs: {
-      "data-i18n-en": source["en"][key],
-      "data-i18n-pt-br": source["pt-BR"][key],
-    },
-  };
+  return localizedPair(source.en[key], source["pt-BR"][key]);
 }
 
 /** Same contract for accessible names, which have no visible text. */

@@ -5,8 +5,8 @@
  * and never reach into another section's file. The public surface is:
  *
  * - `copy` / `copyFor` — per-section copy objects for both locales
- * - `localizedText` / `localizedAria` — render the default locale while carrying
- *   the alternate one in data attributes
+ * - `localizedText` / `localizedPair` / `localizedAria` — render the default
+ *   locale while carrying the alternate one in data attributes
  * - `localeStore` — the shared client-side store that swaps those attributes
  */
 
@@ -26,6 +26,7 @@ export {
   headerText,
   headerTextAlt,
   localizedAria,
+  localizedPair,
   localizedText,
 } from "./copy";
 export type { SectionId } from "./copy";
