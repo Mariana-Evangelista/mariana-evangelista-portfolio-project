@@ -1,0 +1,63 @@
+---
+/**
+ * Hero slice — the first thing a visitor reads.
+ *
+ * Composition, top to bottom: the sketched thought bubble, the name as the
+ * page's single top-level heading in the BBH Bartle display face, the role
+ * line, the supporting subtitle, the gold support line and the action pair
+ * (`HeroActions.astro`).
+ *
+ * Every string is rendered from the hero copy object in the default locale and
+ * carries the alternate locale in data attributes, so the shared language
+ * switcher updates this section without a reload or duplicated markup. The
+ * content sits in the 1280px (max-w-7xl) column with the 80px gutters the
+ * header deliberately ignores.
+ */
+import HeroActions from "./HeroActions.astro";
+import ThoughtBubble from "./ThoughtBubble.astro";
+import { copy, localizedText } from "../../i18n";
+
+const name = localizedText(copy.hero, "name");
+const role = localizedText(copy.hero, "role");
+const subtitle = localizedText(copy.hero, "subtitle");
+const supportText = localizedText(copy.hero, "supportText");
+---
+
+<section
+  id="hero"
+  aria-labelledby="hero-title"
+  class="relative overflow-hidden bg-surface-canvas"
+>
+  <div
+    class="mx-auto flex w-full max-w-7xl flex-col items-center px-1 pt-4 pb-6 text-center sm:px-4 sm:pt-6 sm:pb-7 xl:px-0"
+  >
+    <ThoughtBubble />
+
+    <h1
+      id="hero-title"
+      class="mt-3 font-display text-2xl leading-none tracking-tighter text-action-primary sm:mt-5 sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl"
+    >
+      <span {...name.attrs}>{name.text}</span>
+    </h1>
+
+    <p
+      class="mt-4 font-body text-base leading-tight text-content-primary sm:text-lg lg:text-xl xl:text-2xl"
+    >
+      <span {...role.attrs}>{role.text}</span>
+    </p>
+
+    <p
+      class="mt-1 font-body text-sm leading-tight text-content-muted sm:text-base lg:text-lg xl:text-2xl"
+    >
+      <span {...subtitle.attrs}>{subtitle.text}</span>
+    </p>
+
+    <p
+      class="mt-6 font-body text-base text-action-primary underline decoration-technology-primary/70 decoration-2 underline-offset-4 sm:mt-7 sm:text-lg lg:text-xl xl:text-2xl"
+    >
+      <span {...supportText.attrs}>{supportText.text}</span>
+    </p>
+
+    <HeroActions />
+  </div>
+</section>

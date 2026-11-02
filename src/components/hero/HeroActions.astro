@@ -1,0 +1,38 @@
+---
+/**
+ * The hero action pair.
+ *
+ * One primary action (the gold pill, the only primary CTA in this view) and
+ * one quieter path for visitors who want evidence before talking. The
+ * secondary link is set in the mono face with a hand-drawn-style arrow, which
+ * makes it read as an aside rather than competing with the pill.
+ *
+ * Both labels come from the hero copy object, so the language switcher swaps
+ * them in place through the data attributes rendered by `localizedText`.
+ */
+import { HiOutlineArrowLongRight } from "react-icons/hi2";
+import CtaButton from "../ui/CtaButton.astro";
+import { copy, localizedText } from "../../i18n";
+
+const cta = localizedText(copy.hero, "cta");
+const seeMyWork = localizedText(copy.hero, "seeMyWork");
+---
+
+<div
+  class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6"
+>
+  <CtaButton href="#contact-me" id="hero-cta" size="lg">
+    <span {...cta.attrs}>{cta.text}</span>
+  </CtaButton>
+
+  <a
+    href="#projects"
+    class="inline-flex items-center gap-2 font-mono text-base text-content-primary underline decoration-content-muted underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover sm:text-lg xl:text-xl"
+  >
+    <span {...seeMyWork.attrs}>{seeMyWork.text}</span>
+    <HiOutlineArrowLongRight
+      aria-hidden="true"
+      className="h-5 w-5 shrink-0 text-content-muted"
+    />
+  </a>
+</div>

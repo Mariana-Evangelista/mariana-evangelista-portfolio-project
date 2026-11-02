@@ -9,6 +9,7 @@
 import "../styles/global.css";
 import SeoHead from "../components/seo/SeoHead.astro";
 import SkipLink from "../components/ui/SkipLink.astro";
+import Hero from "../components/hero/index.astro";
 import Default from "../layouts/Default.astro";
 import { site } from "../config/site";
 
@@ -49,6 +50,8 @@ const fontPreloads = [
   >
     <SkipLink />
 
-    <Default />
+    <Default>
+      <Hero />
+    </Default>
   </body>
 </html>

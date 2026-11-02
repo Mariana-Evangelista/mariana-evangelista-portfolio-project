@@ -16,10 +16,12 @@ import type {
 } from "../types/i18n";
 import { alternateLocale, defaultLocale } from "./locale";
 import { headerCopy, headerNav } from "./header";
+import { heroCopy } from "./hero";
 
 /** Copy of every section, keyed by section id. */
 export const copy = {
   header: headerCopy,
+  hero: heroCopy,
 } as const;
 
 /** A section that ships copy through this registry. */

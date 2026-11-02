@@ -1,0 +1,22 @@
+---
+/**
+ * The sketched thought bubble that opens the hero.
+ *
+ * It carries the greeting "Hello World! I'm" and hands the eye down to the
+ * headline. The illustration is decorative glue between the header and the
+ * name, so it renders at a few fixed rem widths instead of stretching, and it
+ * loads eagerly because it is the first paint of the page.
+ */
+import thoughtBubble from "../../assets/hero/thought-bubble.svg";
+---
+
+<img
+  src={thoughtBubble.src}
+  alt="A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
+  width={thoughtBubble.width}
+  height={thoughtBubble.height}
+  class="h-auto w-[13rem] sm:w-[16rem] md:w-[19rem] lg:w-[22rem] xl:w-[28rem]"
+  loading="eager"
+  fetchpriority="high"
+  decoding="async"
+/>

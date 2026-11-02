@@ -43,3 +43,4 @@ export {
 } from "./store";
 
 export { headerCopy, headerNav } from "./header";
+export { heroCopy } from "./hero";
