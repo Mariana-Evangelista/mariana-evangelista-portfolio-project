@@ -26,7 +26,7 @@
 
 ## Implement language switching behavior
 
-- [ ] 2.2 [section:header] Add a client-side language toggle that swaps all section copy between pt-BR and en without a page reload, driven by a shared locale store and per-section copy objects rather than duplicated markup.
+- [x] 2.2 [section:header] Add a client-side language toggle that swaps all section copy between pt-BR and en without a page reload, driven by a shared locale store and per-section copy objects rather than duplicated markup.
 
 **Files:** src/components/LanguageToggle.tsx, src/i18n/copy.ts, src/i18n/store.ts, src/components/Header.astro
 
