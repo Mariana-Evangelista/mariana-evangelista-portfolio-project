@@ -1,0 +1,49 @@
+---
+/**
+ * The gold support line, the sketched underline, and the lamp aside.
+ *
+ * The line is the emotional bridge between the role description and the
+ * actions, so it gets the brand's hand-made treatment: the shared underline
+ * artwork sits under the words and the lamp sketch lights them from the right.
+ * Both sketches are decorative and are announced by the copy alone. Keeping
+ * them absolutely positioned lets the text keep its natural line height, which
+ * is what holds the primary CTA above the fold on desktop.
+ */
+import lamp from "../../assets/hero/lamp.svg";
+import underline from "../../assets/shared/underline.svg";
+import { copy, localizedText } from "../../i18n";
+
+const supportText = localizedText(copy.hero, "supportText");
+---
+
+<div class="mt-6 flex justify-center sm:mt-7">
+  <div class="relative inline-block">
+    <p
+      class="whitespace-nowrap font-body text-base leading-tight text-action-primary sm:text-lg lg:text-xl xl:text-2xl"
+    >
+      <span {...supportText.attrs}>{supportText.text}</span>
+    </p>
+
+    <img
+      src={underline.src}
+      alt=""
+      aria-hidden="true"
+      width={underline.width}
+      height={underline.height}
+      class="pointer-events-none absolute top-full left-1/2 mt-1 h-auto w-[16rem] max-w-[85vw] -translate-x-1/2 opacity-80 sm:w-[20rem] xl:w-[25rem]"
+      loading="eager"
+      decoding="async"
+    />
+
+    <img
+      src={lamp.src}
+      alt=""
+      aria-hidden="true"
+      width={lamp.width}
+      height={lamp.height}
+      class="pointer-events-none absolute bottom-0 left-full ml-2 hidden h-auto w-[3.5rem] sm:block"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>

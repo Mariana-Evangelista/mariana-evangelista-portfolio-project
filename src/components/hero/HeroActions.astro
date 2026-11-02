@@ -3,14 +3,16 @@
  * The hero action pair.
  *
  * One primary action (the gold pill, the only primary CTA in this view) and
- * one quieter path for visitors who want evidence before talking. The
- * secondary link is set in the mono face with a hand-drawn-style arrow, which
- * makes it read as an aside rather than competing with the pill.
+ * one quieter path for visitors who want evidence before talking. The coffee
+ * sketch sits just left of the pill as a hand-drawn aside, positioned out of
+ * the flow so it never shifts the centered pair. The secondary link is set in
+ * the mono face with an arrow, which keeps it from competing with the pill.
  *
  * Both labels come from the hero copy object, so the language switcher swaps
  * them in place through the data attributes rendered by `localizedText`.
  */
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
+import coffee from "../../assets/hero/coffee.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import { copy, localizedText } from "../../i18n";
 
@@ -19,8 +21,19 @@ const seeMyWork = localizedText(copy.hero, "seeMyWork");
 ---
 
 <div
-  class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6"
+  class="relative mt-5 flex flex-col items-center justify-center gap-3 sm:mt-6 sm:flex-row sm:gap-6 xl:mt-7"
 >
+  <img
+    src={coffee.src}
+    alt=""
+    aria-hidden="true"
+    width={coffee.width}
+    height={coffee.height}
+    class="pointer-events-none absolute right-full bottom-0 mr-2 hidden h-auto w-[4rem] sm:block sm:mr-4 xl:w-[5rem]"
+    loading="eager"
+    decoding="async"
+  />
+
   <CtaButton href="#contact-me" id="hero-cta" size="lg">
     <span {...cta.attrs}>{cta.text}</span>
   </CtaButton>
