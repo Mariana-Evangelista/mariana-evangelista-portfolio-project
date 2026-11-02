@@ -3,8 +3,20 @@
  * Full-screen mobile navigation overlay.
  *
  * Rendered next to the header row so it covers the viewport below the fixed
- * header (which stays visible). `hidden` keeps it out of the a11y tree and the
- * tab order while closed; the hamburger in `HeaderRow.astro` toggles it.
+ * header (which stays visible above it). `hidden` keeps the overlay out of the
+ * accessibility tree and the tab order while closed; the hamburger in
+ * `HeaderRow.astro` toggles it and swaps between the menu and close icons.
+ *
+ * The overlay holds the complete navigation, including the CTA, so nothing in
+ * the compact header is repeated here. Every entry shares the same localized
+ * copy contract as the desktop nav.
+ *
+ * The panel starts exactly at the header's lower edge. Below `sm` it uses the
+ * full remaining viewport height; between `sm` and `md` the desktop row does
+ * not fit yet, so the same panel becomes a compact dropdown anchored under the
+ * header. The header CTA stays visible in that range, so the dropdown never
+ * hides the primary action. Bottom padding follows the device safe area on
+ * phones, keeping the CTA above the home indicator.
  */
 import CtaButton from "../ui/CtaButton.astro";
 import {
@@ -23,29 +35,25 @@ const navLabel = localizedAria(
 const cta = localizedText(copy.header, "cta");
 
 const navLinkClass =
-  "block py-3 font-body leading-tight text-content-primary transition-colors duration-200 hover:text-action-primary";
+  "flex items-center leading-none whitespace-nowrap text-content-primary transition-colors duration-200 hover:text-action-primary";
 ---
 
 <div
   id="mobile-menu"
   hidden
-  class="fixed inset-x-0 top-12 bottom-0 z-40 overflow-y-auto bg-surface-canvas lg:hidden"
+  data-state="closed"
+  class="fixed inset-x-0 top-12 bottom-0 z-40 overflow-y-auto overscroll-contain bg-surface-canvas md:hidden sm:inset-x-auto sm:right-4 sm:bottom-auto sm:max-h-[calc(100dvh-6rem)] sm:w-[16rem] sm:border sm:rounded-lg sm:border-content-primary/10 sm:shadow-asset"
 >
   <nav
     aria-label={navLabel.label}
     {...navLabel.attrs}
-    class="flex min-h-full flex-col px-4 pt-6 pb-7"
+    class="flex min-h-full flex-col sm:min-h-0"
   >
-    <ul class="flex flex-col">
+    <ul class="flex flex-col border-y border-content-primary/10 sm:border-y-0 gap-5 sm:gap-4 px-4 sm:px-3 py-4">
       {
         headerLinks.map((link) => (
           <li>
-            <a
-              href={link.href}
-              data-mobile-nav-link
-              {...link.attrs}
-              class={navLinkClass}
-            >
+            <a href={link.href} {...link.attrs} class={navLinkClass}>
               {link.text}
             </a>
           </li>
@@ -53,8 +61,10 @@ const navLinkClass =
       }
     </ul>
 
-    <CtaButton href="#contact-me" id="mobile-menu-cta" class="mt-auto w-full">
-      <span {...cta.attrs}>{cta.text}</span>
-    </CtaButton>
+    <div class="mt-auto p-2 sm:hidden">
+      <CtaButton href="#contact-me" id="mobile-menu-cta" size="md" class="w-full">
+        <span {...cta.attrs}>{cta.text}</span>
+      </CtaButton>
+    </div>
   </nav>
 </div>

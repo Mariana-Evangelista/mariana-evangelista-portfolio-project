@@ -1,0 +1,36 @@
+---
+/**
+ * Hamburger trigger for the mobile navigation overlay.
+ *
+ * The button owns both icons; `scripts/header-behavior.ts` toggles the
+ * `hidden` utility between them and swaps the accessible name between the
+ * localized "open" and "close" labels. Keeping the trigger in its own
+ * component leaves `HeaderRow.astro` responsible for layout only and gives the
+ * overlay a single, predictable control to point `aria-controls` at.
+ */
+import { FiMenu, FiX } from "react-icons/fi";
+
+import { headerText, headerTextAlt } from "../../i18n";
+
+// The accessible name depends on both locale and open state, so every
+// combination travels in data attributes.
+const menuLabels = {
+  "data-open-menu-en": headerText.openMenuLabel,
+  "data-open-menu-pt-br": headerTextAlt.openMenuLabel,
+  "data-close-menu-en": headerText.closeMenuLabel,
+  "data-close-menu-pt-br": headerTextAlt.closeMenuLabel,
+};
+---
+
+<button
+  id="mobile-menu-button"
+  type="button"
+  aria-label={headerText.openMenuLabel}
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  {...menuLabels}
+  class="inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full text-content-primary transition-colors duration-200 hover:text-action-primary md:hidden"
+>
+  <FiMenu data-menu-icon="open" aria-hidden="true" className="size-3" />
+  <FiX data-menu-icon="close" aria-hidden="true" className="hidden size-3" />
+</button>
