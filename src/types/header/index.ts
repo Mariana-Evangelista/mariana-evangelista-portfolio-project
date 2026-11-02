@@ -38,4 +38,10 @@ export interface HeaderElements {
   languageToggle: HTMLButtonElement | null;
   menuButton: HTMLButtonElement | null;
   menu: HTMLElement | null;
+  /**
+   * Page regions that sit outside the header. They leave the accessibility
+   * tree and the tab order while the overlay is open, so focus can never drift
+   * behind the menu or reach content the overlay is covering.
+   */
+  background: HTMLElement[];
 }

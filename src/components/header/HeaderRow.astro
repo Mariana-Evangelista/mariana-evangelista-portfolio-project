@@ -5,14 +5,13 @@
  * Full-bleed on purpose — the header ignores the max-w content column used by
  * `main`. Logo on the left gutter, desktop nav in the middle of the free
  * space, and the action cluster (language switcher, desktop CTA, hamburger)
- * on the right gutter. The hamburger opens the overlay rendered next to this
- * row by `MobileMenu.astro`.
+ * on the right gutter. `MenuButton.astro` opens the overlay rendered next to
+ * this row by `MobileMenu.astro`.
  */
-import { FiMenu, FiX } from "react-icons/fi";
-
 import logo from "../../assets/shared/logo.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import LanguageToggle from "./LanguageToggle.astro";
+import MenuButton from "./MenuButton.astro";
 import {
   copy,
   headerLinks,
@@ -27,15 +26,6 @@ const navLabel = localizedAria(
   headerTextAlt.primaryNavLabel,
 );
 const cta = localizedText(copy.header, "cta");
-
-// The accessible name depends on both locale and open state, so every
-// combination travels in data attributes.
-const menuLabels = {
-  "data-open-menu-en": headerText.openMenuLabel,
-  "data-open-menu-pt-br": headerTextAlt.openMenuLabel,
-  "data-close-menu-en": headerText.closeMenuLabel,
-  "data-close-menu-pt-br": headerTextAlt.closeMenuLabel,
-};
 
 const navLinkClass =
   "font-body leading-none text-content-muted transition-colors duration-200 hover:text-content-primary";
@@ -81,17 +71,6 @@ const navLinkClass =
       </CtaButton>
     </div>
 
-    <button
-      id="mobile-menu-button"
-      type="button"
-      aria-label={headerText.openMenuLabel}
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      {...menuLabels}
-      class="inline-flex h-6 w-6 cursor-pointer touch-manipulation items-center justify-center rounded-full text-content-primary transition-colors duration-200 hover:text-action-primary sm:hidden"
-    >
-      <FiMenu data-menu-icon="open" aria-hidden="true" className="size-3" />
-      <FiX data-menu-icon="close" aria-hidden="true" className="hidden size-3" />
-    </button>
+    <MenuButton />
   </div>
 </div>

@@ -25,26 +25,36 @@ import type { Locale } from "../../../types/i18n";
 import type { HeaderElements } from "../../../types/header";
 import { localeStore } from "../../../i18n/store";
 import { applyDocumentLocale } from "../../../utils/locale-dom";
+import { getBackgroundRegions } from "../utils/background";
 import { getFocusableElements, trapFocus } from "../utils/focus";
 
 /** Matches the `sm` breakpoint where the desktop navigation takes over. */
 const DESKTOP_QUERY = "(min-width: 640px)";
 
-const findHeaderElements = (): HeaderElements => ({
-  root: document.documentElement,
-  languageToggle: document.querySelector<HTMLButtonElement>("#language-toggle"),
-  menuButton: document.querySelector<HTMLButtonElement>("#mobile-menu-button"),
-  menu: document.querySelector<HTMLElement>("#mobile-menu"),
-});
+const findHeaderElements = (): HeaderElements => {
+  const menuButton = document.querySelector<HTMLButtonElement>(
+    "#mobile-menu-button",
+  );
+  const header = menuButton?.closest<HTMLElement>("header") ?? null;
+
+  return {
+    root: document.documentElement,
+    languageToggle:
+      document.querySelector<HTMLButtonElement>("#language-toggle"),
+    menuButton,
+    menu: document.querySelector<HTMLElement>("#mobile-menu"),
+    background: header ? getBackgroundRegions(header) : [],
+  };
+};
 
 const initHeader = ({
   root,
   languageToggle,
   menuButton,
   menu,
+  background,
 }: HeaderElements) => {
   const header = menuButton?.closest<HTMLElement>("header") ?? null;
-  const pageContent = document.querySelector<HTMLElement>("#main");
   const isMenuOpen = () => Boolean(menu && !menu.hidden);
 
   /** The hamburger label follows both the locale and the open state. */
@@ -84,13 +94,18 @@ const initHeader = ({
     if (!menu || !menuButton) return;
 
     menu.hidden = !open;
+    menu.dataset.state = open ? "open" : "closed";
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.dataset.state = open ? "open" : "closed";
     root.classList.toggle("overflow-hidden", open);
 
-    // The overlay covers the page, so the content behind it should also leave
-    // the accessibility tree and the tab order until the menu closes.
-    if (pageContent) pageContent.inert = open;
+    // The overlay covers the page, so everything outside the header should
+    // leave the accessibility tree and the tab order until the menu closes.
+    // `background` is resolved from the DOM once, so later sections and the
+    // footer are covered without extra wiring.
+    background.forEach((region) => {
+      region.inert = open;
+    });
 
     document.querySelectorAll<SVGElement>("[data-menu-icon]").forEach((icon) => {
       const closesMenu = icon.dataset.menuIcon === "close";
@@ -121,6 +136,13 @@ const initHeader = ({
     if (target instanceof Element && target.closest("a")) {
       setMenuOpen(false);
     }
+  });
+
+  // A hash change can also come from browser history or another control, not
+  // just from a link inside the header. Closing here keeps the menu from
+  // floating over a destination the visitor has already chosen.
+  window.addEventListener("hashchange", () => {
+    if (isMenuOpen()) setMenuOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {

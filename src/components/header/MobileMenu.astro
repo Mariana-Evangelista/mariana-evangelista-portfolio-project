@@ -10,6 +10,11 @@
  * The overlay holds the complete navigation, including the CTA, so nothing in
  * the compact header is repeated here. Every entry shares the same localized
  * copy contract as the desktop nav.
+ *
+ * The panel starts exactly at the header's lower edge and uses the full
+ * remaining viewport height. Bottom padding follows the device safe area, so
+ * the CTA stays above the home indicator on notched phones without shifting
+ * the panel's bounding box.
  */
 import CtaButton from "../ui/CtaButton.astro";
 import {
@@ -34,12 +39,13 @@ const navLinkClass =
 <div
   id="mobile-menu"
   hidden
+  data-state="closed"
   class="fixed inset-x-0 top-12 bottom-0 z-40 overflow-y-auto overscroll-contain bg-surface-canvas sm:hidden"
 >
   <nav
     aria-label={navLabel.label}
     {...navLabel.attrs}
-    class="flex min-h-full flex-col px-2 pt-4 pb-5"
+    class="flex min-h-full flex-col px-2 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
   >
     <ul class="flex flex-col border-y border-content-primary/10">
       {
