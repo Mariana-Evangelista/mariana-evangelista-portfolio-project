@@ -5,8 +5,10 @@
  * It carries the greeting "Hello World! I'm" and hands the eye down to the
  * headline. The artwork is decorative glue between the header and the name, so
  * it keeps the PageSpec alt text but is sized from the spacing scale rather
- * than stretched to the column width. It loads eagerly because it is part of
- * the first paint.
+ * than stretched to the column width. At the reference desktop width it sits at
+ * its natural 526-unit width, which is what puts its drawn edge at the same
+ * scale as the headline below. It loads eagerly because it is part of the
+ * first paint.
  */
 import thoughtBubble from "../../assets/hero/thought-bubble.svg";
 ---
@@ -16,7 +18,7 @@ import thoughtBubble from "../../assets/hero/thought-bubble.svg";
   alt="A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
   width={thoughtBubble.width}
   height={thoughtBubble.height}
-  class="h-auto w-[11rem] sm:w-[13rem] md:w-[16rem] lg:w-[18rem] xl:w-[20rem]"
+  class="h-auto w-[13rem] sm:w-[20rem] md:w-[24rem] lg:w-[28rem] xl:w-[32.875rem]"
   loading="eager"
   fetchpriority="high"
   decoding="async"
