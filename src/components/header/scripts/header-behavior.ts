@@ -10,8 +10,15 @@
  *    translation strings and every section keeps a single copy of its markup.
  *    The visible locale code is just another localized node, so the switcher
  *    adds no update path of its own.
- * 2. The mobile overlay (open/close, focus trap, Escape) is wired once by
+ *
+ * 2. The mobile overlay (open/close, focus management, Escape) is wired once by
  *    `initHeader` against the elements the header renders.
+ *
+ * The overlay sits below the fixed header, so the header row — logo, language
+ * switcher, hamburger — stays visible and interactive while the menu is open.
+ * Keyboard focus cycles through the whole header in visual order, which keeps
+ * those visible controls reachable without letting focus escape behind the
+ * overlay.
  */
 
 import type { Locale } from "../../../types/i18n";
@@ -19,7 +26,8 @@ import type { HeaderElements } from "../../../types/header";
 import { localeStore } from "../../../i18n/store";
 import { applyDocumentLocale } from "../../../utils/locale-dom";
 
-const DESKTOP_QUERY = "(min-width: 1024px)";
+/** Matches the `sm` breakpoint where the desktop navigation takes over. */
+const DESKTOP_QUERY = "(min-width: 640px)";
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -36,6 +44,8 @@ const initHeader = ({
   menuButton,
   menu,
 }: HeaderElements) => {
+  const header = menuButton?.closest<HTMLElement>("header") ?? null;
+  const pageContent = document.querySelector<HTMLElement>("#main");
   const isMenuOpen = () => Boolean(menu && !menu.hidden);
 
   /** The hamburger label follows both the locale and the open state. */
@@ -68,8 +78,17 @@ const initHeader = ({
   // and again on every change, so first paint and toggles share one path.
   localeStore.subscribe(renderLocale);
 
-  const getMenuFocusables = (): HTMLElement[] =>
-    menu ? Array.from(menu.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
+  /**
+   * Every focusable element the open header exposes, in DOM/visual order.
+   * Hidden desktop links report no client rects, so they are skipped.
+   */
+  const getFocusables = (): HTMLElement[] => {
+    if (!header) return [];
+
+    return Array.from(header.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (element) => element.getClientRects().length > 0,
+    );
+  };
 
   const setMenuOpen = (
     open: boolean,
@@ -82,6 +101,10 @@ const initHeader = ({
     menuButton.dataset.state = open ? "open" : "closed";
     root.classList.toggle("overflow-hidden", open);
 
+    // The overlay covers the page, so the content behind it should also leave
+    // the accessibility tree and the tab order until the menu closes.
+    if (pageContent) pageContent.inert = open;
+
     document.querySelectorAll<SVGElement>("[data-menu-icon]").forEach((icon) => {
       const closesMenu = icon.dataset.menuIcon === "close";
       icon.classList.toggle("hidden", open !== closesMenu);
@@ -90,7 +113,7 @@ const initHeader = ({
     syncMenuButtonLabel(localeStore.getLocale());
 
     if (open) {
-      getMenuFocusables()[0]?.focus();
+      menu.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     } else if (restoreFocus) {
       menuButton.focus();
     }
@@ -102,8 +125,15 @@ const initHeader = ({
 
   menuButton?.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
 
-  menu?.querySelectorAll<HTMLElement>("[data-mobile-nav-link]").forEach((link) => {
-    link.addEventListener("click", () => setMenuOpen(false));
+  // Following any link in the header dismisses the overlay, including the logo
+  // and the menu's CTA, so the page never scrolls underneath an open menu.
+  header?.addEventListener("click", (event) => {
+    if (!isMenuOpen()) return;
+
+    const target = event.target;
+    if (target instanceof Element && target.closest("a")) {
+      setMenuOpen(false);
+    }
   });
 
   document.addEventListener("keydown", (event) => {
@@ -117,7 +147,7 @@ const initHeader = ({
 
     if (event.key !== "Tab") return;
 
-    const focusable = getMenuFocusables();
+    const focusable = getFocusables();
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (!first || !last) return;

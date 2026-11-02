@@ -38,7 +38,7 @@
 
 ## Build mobile menu overlay
 
-- [ ] 3.1 [section:header] Implement the hamburger menu that opens a full-screen navigation overlay containing all nav links and the CTA. The header stays visible above the overlay with the logo far left and the language switcher beside the hamburger button.
+- [x] 3.1 [section:header] Implement the hamburger menu that opens a full-screen navigation overlay containing all nav links and the CTA. The header stays visible above the overlay with the logo far left and the language switcher beside the hamburger button.
 
 **Files:** src/components/MobileMenu.tsx, src/components/Header.astro
 
