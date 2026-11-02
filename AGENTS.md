@@ -13,6 +13,14 @@
 - Use Tailwind classes only. Never `<style>` tags or `style=""` attributes.
 - Use `react-icons` for all interface icons.
 
+## Copy and i18n
+
+- `page-spec.json` is the only source of visible copy. Never hardcode, duplicate, or re-type user-facing strings in components, layouts, section modules, or tests.
+- Section copy modules live in `src/i18n/sections/<section>.ts` and read the spec through `copyFromSpec` from `src/i18n/page-spec.ts`.
+- Keep shared i18n infrastructure at the root of `src/i18n/` (`index.ts`, `locale.ts`, `store.ts`, `localized.ts`, `page-spec.ts`). Do not create per-locale files (`en.ts`, `pt.ts`) or a parallel copy registry.
+- Tests in `tests/project/` derive expected copy from `tests/utils/copy.ts` or `page-spec.json`, never from literal strings.
+- If a needed string is missing from the spec, report it instead of inventing copy. Changing a text is a `page-spec.json`-only edit.
+
 ## Task planning
 
 - Group tasks by vertical slice (hero, social proof, FAQ, form), not by layer.

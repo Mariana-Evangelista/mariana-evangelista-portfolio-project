@@ -10,15 +10,14 @@
  * scale as the headline below. It loads eagerly because it is part of the
  * first paint.
  */
+import { Image } from "astro:assets";
 import thoughtBubble from "../../assets/hero/thought-bubble.svg";
 ---
 
-<img
-  src={thoughtBubble.src}
+<Image
+  src={thoughtBubble}
   alt="A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
-  width={thoughtBubble.width}
-  height={thoughtBubble.height}
-  class="h-auto w-[13rem] sm:w-[20rem] md:w-[24rem] lg:w-[28rem] xl:w-[32.875rem]"
+  class="h-auto w-[18rem] md:w-[24rem] lg:w-[26rem]"
   loading="eager"
   fetchpriority="high"
   decoding="async"

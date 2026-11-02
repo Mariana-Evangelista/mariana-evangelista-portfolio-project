@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { headerCopy } from "../../utils/copy";
 
 /**
  * Header slice contract (task 2.1).
@@ -44,11 +45,11 @@ test.describe("header — desktop", () => {
     const links = nav.getByRole("link");
     await expect(links).toHaveCount(5);
     await expect(links).toHaveText([
-      "Home",
-      "About Me",
-      "Services",
-      "Projects",
-      "Contact Me",
+      headerCopy.en.home,
+      headerCopy.en.aboutMe,
+      headerCopy.en.services,
+      headerCopy.en.projects,
+      headerCopy.en.contactMe,
     ]);
 
     const toggle = page.locator("#language-toggle");
@@ -94,19 +95,28 @@ test.describe("header — desktop", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(toggle).toHaveAttribute(
       "aria-label",
-      "Language: Switch to Portuguese",
+      `${headerCopy.en.languageLabel}: Switch to Portuguese`,
     );
 
     await toggle.click();
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-    await expect(nav.getByRole("link").nth(1)).toHaveText("Sobre mim");
-    await expect(page.locator("#header-cta")).toHaveText("Saiba Mais!");
-    await expect(toggle).toHaveAttribute("aria-label", "Idioma: Mudar para inglês");
+    await expect(nav.getByRole("link").nth(1)).toHaveText(
+      headerCopy["pt-BR"].aboutMe,
+    );
+    await expect(page.locator("#header-cta")).toHaveText(
+      headerCopy["pt-BR"].cta,
+    );
+    await expect(toggle).toHaveAttribute(
+      "aria-label",
+      `${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
+    );
 
     await toggle.click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(nav.getByRole("link").nth(1)).toHaveText("About Me");
+    await expect(nav.getByRole("link").nth(1)).toHaveText(
+      headerCopy.en.aboutMe,
+    );
   });
 });
 

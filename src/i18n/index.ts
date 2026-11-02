@@ -1,10 +1,11 @@
 /**
  * Single entry point for copy and the active locale.
  *
- * Sections import from here (or from the focused `./copy` / `./store` modules)
- * and never reach into another section's file. The public surface is:
+ * Sections import from here and never reach into another section's module. The
+ * public surface is:
  *
- * - `copy` / `copyFor` — per-section copy objects for both locales
+ * - section copy (`heroCopy`, `headerCopy`, ...) read from `page-spec.json`
+ * - `copyFromSpec` — the helper new section modules use to read the spec
  * - `localizedText` / `localizedPair` / `localizedAria` — render the default
  *   locale while carrying the alternate one in data attributes
  * - `localeStore` — the shared client-side store that swaps those attributes
@@ -19,17 +20,17 @@ export {
   resolveInitialLocale,
 } from "./locale";
 
+export { copyFromSpec } from "./page-spec";
+export { localizedAria, localizedPair, localizedText } from "./localized";
+
 export {
-  copy,
-  copyFor,
+  headerCopy,
   headerLinks,
+  headerNav,
   headerText,
   headerTextAlt,
-  localizedAria,
-  localizedPair,
-  localizedText,
-} from "./copy";
-export type { SectionId } from "./copy";
+} from "./sections/header";
+export { heroCopy } from "./sections/hero";
 
 export {
   getLocale,
@@ -41,6 +42,3 @@ export {
   subscribeLocale,
   toggleLocale,
 } from "./store";
-
-export { headerCopy, headerNav } from "./header";
-export { heroCopy } from "./hero";

@@ -2,31 +2,27 @@
  * Site-wide constants used by layouts, metadata, robots.txt, and the sitemap.
  * Keeping them in one module prevents the canonical URL and social metadata
  * from drifting apart as the landing page evolves.
+ *
+ * SEO copy and the base URL come from `page-spec.json`, the single source of
+ * truth for page text. Editing the spec updates the rendered metadata without
+ * touching this file.
  */
 
-const keywords: string[] = [
-  "Software Developer",
-  "UI/UX Designer",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Portfolio",
-];
+import pageSpec from "../../page-spec.json";
 
 export const site = {
   name: "Mariana Evangelista",
-  title: "Mariana Evangelista - Software Developer | UI/UX Designer",
-  description:
-    "Software Developer and designer building web apps with React, Next.js, TypeScript and Node.js. Explore my projects and get in touch.",
-  url: "https://mevangelista.com",
+  title: pageSpec.seo.title,
+  description: pageSpec.seo.description,
+  url: pageSpec.project.baseUrl,
   locale: "en_US",
-  language: "en",
-  robots: "index,follow",
-  keywords,
+  language: pageSpec.project.language,
+  robots: pageSpec.seo.robots,
+  keywords: pageSpec.seo.keywords,
   themeColor: "#011526",
   ogImage: {
     path: "",
-    alt: "Mariana Evangelista - Software Developer | UI/UX Designer",
+    alt: pageSpec.seo.title,
     width: 1200,
     height: 800,
     type: "image/png",

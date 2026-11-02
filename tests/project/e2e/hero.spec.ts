@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { heroCopy } from "../../utils/copy";
 
 /**
  * Hero slice contract (task 4.1).
@@ -28,20 +29,16 @@ test.describe("hero", () => {
     // The hero owns the document's only top-level heading.
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
-      "Mariana Evangelista",
+      heroCopy.en.name,
     );
 
     const headline = hero.getByRole("heading", { level: 1 });
     await expect(headline).toHaveCSS("font-family", /BBH Bartle/);
     await expect(headline).toHaveCSS("color", "rgb(204, 156, 51)");
 
-    await expect(hero).toContainText(
-      "Software Developer | UI/UX Designer",
-    );
-    await expect(hero).toContainText(
-      "Building unique solutions that convert with creativity.",
-    );
-    await expect(hero).toContainText("I'll help you bring your ideas to life.");
+    await expect(hero).toContainText(heroCopy.en.role);
+    await expect(hero).toContainText(heroCopy.en.subtitle);
+    await expect(hero).toContainText(heroCopy.en.supportText);
   });
 
   test("pairs the primary CTA with the secondary work link", async ({
@@ -50,12 +47,12 @@ test.describe("hero", () => {
     const cta = page.locator("#hero-cta");
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute("href", "#contact-me");
-    await expect(cta).toHaveText("Let's Talk!");
+    await expect(cta).toHaveText(heroCopy.en.cta);
     await expect(cta).toHaveCSS("background-color", "rgb(204, 156, 51)");
 
     const secondary = page.locator("#hero-cta + a");
     await expect(secondary).toHaveAttribute("href", "#projects");
-    await expect(secondary).toContainText("See my work");
+    await expect(secondary).toContainText(heroCopy.en.seeMyWork);
 
     // The CTA is above the fold on the reference desktop viewport.
     const box = await cta.boundingBox();
@@ -103,17 +100,13 @@ test.describe("hero", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
-      "Mariana Evangelista",
+      heroCopy["pt-BR"].name,
     );
-    await expect(hero).toContainText(
-      "Construindo soluções únicas que convertem com criatividade.",
-    );
-    await expect(hero).toContainText(
-      "Eu te ajudo a transformar suas ideias em realidade.",
-    );
-    await expect(page.locator("#hero-cta")).toHaveText("Vamos conversar!");
+    await expect(hero).toContainText(heroCopy["pt-BR"].subtitle);
+    await expect(hero).toContainText(heroCopy["pt-BR"].supportText);
+    await expect(page.locator("#hero-cta")).toHaveText(heroCopy["pt-BR"].cta);
     await expect(hero.locator("#hero-cta + a")).toContainText(
-      "Conheça meu trabalho",
+      heroCopy["pt-BR"].seeMyWork,
     );
   });
 });

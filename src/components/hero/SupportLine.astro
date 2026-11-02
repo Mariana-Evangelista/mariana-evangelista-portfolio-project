@@ -11,39 +11,36 @@
  * the column width so the longer pt-BR sentence wraps instead of clipping at
  * narrow viewports.
  */
+import { Image } from "astro:assets";
 import lamp from "../../assets/hero/lamp.svg";
 import underline from "../../assets/shared/underline.svg";
-import { copy, localizedText } from "../../i18n";
+import { heroCopy, localizedText } from "../../i18n";
 
-const supportText = localizedText(copy.hero, "supportText");
+const supportText = localizedText(heroCopy, "supportText");
 ---
 
-<div class="mt-6 flex justify-center sm:mt-7">
+<div class="mt-6 flex justify-center">
   <div class="relative inline-block max-w-full">
     <p
-      class="text-balance font-body text-base leading-tight text-action-primary sm:text-lg lg:text-xl xl:text-2xl"
+      class="text-balance font-body sm:text-base leading-tight text-action-primary sm:text-lg lg:text-xl xl:text-2xl"
     >
       <span {...supportText.attrs}>{supportText.text}</span>
     </p>
 
-    <img
-      src={underline.src}
+    <Image
+      src={underline}
       alt=""
       aria-hidden="true"
-      width={underline.width}
-      height={underline.height}
       class="pointer-events-none absolute top-full left-1/2 mt-2 h-auto w-[16rem] max-w-[85vw] -translate-x-1/2 opacity-80 sm:w-[20rem] xl:w-[25rem]"
       loading="eager"
       decoding="async"
     />
 
-    <img
-      src={lamp.src}
+    <Image
+      src={lamp}
       alt=""
       aria-hidden="true"
-      width={lamp.width}
-      height={lamp.height}
-      class="pointer-events-none absolute -bottom-2 left-full -ml-2 hidden h-auto w-[4.5rem] sm:block lg:w-[5.5rem] xl:w-[6rem]"
+      class="pointer-events-none absolute -bottom-2 pl-4 left-full -ml-2 hidden h-auto w-[4.5rem] sm:block lg:w-[5.5rem] xl:w-[6rem]"
       loading="eager"
       decoding="async"
     />
