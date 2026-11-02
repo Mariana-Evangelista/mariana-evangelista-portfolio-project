@@ -1,16 +1,23 @@
 /**
  * Client behaviour for the fixed header.
  *
- * Two concerns share the header: the locale switcher (persisted in
- * localStorage, applied to every `data-i18n-*` node on the page) and the
- * mobile overlay (open/close, focus trap, Escape). Both are wired once by
- * `initHeader` against the elements the header renders.
+ * Two concerns share the header:
+ *
+ * 1. The locale switcher delegates to the shared locale store (`./i18n/store`).
+ *    The store resolves the initial locale, persists changes, and notifies this
+ *    module, which applies all localized copy through `applyDocumentLocale`.
+ *    Copy is imported nowhere in this file, so the browser bundle stays free of
+ *    translation strings and every section keeps a single copy of its markup.
+ * 2. The mobile overlay (open/close, focus trap, Escape) is wired once by
+ *    `initHeader` against the elements the header renders.
  */
 
-import type { HeaderElements } from "../../../types/header";
 import type { Locale } from "../../../types/i18n";
+import type { HeaderElements } from "../../../types/header";
+import { localeCodes } from "../../../i18n/locale";
+import { localeStore } from "../../../i18n/store";
+import { applyDocumentLocale } from "../../../utils/locale-dom";
 
-const STORAGE_KEY = "mariana-locale";
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -23,54 +30,6 @@ const findHeaderElements = (): HeaderElements => ({
   menu: document.querySelector<HTMLElement>("#mobile-menu"),
 });
 
-const isLocale = (value: string | null): value is Locale =>
-  value === "en" || value === "pt-BR";
-
-/**
- * Locale the document was rendered in. Reading `<html lang>` keeps this module
- * out of the copy graph, so no copy ships to the browser; "en" is only a
- * last-resort default for a document that declares an unknown language.
- */
-const renderedLocale = (root: HTMLElement): Locale =>
-  isLocale(root.lang) ? root.lang : "en";
-
-/** Persisted choice, if any. */
-const readStoredLocale = (): Locale | null => {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return isLocale(stored) ? stored : null;
-  } catch {
-    return null;
-  }
-};
-
-const storeLocale = (locale: Locale) => {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, locale);
-  } catch {
-    // Private browsing or a blocked storage partition: the toggle still works.
-  }
-};
-
-/** Swaps every string the header owns, plus any section that opts in later. */
-const swapPageCopy = (locale: Locale) => {
-  document.querySelectorAll<HTMLElement>("[data-i18n-en]").forEach((el) => {
-    const value =
-      locale === "pt-BR" ? el.dataset.i18nPtBr : el.dataset.i18nEn;
-    if (value) el.textContent = value;
-  });
-
-  document
-    .querySelectorAll<HTMLElement>("[data-i18n-aria-en]")
-    .forEach((el) => {
-      const value =
-        locale === "pt-BR"
-          ? el.dataset.i18nAriaPtBr
-          : el.dataset.i18nAriaEn;
-      if (value) el.setAttribute("aria-label", value);
-    });
-};
-
 const initHeader = ({
   root,
   languageToggle,
@@ -78,12 +37,10 @@ const initHeader = ({
   menuButton,
   menu,
 }: HeaderElements) => {
-  let locale: Locale = readStoredLocale() ?? renderedLocale(root);
-
   const isMenuOpen = () => Boolean(menu && !menu.hidden);
 
   /** The hamburger label follows both the locale and the open state. */
-  const syncMenuButtonLabel = () => {
+  const syncMenuButtonLabel = (locale: Locale) => {
     if (!menuButton) return;
 
     const ptBR = locale === "pt-BR";
@@ -102,31 +59,20 @@ const initHeader = ({
     if (label) menuButton.setAttribute("aria-label", label);
   };
 
-  const applyLocale = (next: Locale) => {
-    locale = next;
-    root.lang = next;
-    root.dataset.locale = next;
-
-    swapPageCopy(next);
+  /** Applies the active locale to the document and to header-only chrome. */
+  const renderLocale = (locale: Locale) => {
+    applyDocumentLocale(locale);
 
     if (languageCode) {
-      languageCode.textContent = next === "pt-BR" ? "PT" : "EN";
+      languageCode.textContent = localeCodes[locale];
     }
 
-    syncMenuButtonLabel();
+    syncMenuButtonLabel(locale);
   };
 
-  const setLocale = (next: Locale) => {
-    if (next === locale) return;
-
-    applyLocale(next);
-    storeLocale(next);
-    document.dispatchEvent(
-      new CustomEvent<{ locale: Locale }>("localechange", {
-        detail: { locale: next },
-      }),
-    );
-  };
+  // Runs immediately with the resolved locale (stored choice or `<html lang>`)
+  // and again on every change, so first paint and toggles share one path.
+  localeStore.subscribe(renderLocale);
 
   const getMenuFocusables = (): HTMLElement[] =>
     menu ? Array.from(menu.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
@@ -147,7 +93,7 @@ const initHeader = ({
       icon.classList.toggle("hidden", open !== closesMenu);
     });
 
-    syncMenuButtonLabel();
+    syncMenuButtonLabel(localeStore.getLocale());
 
     if (open) {
       getMenuFocusables()[0]?.focus();
@@ -157,7 +103,7 @@ const initHeader = ({
   };
 
   languageToggle?.addEventListener("click", () => {
-    setLocale(locale === "en" ? "pt-BR" : "en");
+    localeStore.toggleLocale();
   });
 
   menuButton?.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
@@ -194,8 +140,6 @@ const initHeader = ({
   window.matchMedia(DESKTOP_QUERY).addEventListener("change", (event) => {
     if (event.matches) setMenuOpen(false);
   });
-
-  applyLocale(locale);
 };
 
 initHeader(findHeaderElements());
