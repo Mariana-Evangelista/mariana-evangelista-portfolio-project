@@ -186,6 +186,21 @@ test("all five brand typefaces are available", async ({ page }) => {
 
   const families = pageSpec.brand.fonts;
 
+  // Font loading is asynchronous and can still be settling while the suite
+  // runs in parallel, so wait until every face is genuinely available before
+  // probing the computed typography.
+  await page.waitForFunction(
+    async (names: string[]) => {
+      await Promise.all(
+        names.map((name) => document.fonts.load(`40px "${name}"`)),
+      );
+      await document.fonts.ready;
+      return names.every((name) => document.fonts.check(`40px "${name}"`));
+    },
+    families,
+    { timeout: 15_000 },
+  );
+
   const result = await page.evaluate(
     async ({ families, typography }) => {
       await Promise.all(

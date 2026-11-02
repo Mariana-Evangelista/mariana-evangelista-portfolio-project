@@ -3,10 +3,11 @@
  * The fixed row itself.
  *
  * Full-bleed on purpose — the header ignores the max-w content column used by
- * `main`. Logo on the left gutter, desktop nav in the middle of the free
- * space, and the action cluster (language switcher, desktop CTA, hamburger)
- * on the right gutter. `MenuButton.astro` opens the overlay rendered next to
- * this row by `MobileMenu.astro`.
+ * `main`. Logo on the left gutter, desktop nav (from `md`) in the middle of the
+ * free space, and the action cluster (language switcher, desktop CTA,
+ * hamburger) on the right gutter. `MenuButton.astro` opens the overlay
+ * rendered next to this row by `MobileMenu.astro`. The CTA stays visible from
+ * `sm` upwards so the compact dropdown never hides the primary action.
  */
 import logo from "../../assets/shared/logo.svg";
 import CtaButton from "../ui/CtaButton.astro";
@@ -28,13 +29,13 @@ const navLabel = localizedAria(
 const cta = localizedText(copy.header, "cta");
 
 const navLinkClass =
-  "font-body leading-none text-content-muted transition-colors duration-200 hover:text-content-primary";
+  "font-body leading-none max-sm:text-sm text-content-muted transition-colors duration-200 hover:text-content-primary";
 ---
 
 <div
   class="flex h-full w-full items-center justify-between px-2 sm:px-4 2xl:px-6"
 >
-  <div class="flex items-center justify-center">
+  <div class="flex shrink-0 items-center justify-center">
     <a href="#hero">
       <img
         src={logo.src}
@@ -51,7 +52,7 @@ const navLinkClass =
   <nav
     aria-label={navLabel.label}
     {...navLabel.attrs}
-    class="hidden items-center gap-4 text-sm sm:flex lg:text-base xl:gap-5"
+    class="hidden items-center gap-4 text-sm whitespace-nowrap md:flex lg:text-base xl:gap-5"
   >
     {
       headerLinks.map((link) => (
@@ -62,7 +63,7 @@ const navLinkClass =
     }
   </nav>
 
-  <div class="flex items-center justify-self-end gap-2 lg:gap-4">
+  <div class="flex shrink-0 items-center justify-self-end gap-2 lg:gap-4">
     <LanguageToggle />
 
     <div class="hidden sm:block">

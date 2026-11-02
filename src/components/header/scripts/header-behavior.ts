@@ -28,8 +28,8 @@ import { applyDocumentLocale } from "../../../utils/locale-dom";
 import { getBackgroundRegions } from "../utils/background";
 import { getFocusableElements, trapFocus } from "../utils/focus";
 
-/** Matches the `sm` breakpoint where the desktop navigation takes over. */
-const DESKTOP_QUERY = "(min-width: 640px)";
+/** Matches the `md` breakpoint where the desktop navigation takes over. */
+const DESKTOP_QUERY = "(min-width: 768px)";
 
 const findHeaderElements = (): HeaderElements => {
   const menuButton = document.querySelector<HTMLButtonElement>(
@@ -136,6 +136,19 @@ const initHeader = ({
     if (target instanceof Element && target.closest("a")) {
       setMenuOpen(false);
     }
+  });
+
+  // Clicking anywhere outside the menu dismisses the dropdown. The trigger is
+  // excluded on purpose: its own click handler owns opening/closing, and this
+  // listener would otherwise close the menu on the same click that opened it.
+  document.addEventListener("click", (event) => {
+    if (!isMenuOpen()) return;
+
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (menu?.contains(target) || menuButton?.contains(target)) return;
+
+    setMenuOpen(false);
   });
 
   // A hash change can also come from browser history or another control, not
