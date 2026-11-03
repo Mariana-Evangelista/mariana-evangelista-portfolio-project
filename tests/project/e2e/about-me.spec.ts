@@ -10,6 +10,11 @@ import { aboutMeCopy } from "../../utils/copy";
  * when the copy changes. Geometry is verified on the reference desktop
  * viewport: the photo belongs on the left, the arrow above and slightly left
  * of the heading, and the facts in the right column.
+ *
+ * Below `md` the layout is vertical and reads heading → photo → facts: the copy
+ * comes first, the photo sits under the heading, and the arrow is hidden
+ * because it has no heading to point at. From `md` the row is horizontal again
+ * in every project viewport.
  */
 
 interface SpecAsset {
@@ -70,17 +75,30 @@ test.describe("about me", () => {
       ).toHaveText(aboutMeCopy.en[key]);
     }
 
-    for (const assetId of ["about-photo", "about-arrow-illustration"]) {
-      const illustration = sketch(page, assetId);
+    const photo = sketch(page, "about-photo");
 
-      await expect(illustration, `${assetId} should render once`).toHaveCount(
-        1,
-      );
-      await expect(illustration).toBeVisible();
-      await expect(illustration).toHaveAttribute(
-        "alt",
-        specAsset(assetId).alt ?? "",
-      );
+    await expect(photo, "about-photo should render once").toHaveCount(1);
+    await expect(photo).toBeVisible();
+    await expect(photo).toHaveAttribute(
+      "alt",
+      specAsset("about-photo").alt ?? "",
+    );
+
+    const arrow = sketch(page, "about-arrow-illustration");
+
+    await expect(arrow, "about-arrow-illustration should render once").toHaveCount(
+      1,
+    );
+    await expect(arrow).toHaveAttribute(
+      "alt",
+      specAsset("about-arrow-illustration").alt ?? "",
+    );
+
+    // The arrow only has a heading to point at while the row is horizontal.
+    if ((page.viewportSize()?.width ?? 0) >= 768) {
+      await expect(arrow).toBeVisible();
+    } else {
+      await expect(arrow).toBeHidden();
     }
   });
 
@@ -107,6 +125,44 @@ test.describe("about me", () => {
     // edge is compared: the drawn arrow itself ends well above the text.
     expect(arrow.y).toBeLessThan(heading.y);
     expect(arrow.x).toBeLessThan(heading.x);
+  });
+
+  test("orders heading, photo, and facts below md and keeps the row from md", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "The viewport matrix only needs to run once.",
+    );
+
+    for (const width of [320, 375, 639, 640, 767, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const label = `${width}px`;
+      const photo = await boxOf(sketch(page, "about-photo"));
+      const heading = await boxOf(page.locator("#about-me-title"));
+      const facts = await boxOf(page.locator("#about-me ul"));
+      const arrow = sketch(page, "about-arrow-illustration");
+
+      if (width < 768) {
+        // Vertical: the heading, then the photo, then the facts.
+        expect(heading.y + heading.height, label).toBeLessThanOrEqual(
+          photo.y + 1,
+        );
+        expect(photo.y + photo.height, label).toBeLessThanOrEqual(facts.y + 1);
+        await expect(arrow, label).toBeHidden();
+      } else {
+        // Horizontal: the photo owns the left column and the arrow annotates
+        // the heading again.
+        expect(photo.x + photo.width, label).toBeLessThanOrEqual(
+          heading.x + 1,
+        );
+        expect(photo.x + photo.width, label).toBeLessThanOrEqual(facts.x + 1);
+        await expect(arrow, label).toBeVisible();
+      }
+    }
   });
 
   test("swaps the section copy when the language toggles", async ({ page }) => {
