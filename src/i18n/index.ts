@@ -20,7 +20,7 @@ export {
   resolveInitialLocale,
 } from "./locale";
 
-export { copyFromSpec } from "./page-spec";
+export { assetAltFromSpec, copyFromSpec } from "./page-spec";
 export { localizedAria, localizedPair, localizedText } from "./localized";
 
 export {

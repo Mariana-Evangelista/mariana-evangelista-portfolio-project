@@ -13,9 +13,11 @@
  *
  * Placement contract:
  * - the underline is anchored to the wrapper's bottom edge and centered on the
- *   sentence, with a small `mt-3` gap so it never touches the glyphs
+ *   sentence, one spacing step below the line box so it reads as a drawn
+ *   underline rather than a separate rule
  * - the lamp hangs off the wrapper's right edge at `left-full`, aligned to the
- *   text baseline; it is hidden below `sm` where the gutter is too narrow
+ *   text baseline and sized to the same drawn scale as the cup; it is hidden
+ *   below `sm` where the gutter is too narrow
  *
  * Both drawings keep their natural aspect ratio and stay inside the hero's
  * overflow guard, so the geometry test at 1440px sees them to the right of and
@@ -41,14 +43,14 @@ const supportText = localizedText(heroCopy, "supportText");
       src={underline}
       name="underline"
       width="w-[16rem] max-w-[85vw] sm:w-[20rem] xl:w-[25rem]"
-      class="absolute top-full left-1/2 mt-3 -translate-x-1/2"
+      class="absolute top-full left-1/2 mt-1 -translate-x-1/2"
     />
 
     <HeroSketch
       src={lamp}
       name="lamp"
-      width="w-[3.5rem] lg:w-[3.75rem] xl:w-[4rem]"
-      class="absolute bottom-0 left-full ml-2 hidden sm:block"
+      width="w-5"
+      class="absolute bottom-0 left-full ml-3 hidden sm:block xl:ml-4"
     />
   </div>
 </div>

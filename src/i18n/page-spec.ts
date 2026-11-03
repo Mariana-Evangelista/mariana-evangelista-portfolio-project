@@ -20,7 +20,14 @@ interface SpecSection {
   copy?: Partial<Record<Locale, Record<string, unknown>>>;
 }
 
+/** Minimal view of a PageSpec asset: only the accessible name matters here. */
+interface SpecAsset {
+  id: string;
+  alt?: string;
+}
+
 const sections = pageSpec.content.sections as readonly SpecSection[];
+const assets = pageSpec.assets as readonly SpecAsset[];
 
 /**
  * Reads the copy block of `sectionId` for both locales, keeping only `keys`.
@@ -70,4 +77,24 @@ export function copyFromSpec<T extends object>(
     en: readLocale("en"),
     "pt-BR": readLocale("pt-BR"),
   };
+}
+
+/**
+ * Reads the accessible name of a PageSpec asset.
+ *
+ * Illustrations that carry meaning of their own (the greeting bubble) take
+ * their alt text from the spec instead of repeating the sentence in a
+ * component. Assets without an `alt` are decorative by definition, so the
+ * renderer receives `undefined` and hides them from assistive technology.
+ *
+ * @param assetId Asset id in `page-spec.json` (e.g. `"hero-thought-bubble"`).
+ */
+export function assetAltFromSpec(assetId: string): string | undefined {
+  const asset = assets.find((entry) => entry.id === assetId);
+
+  if (!asset) {
+    throw new Error(`page-spec.json: asset "${assetId}" is not declared.`);
+  }
+
+  return asset.alt;
 }

@@ -3,26 +3,29 @@
  * The sketched thought bubble that opens the hero.
  *
  * It carries the greeting "Hello World! I'm" and hands the eye down to the
- * headline. The artwork is decorative glue between the header and the name, so
- * it keeps the PageSpec alt text but is sized from the spacing scale rather
- * than stretched to the column width. At the reference desktop width it sits at
- * its natural 526-unit width, which is what puts its drawn edge at the same
- * scale as the headline below. It loads eagerly because it is part of the
- * first paint.
+ * headline. The artwork is meaningful on its own, so it takes its alt text from
+ * the PageSpec asset instead of repeating the sentence in the component. It is
+ * sized from the spacing scale rather than stretched to the column width: at
+ * the reference desktop width it sits below the column's natural width, which
+ * keeps the drawn bubble at the same visual scale as the headline below. It
+ * loads eagerly because it is part of the first paint.
  *
  * Placement: it is the first block inside the centered hero column, so it
- * floats directly above the name at every breakpoint. `HeroSketch` owns the
- * decorative treatment and the relative sizing contract.
+ * floats directly above the name at every breakpoint. The name carries the gap,
+ * so the bubble's bottom edge never touches the display type.
  */
 import thoughtBubble from "../../assets/hero/thought-bubble.svg";
+import { assetAltFromSpec } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
+
+const alt = assetAltFromSpec("hero-thought-bubble");
 ---
 
 <HeroSketch
   src={thoughtBubble}
   name="thought-bubble"
-  alt="A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
-  width="w-[18rem] md:w-[24rem] lg:w-[26rem]"
+  {alt}
+  width="w-[16rem] sm:w-[18rem] md:w-[21rem] lg:w-[22rem]"
   loading="eager"
   fetchpriority="high"
 />

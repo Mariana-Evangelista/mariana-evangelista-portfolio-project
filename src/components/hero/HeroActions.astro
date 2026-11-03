@@ -12,8 +12,9 @@
  * lines up with the pill on mobile.
  *
  * Placement contract: `right-full` pulls the cup into the gutter immediately
- * left of the wrapper, `bottom-0` lines it up with the pill once the pair is a
- * row, and the mobile-only `top-0` keeps it level with the stacked pill. The
+ * left of the wrapper; from `sm` up it is centered on the pill's baseline with
+ * `top-1/2` and the matching negative translate, while the mobile stack keeps
+ * the mobile-only `top-0` so the cup stays level with the stacked pill. The
  * `HeroSketch` renderer supplies the decorative mark-up (empty alt,
  * `aria-hidden`) and the relative sizes.
  *
@@ -38,8 +39,8 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
   <HeroSketch
     src={coffee}
     name="coffee"
-    width="w-[1.75rem] sm:w-[3.5rem] xl:w-[5.5rem]"
-    class="absolute top-0 right-full bottom-auto mr-1 sm:top-auto sm:bottom-0 sm:mr-4"
+    width="w-3 sm:w-4 xl:w-5"
+    class="absolute top-0 right-full mr-1 sm:top-1/2 sm:-translate-y-1/2 sm:mr-4 xl:mr-5"
   />
 
   <CtaButton href="#contact-me" id="hero-cta">
