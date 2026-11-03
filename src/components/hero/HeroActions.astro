@@ -6,17 +6,14 @@
  * one quieter path for visitors who want evidence before talking. The coffee
  * sketch sits just left of the pair as a hand-drawn aside, positioned out of
  * the flow so it never shifts the centered buttons. It is anchored to the
- * action wrapper at every breakpoint: the wrapper is only as wide as its
- * widest child, so the cup always has room in the gutter even when the
- * pt-BR labels are longer, and it stays at the top of the column stack so it
- * lines up with the pill on mobile.
+ * action wrapper only from `sm` up, where the pair sits in a row and the gutter
+ * has room for it; on the narrower stack the sketch is hidden rather than
+ * crowding the pill.
  *
  * Placement contract: `right-full` pulls the cup into the gutter immediately
- * left of the wrapper; from `sm` up it is centered on the pill's baseline with
- * `top-1/2` and the matching negative translate, while the mobile stack keeps
- * the mobile-only `top-0` so the cup stays level with the stacked pill. The
- * `HeroSketch` renderer supplies the decorative mark-up (empty alt,
- * `aria-hidden`) and the relative sizes.
+ * left of the wrapper, and `top-1/2` with the matching negative translate
+ * centers it on the pill's baseline. The `HeroSketch` renderer supplies the
+ * decorative mark-up (empty alt, `aria-hidden`) and the relative sizes.
  *
  * The secondary link is set in the mono face with an arrow, which keeps it
  * from competing with the pill. Both labels come from the hero copy object,

@@ -8,10 +8,9 @@
  * `alt`, because the section change is already expressed by the headings that
  * follow.
  *
- * The page's main landmark owns the horizontal gutter (`mx-4`, i.e. 2rem on
- * each side), so the wrapper pulls back by the same amount to let the tear run
- * edge to edge. Negative margins are used instead of `w-screen` because
- * `100vw` includes the scrollbar and would introduce horizontal overflow.
+ * The page's main landmark spans the full viewport width, so the strip already
+ * runs edge to edge without negative margins or `w-screen`, which would include
+ * the scrollbar and introduce horizontal overflow.
  *
  * Pass a `class` to add vertical rhythm around the divider; the artwork itself
  * stays full width and keeps its natural aspect ratio.
