@@ -23,6 +23,7 @@ export {
 export { assetAltFromSpec, copyFromSpec } from "./page-spec";
 export { localizedAria, localizedPair, localizedText } from "./localized";
 
+export { aboutMeCopy } from "./sections/about-me";
 export {
   headerCopy,
   headerLinks,
