@@ -50,7 +50,7 @@
 
 ## Build hero composition and CTAs
 
-- [ ] 4.1 [section:hero] Implement the hero vertical slice: thought bubble with "Hello World! I'm", the name in BBH Bartle display type, role line, subtitle, supporting text with underline, and the primary "Let's Talk!" CTA paired with the secondary "See my work" link.
+- [x] 4.1 [section:hero] Implement the hero vertical slice: thought bubble with "Hello World! I'm", the name in BBH Bartle display type, role line, subtitle, supporting text with underline, and the primary "Let's Talk!" CTA paired with the secondary "See my work" link.
 
 **Files:** src/components/Hero.astro, src/components/ui/CtaButton.astro
 

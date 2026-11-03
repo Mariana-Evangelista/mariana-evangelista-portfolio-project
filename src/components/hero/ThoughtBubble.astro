@@ -1,0 +1,24 @@
+---
+/**
+ * The sketched thought bubble that opens the hero.
+ *
+ * It carries the greeting "Hello World! I'm" and hands the eye down to the
+ * headline. The artwork is decorative glue between the header and the name, so
+ * it keeps the PageSpec alt text but is sized from the spacing scale rather
+ * than stretched to the column width. At the reference desktop width it sits at
+ * its natural 526-unit width, which is what puts its drawn edge at the same
+ * scale as the headline below. It loads eagerly because it is part of the
+ * first paint.
+ */
+import { Image } from "astro:assets";
+import thoughtBubble from "../../assets/hero/thought-bubble.svg";
+---
+
+<Image
+  src={thoughtBubble}
+  alt="A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
+  class="h-auto w-[18rem] md:w-[24rem] lg:w-[26rem]"
+  loading="eager"
+  fetchpriority="high"
+  decoding="async"
+/>

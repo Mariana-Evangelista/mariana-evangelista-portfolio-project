@@ -10,22 +10,16 @@
 interface Props {
   href: string;
   id?: string;
-  size?: "md" | "lg";
   class?: string;
 }
 
-const { href, id, size = "md", class: className } = Astro.props;
-
-const sizes = {
-  md: "py-2 px-3 text-sm",
-  lg: "py-3 px-4 text-base",
-};
+const { href, id, class: className } = Astro.props;
 
 const styles = [
   "inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap",
   "bg-action-primary font-ui font-bold leading-none text-surface-canvas",
   "transition-colors duration-200 hover:bg-action-hover active:bg-action-pressed",
-  sizes[size],
+  "py-2 px-4 text-sm",
 ];
 ---
 

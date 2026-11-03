@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { headerCopy } from "../../utils/copy";
 
 /**
  * Mobile menu slice contract (task 3.1).
@@ -71,12 +72,12 @@ test.describe("header — mobile menu", () => {
     // Five nav links plus the CTA travel in the overlay.
     await expect(menu.getByRole("link")).toHaveCount(6);
     await expect(menu.getByRole("link")).toHaveText([
-      "Home",
-      "About Me",
-      "Services",
-      "Projects",
-      "Contact Me",
-      "Let's Talk!",
+      headerCopy.en.home,
+      headerCopy.en.aboutMe,
+      headerCopy.en.services,
+      headerCopy.en.projects,
+      headerCopy.en.contactMe,
+      headerCopy.en.cta,
     ]);
     await expect(page.locator("#mobile-menu-cta")).toBeVisible();
   });
@@ -103,11 +104,11 @@ test.describe("header — mobile menu", () => {
 
     // Walk the whole menu: five links, then the CTA.
     for (const label of [
-      "About Me",
-      "Services",
-      "Projects",
-      "Contact Me",
-      "Let's Talk!",
+      headerCopy.en.aboutMe,
+      headerCopy.en.services,
+      headerCopy.en.projects,
+      headerCopy.en.contactMe,
+      headerCopy.en.cta,
     ]) {
       await page.keyboard.press("Tab");
       await expect(menu.getByRole("link", { name: label })).toBeFocused();
@@ -119,7 +120,9 @@ test.describe("header — mobile menu", () => {
 
     // Shift+Tab from the first control wraps back to the CTA.
     await page.keyboard.press("Shift+Tab");
-    await expect(menu.getByRole("link", { name: "Let's Talk!" })).toBeFocused();
+    await expect(
+      menu.getByRole("link", { name: headerCopy.en.cta }),
+    ).toBeFocused();
 
     await page.keyboard.press("Escape");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -137,7 +140,7 @@ test.describe("header — mobile menu", () => {
     await trigger.click();
     await expect(menu).toBeVisible();
 
-    await menu.getByRole("link", { name: "About Me" }).click();
+    await menu.getByRole("link", { name: headerCopy.en.aboutMe }).click();
 
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await expect(menu).toBeHidden();

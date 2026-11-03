@@ -4,8 +4,8 @@
  * One framework-agnostic singleton owns the active locale for the whole page.
  * It resolves the initial locale from storage (falling back to the language the
  * server rendered), persists changes, and notifies subscribers. Sections never
- * implement their own switcher: they register copy objects in `./copy` and a
- * single behavior module binds the DOM to this store.
+ * implement their own switcher: they read copy from `page-spec.json` through
+ * `./sections` and a single behavior module binds the DOM to this store.
  */
 
 import type {
