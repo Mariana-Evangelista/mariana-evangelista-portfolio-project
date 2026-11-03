@@ -134,11 +134,8 @@ async function main() {
 
   try {
     const result = await run.resume({
-      step: "task-workflow",
-      resumeData: {
-        decision: "approve",
-        comment: "LGTM! Merged.",
-      },
+      step: "open-pr", 
+      resumeData: { decision: "approve", comment: "LGTM! Merged." },
     });
 
     console.warn("\n✅ Workflow resumed!");
