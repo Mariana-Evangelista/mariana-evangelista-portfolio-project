@@ -1,0 +1,28 @@
+---
+/**
+ * Left column: the polaroid stack.
+ *
+ * The illustration is the emotional anchor of the slice, so it leads the row
+ * on desktop and sits above the copy on narrower screens, where the two-column
+ * composition would squeeze both. The wrapper caps the artwork at the drawn
+ * scale from the reference and keeps a left inset inside the content column,
+ * matching the way the photo leans away from the page gutter. The PageSpec alt
+ * describes the photo of Mariana, so the image is not hidden from assistive
+ * technology.
+ */
+import AboutSketch from "./AboutSketch.astro";
+import type { AboutPortraitProps } from "../../types/about-me";
+
+const { src, alt } = Astro.props as AboutPortraitProps;
+---
+
+<div
+  class="flex w-full max-w-[26rem] shrink-0 justify-center lg:w-[38%] lg:max-w-none lg:pl-5 xl:w-[33rem]"
+>
+  <AboutSketch
+    src={src}
+    name="polaroids"
+    alt={alt}
+    width="w-full"
+  />
+</div>

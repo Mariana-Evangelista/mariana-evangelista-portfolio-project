@@ -1,0 +1,41 @@
+---
+/**
+ * The education, experience, and hackathon facts.
+ *
+ * The three facts are one list rather than three paragraphs: they share a
+ * shape (a short claim about Mariana's background) and a marker, and a screen
+ * reader announces the count. The copy is read key by key from the
+ * `about-me` section, in the reference order, so the list can never drift from
+ * the spec or from the other locale.
+ *
+ * Type is set in the body face at the reference size with a snug line height —
+ * the facts are read, not scanned — and the muted pale blue keeps the list
+ * quieter than the gold heading above it. The list markers use the same muted
+ * tone so they punctuate without competing.
+ */
+import type { AboutMeDetailKey } from "../../types/about-me";
+import { aboutMeCopy, localizedText } from "../../i18n";
+
+const detailKeys = [
+  "education",
+  "experience",
+  "hackathons",
+] as const satisfies readonly AboutMeDetailKey[];
+
+const details = detailKeys.map((key) => ({
+  key,
+  ...localizedText(aboutMeCopy, key),
+}));
+---
+
+<ul
+  class="mt-4 list-disc space-y-3 pl-3 font-body text-base leading-snug text-content-muted marker:text-content-muted lg:mt-5 lg:text-lg"
+>
+  {
+    details.map((detail) => (
+      <li data-about-detail={detail.key}>
+        <span {...detail.attrs}>{detail.text}</span>
+      </li>
+    ))
+  }
+</ul>

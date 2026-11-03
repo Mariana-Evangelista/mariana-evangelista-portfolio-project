@@ -74,7 +74,7 @@
 
 ## Build About Me section
 
-- [ ] 5.1 [section:about-me] Implement the About Me slice with the polaroid illustration on the left, the left-pointing arrow above the heading, and the education, experience, and hackathons copy on the right.
+- [x] 5.1 [section:about-me] Implement the About Me slice with the polaroid illustration on the left, the left-pointing arrow above the heading, and the education, experience, and hackathons copy on the right.
 
 **Files:** src/components/AboutMe.astro, src/assets/aboutme/polaroids-section.svg, src/assets/aboutme/left-arrow.svg
 

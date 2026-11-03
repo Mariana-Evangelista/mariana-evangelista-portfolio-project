@@ -1,0 +1,41 @@
+---
+/**
+ * About Me slice.
+ *
+ * The section answers the question the hero raises: who is behind the work.
+ * The polaroid stack carries the person; the right column carries the proof —
+ * education, experience, and the hackathon record — under a heading the
+ * sketched arrow points back from. The two columns share the 1280px content
+ * column with the standard gutters, and the section itself stays on the navy
+ * canvas, letting the torn-paper seam that closes the hero do the visual work
+ * above.
+ *
+ * All visible strings come from the `about-me` copy object, which reads
+ * `page-spec.json` for both locales and carries the alternate language in data
+ * attributes. The shared locale store swaps the rendered text in place, so the
+ * header switcher updates this slice without a reload or duplicated markup.
+ *
+ * Below `lg` the columns stack: the artwork leads, the heading follows, and the
+ * facts close the section. The vertical rhythm steps down with the type so the
+ * section never opens with a wall of navy on a phone.
+ */
+import polaroids from "../../assets/aboutme/polaroids-section.svg";
+import AboutPortrait from "./AboutPortrait.astro";
+import AboutSummary from "./AboutSummary.astro";
+import { assetAltFromSpec } from "../../i18n";
+
+const portraitAlt = assetAltFromSpec("about-photo");
+---
+
+<section
+  id="about-me"
+  aria-labelledby="about-me-title"
+  class="relative overflow-hidden bg-surface-canvas"
+>
+  <div
+    class="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-4 py-5 sm:gap-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-6 lg:py-16 xl:px-0"
+  >
+    <AboutPortrait src={polaroids} alt={portraitAlt} />
+    <AboutSummary />
+  </div>
+</section>
