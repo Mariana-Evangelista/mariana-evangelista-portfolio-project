@@ -12,7 +12,9 @@
  * The heading block keeps the arrow's overhang in mind: the paper list starts
  * far enough below the heading that the sketch never touches it, and the
  * section's top padding keeps the arrow's transparent canvas from being clipped
- * by the slice above.
+ * by the slice above. The desktop gap is tuned to the reference (5rem between
+ * the heading box and the torn edge) instead of the generic section rhythm
+ * step, so the heading and the sheet read as one drawn composition.
  *
  * Visible copy comes from the `services` section of `page-spec.json` through
  * `servicesCopy`/`servicesNumbers`; the entry builder pairs the numbers with
@@ -37,7 +39,7 @@ const services = buildServiceEntries(servicesCopy, servicesNumbers);
     <ServicesHeading />
   </div>
 
-  <div class="mt-5 sm:mt-6 lg:mt-7">
+  <div class="mt-5 sm:mt-6 lg:mt-[5rem]">
     <ServicesList services={services} />
   </div>
 </section>

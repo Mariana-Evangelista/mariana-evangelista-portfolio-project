@@ -3,7 +3,9 @@
  * One numbered service inside the paper list.
  *
  * The entry reads top to bottom: the marker circle, the service name, and the
- * description. All three strings come from the section copy object, so the
+ * description. The gap under the title is one full spacing step, matching the
+ * reference where the paragraph breathes away from the name instead of hugging
+ * its baseline. All three strings come from the section copy object, so the
  * language switcher can swap them in place; the attributes of the inner spans
  * are the ones the shared locale store rewrites.
  *
@@ -37,7 +39,7 @@ const { number, title, description } = service;
   </h3>
 
   <p
-    class="mt-1 max-w-[18rem] font-body text-sm leading-relaxed text-pretty text-surface-canvas/80"
+    class="mt-2 max-w-[18rem] font-body text-sm leading-relaxed text-pretty text-surface-canvas/80"
   >
     <span {...description.attrs}>{description.text}</span>
   </p>
