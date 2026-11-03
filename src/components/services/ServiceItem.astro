@@ -1,0 +1,44 @@
+---
+/**
+ * One numbered service inside the paper list.
+ *
+ * The entry reads top to bottom: the marker circle, the service name, and the
+ * description. All three strings come from the section copy object, so the
+ * language switcher can swap them in place; the attributes of the inner spans
+ * are the ones the shared locale store rewrites.
+ *
+ * The marker is decorative — a numbered badge the reference uses to pace the
+ * four entries — so it is hidden from assistive technology instead of being
+ * read out twice next to the service name. Text sits on the light paper, so the
+ * entry uses the navy canvas color instead of the pale-blue content color used
+ * on the navy sections around it.
+ */
+import type { ServiceItemProps } from "../../types/services";
+
+const { service } = Astro.props as ServiceItemProps;
+const { number, title, description } = service;
+---
+
+<li
+  data-service-position={service.position}
+  class="flex flex-col items-center text-center"
+>
+  <span
+    aria-hidden="true"
+    class="flex size-[3.25rem] items-center justify-center rounded-full border border-surface-canvas/50 font-body text-xl leading-none text-surface-canvas"
+  >
+    <span data-service-number {...number.attrs}>{number.text}</span>
+  </span>
+
+  <h3
+    class="mt-3 font-body text-xl leading-tight font-light text-balance text-surface-canvas"
+  >
+    <span {...title.attrs}>{title.text}</span>
+  </h3>
+
+  <p
+    class="mt-1 max-w-[18rem] font-body text-sm leading-relaxed text-pretty text-surface-canvas/80"
+  >
+    <span {...description.attrs}>{description.text}</span>
+  </p>
+</li>
