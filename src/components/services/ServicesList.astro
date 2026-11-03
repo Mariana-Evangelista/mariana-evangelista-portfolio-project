@@ -5,10 +5,12 @@
  * The paper asset is a full-bleed layer behind the grid of entries: it is
  * absolutely positioned and `object-cover`, so it follows whatever height the
  * four entries need at each breakpoint without tiling or leaving the navy
- * canvas showing through the band. The artwork is decorative, so it carries an
- * empty alt and is hidden from assistive technology. It loads eagerly: it is
- * the section's defining texture, and deferring it until the band scrolls into
- * view would let the section paint as bare navy on a slow first paint.
+ * canvas showing through the band. The artwork is decorative, so it stays out
+ * of the accessibility tree while its accessible name comes from the PageSpec
+ * asset list, keeping every rendered image labelled for crawlers. It loads
+ * eagerly: it is the section's defining texture, and deferring it until the
+ * band scrolls into view would let the section paint as bare navy on a slow
+ * first paint.
  *
  * The sheet's torn top and bottom edges each eat a good fifth of the artwork's
  * height, so the entries cannot run to the band's edges once the artwork is
@@ -31,15 +33,17 @@
 import { Image } from "astro:assets";
 import paper from "../../assets/services/realistic-paper-bg-services.png";
 import ServiceItem from "./ServiceItem.astro";
+import { assetAltFromSpec } from "../../i18n";
 import type { ServicesListProps } from "../../types/services";
 
 const { services } = Astro.props as ServicesListProps;
+const paperAlt = assetAltFromSpec("services-list-background") ?? "";
 ---
 
 <div class="relative isolate">
   <Image
     src={paper}
-    alt=""
+    alt={paperAlt}
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-left select-none"
     loading="eager"

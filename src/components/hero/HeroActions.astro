@@ -13,7 +13,7 @@
  * Placement contract: `right-full` pulls the cup into the gutter immediately
  * left of the wrapper, and `top-1/2` with the matching negative translate
  * centers it on the pill's baseline. The `HeroSketch` renderer supplies the
- * decorative mark-up (empty alt, `aria-hidden`) and the relative sizes.
+ * mark-up (PageSpec alt text) and the relative sizes.
  *
  * The secondary link is set in the mono face with an arrow, which keeps it
  * from competing with the pill. Both labels come from the hero copy object,
@@ -23,11 +23,12 @@
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import coffee from "../../assets/hero/coffee.svg";
 import CtaButton from "../ui/CtaButton.astro";
-import { heroCopy, localizedText } from "../../i18n";
+import { assetAltFromSpec, heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
 const cta = localizedText(heroCopy, "cta");
 const seeMyWork = localizedText(heroCopy, "seeMyWork");
+const coffeeAlt = assetAltFromSpec("hero-coffee-illustration");
 ---
 
 <div
@@ -36,6 +37,7 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
   <HeroSketch
     src={coffee}
     name="coffee"
+    alt={coffeeAlt}
     width="w-5 lg:w-6"
     class="absolute top-0 right-full mr-3 hidden sm:block sm:top-1/2 sm:-translate-y-1/2"
   />

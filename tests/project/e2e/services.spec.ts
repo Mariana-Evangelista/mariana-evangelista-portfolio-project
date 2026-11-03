@@ -95,7 +95,10 @@ test.describe("services", () => {
 
     await expect(paper, "the paper band should render once").toHaveCount(1);
     await expect(paper).toBeVisible();
-    await expect(paper).toHaveAttribute("alt", "");
+    await expect(paper).toHaveAttribute(
+      "alt",
+      specAsset("services-list-background").alt ?? "",
+    );
 
     const arrow = asset(page, "services-arrow-illustration");
 

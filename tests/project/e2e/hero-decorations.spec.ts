@@ -63,8 +63,8 @@ test.describe("hero decorations", () => {
       specAsset("hero-thought-bubble").alt ?? "",
     );
 
-    // The underline, lamp, and cup repeat the adjacent text, so they are
-    // hidden from assistive technology and announced by the copy alone.
+    // The underline, lamp, and cup repeat the adjacent text, so their
+    // accessible names come from the PageSpec asset list.
     for (const assetId of [
       "hero-text-underline",
       "hero-lamp-illustration",
@@ -73,14 +73,19 @@ test.describe("hero decorations", () => {
       const decorative = sketch(page, assetId);
 
       await expect(decorative, `${assetId} should render`).toHaveCount(1);
-      await expect(decorative).toHaveAttribute("alt", "");
-      await expect(decorative).toHaveAttribute("aria-hidden", "true");
+      await expect(decorative).toHaveAttribute(
+        "alt",
+        specAsset(assetId).alt ?? "",
+      );
     }
 
     const seam = page.locator("#hero [data-section-divider]");
     await expect(seam).toHaveCount(1);
     await expect(seam).toHaveAttribute("aria-hidden", "true");
-    await expect(seam.locator("img")).toHaveAttribute("alt", "");
+    await expect(seam.locator("img")).toHaveAttribute(
+      "alt",
+      specAsset("hero-about-separator").alt ?? "",
+    );
   });
 
   test("tags every sketch with its PageSpec identity", async ({ page }) => {

@@ -394,7 +394,8 @@
       "id": "hero-about-separator",
       "path": "src/assets/shared/partition.png",
       "type": "image",
-      "usage": "Section separator that mimics a torn paper edge."
+      "usage": "Section separator that mimics a torn paper edge.",
+      "alt": "Torn paper edge separating the hero from the section below."
     },
     {
       "id": "about-photo",
@@ -421,7 +422,8 @@
       "id": "services-list-background",
       "path": "src/assets/services/realistic-paper-bg-services.png",
       "type": "image",
-      "usage": "Paper-style background to be used in the list of services."
+      "usage": "Paper-style background to be used in the list of services.",
+      "alt": "Textured paper sheet behind the list of services."
     },
     {
       "id": "projects-left-mockup-illustration",
