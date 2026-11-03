@@ -11,7 +11,6 @@ const execAsync = promisify(exec);
 
 export const archiveStep = createStep({
   id: "archive-openspec",
-  // ✅ Aceita "completed" e os outros estados
   inputSchema: z.object({
     runId: z.string(),
     status: z.enum(["completed", "not-merged", "failed"]),
