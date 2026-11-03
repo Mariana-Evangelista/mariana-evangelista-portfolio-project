@@ -6,7 +6,7 @@
  * page's single top-level heading in the BBH Bartle display face, the role
  * line, the supporting subtitle, the gold support line with its hand-drawn
  * underline and lamp (`SupportLine.astro`), and the action pair
- * (`HeroActions.astro`).
+ * (`HeroActions.astro`) with the coffee sketch on its left.
  *
  * Every string is rendered from the hero copy object in the default locale and
  * carries the alternate locale in data attributes, so the shared language
@@ -14,15 +14,25 @@
  * content sits in the 1280px (max-w-7xl) column with the 80px gutters the
  * header deliberately ignores.
  *
- * Vertical rhythm: the bubble is allowed to grow to 526 units at desktop while
- * the headline loses its top margin, so the artwork fills the space above the
- * name instead of pushing the action pair below the fold.
+ * The decorative sketches are absolutely positioned inside their text blocks
+ * so they never move the copy: the bubble floats above the name, the lamp
+ * lights the support sentence from the right, the underline sits under it, and
+ * the cup waits to the left of the action pair. They share the `HeroSketch`
+ * renderer, which owns the decorative alt/aria treatment and the relative
+ * sizing contract. The torn-paper `SectionDivider` closes the slice and is the
+ * visual seam between the hero and the About section that follows.
+ *
+ * Vertical rhythm: the bubble keeps its artwork scale and the name follows it
+ * without an extra top margin, so the drawing fills the space above the display
+ * type; the section's bottom padding then sets the gap between the action pair
+ * and the torn-paper seam, which keeps the CTA above the fold on desktop.
  *
  * The name is long for the 24px base size: below 20rem (320px) the single line
  * would exceed the content box and get clipped by the section's `overflow-hidden`.
  * One step down in the type scale keeps the full name visible on 280px-class
  * foldable viewports without touching the verified 320px+ composition.
  */
+import SectionDivider from "../ui/SectionDivider.astro";
 import HeroActions from "./HeroActions.astro";
 import SupportLine from "./SupportLine.astro";
 import ThoughtBubble from "./ThoughtBubble.astro";
@@ -33,37 +43,40 @@ const role = localizedText(heroCopy, "role");
 const subtitle = localizedText(heroCopy, "subtitle");
 ---
 
-<section
-  id="hero"
-  aria-labelledby="hero-title"
-  class="relative overflow-hidden bg-surface-canvas"
->
-  <div
-    class="mx-auto flex w-full max-w-7xl flex-col items-center px-1 pb-6 text-center sm:px-4 sm:pb-7 xl:px-0"
+<div id="hero">
+  <section
+    aria-labelledby="hero-title"
+    class="relative overflow-hidden bg-surface-canvas"
   >
-    <ThoughtBubble />
-
-    <h1
-      id="hero-title"
-      class="mt-3 font-display max-[30rem]:text-xl text-3xl leading-none text-action-primary sm:mt-4 sm:text-4xl md:text-5xl lg:text-7xl"
+    <div
+      class="mx-auto flex w-full max-w-7xl flex-col items-center px-1 pb-4 sm:pb-8 text-center sm:px-4 xl:px-0"
     >
-      <span {...name.attrs}>{name.text}</span>
-    </h1>
+      <ThoughtBubble />
 
-    <p
-      class="mt-4 font-body text-sm sm:text-base leading-tight text-content-primary sm:text-lg lg:text-xl"
-    >
-      <span {...role.attrs}>{role.text}</span>
-    </p>
+      <h1
+        id="hero-title"
+        class="font-display mx-4 max-[30rem]:text-xl text-3xl leading-none text-action-primary sm:text-4xl md:text-5xl lg:text-7xl"
+      >
+        <span {...name.attrs}>{name.text}</span>
+      </h1>
 
-    <p
-      class="mt-1 font-body text-sm sm:text-base leading-tight text-content-muted sm:text-lg lg:text-xl"
-    >
-      <span {...subtitle.attrs}>{subtitle.text}</span>
-    </p>
+      <p
+        class="mt-4 font-body text-sm sm:text-base leading-tight text-content-primary lg:text-xl"
+      >
+        <span {...role.attrs}>{role.text}</span>
+      </p>
 
-    <SupportLine />
+      <p
+        class="mt-1 font-body text-sm sm:text-base leading-tight text-content-muted lg:text-xl"
+      >
+        <span {...subtitle.attrs}>{subtitle.text}</span>
+      </p>
 
-    <HeroActions />
-  </div>
-</section>
+      <SupportLine />
+
+      <HeroActions />
+    </div>
+  </section>
+
+  <SectionDivider />
+</div>
