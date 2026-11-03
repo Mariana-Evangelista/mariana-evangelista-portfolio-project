@@ -25,8 +25,14 @@ export interface AboutMeCopy {
   hackathons: string;
 }
 
-/** Fact keys, in the order the copy is listed in the reference. */
-export type AboutMeDetailKey = "education" | "experience" | "hackathons";
+/**
+ * Fact keys, in the order the copy is listed in the reference.
+ *
+ * Derived from the copy contract so a new spec-backed fact cannot be added to
+ * `AboutMeCopy` without the list renderer seeing it, and the heading can never
+ * be rendered as a list item.
+ */
+export type AboutMeDetailKey = Exclude<keyof AboutMeCopy, "heading">;
 
 /** PageSpec asset id, surfaced as `data-about-sketch` for debugging and tests. */
 export type AboutSketchName = "polaroids" | "arrow";

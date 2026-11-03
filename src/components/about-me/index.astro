@@ -24,7 +24,13 @@ import AboutPortrait from "./AboutPortrait.astro";
 import AboutSummary from "./AboutSummary.astro";
 import { assetAltFromSpec } from "../../i18n";
 
-const portraitAlt = assetAltFromSpec("about-photo");
+/**
+ * Both PageSpec assets carry an alt today, but the reader returns `undefined`
+ * for a decorative asset. Falling back to an empty string keeps the renderer
+ * contract honest and would hide the artwork from assistive technology instead
+ * of announcing a missing label.
+ */
+const portraitAlt = assetAltFromSpec("about-photo") ?? "";
 ---
 
 <section
