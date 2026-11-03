@@ -17,9 +17,10 @@
  * The decorative sketches are absolutely positioned inside their text blocks
  * so they never move the copy: the bubble floats above the name, the lamp
  * lights the support sentence from the right, the underline sits under it, and
- * the cup waits to the left of the action pair. The torn-paper
- * `SectionDivider` closes the slice and is the visual seam between the hero
- * and the About section that follows.
+ * the cup waits to the left of the action pair. They share the `HeroSketch`
+ * renderer, which owns the decorative alt/aria treatment and the relative
+ * sizing contract. The torn-paper `SectionDivider` closes the slice and is the
+ * visual seam between the hero and the About section that follows.
  *
  * Vertical rhythm: the bubble is allowed to grow to 526 units at desktop while
  * the headline loses its top margin, so the artwork fills the space above the

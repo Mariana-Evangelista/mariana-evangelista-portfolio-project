@@ -11,16 +11,22 @@
  * pt-BR labels are longer, and it stays at the top of the column stack so it
  * lines up with the pill on mobile.
  *
+ * Placement contract: `right-full` pulls the cup into the gutter immediately
+ * left of the wrapper, `bottom-0` lines it up with the pill once the pair is a
+ * row, and the mobile-only `top-0` keeps it level with the stacked pill. The
+ * `HeroSketch` renderer supplies the decorative mark-up (empty alt,
+ * `aria-hidden`) and the relative sizes.
+ *
  * The secondary link is set in the mono face with an arrow, which keeps it
  * from competing with the pill. Both labels come from the hero copy object,
  * so the language switcher swaps them in place through the data attributes
  * rendered by `localizedText`.
  */
-import { Image } from "astro:assets";
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import coffee from "../../assets/hero/coffee.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import { heroCopy, localizedText } from "../../i18n";
+import HeroSketch from "./HeroSketch.astro";
 
 const cta = localizedText(heroCopy, "cta");
 const seeMyWork = localizedText(heroCopy, "seeMyWork");
@@ -29,13 +35,11 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
 <div
   class="relative mt-12 flex flex-col items-center justify-center gap-3 sm:mt-16 sm:flex-row sm:gap-6"
 >
-  <Image
+  <HeroSketch
     src={coffee}
-    alt=""
-    aria-hidden="true"
-    class="pointer-events-none absolute top-0 right-full bottom-auto mr-1 h-auto w-[1.75rem] select-none sm:top-auto sm:bottom-0 sm:mr-4 sm:w-[3.5rem] xl:w-[5.5rem]"
-    loading="eager"
-    decoding="async"
+    name="coffee"
+    width="w-[1.75rem] sm:w-[3.5rem] xl:w-[5.5rem]"
+    class="absolute top-0 right-full bottom-auto mr-1 sm:top-auto sm:bottom-0 sm:mr-4"
   />
 
   <CtaButton href="#contact-me" id="hero-cta">

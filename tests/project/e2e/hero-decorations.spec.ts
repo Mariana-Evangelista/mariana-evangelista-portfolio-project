@@ -83,6 +83,25 @@ test.describe("hero decorations", () => {
     await expect(seam.locator("img")).toHaveAttribute("alt", "");
   });
 
+  test("tags every sketch with its PageSpec identity", async ({ page }) => {
+    const sketches = [
+      ["thought-bubble", "hero-thought-bubble"],
+      ["underline", "hero-text-underline"],
+      ["lamp", "hero-lamp-illustration"],
+      ["coffee", "hero-coffee-illustration"],
+    ] as const;
+
+    for (const [name, assetId] of sketches) {
+      const decoration = page.locator(`#hero img[data-hero-sketch="${name}"]`);
+
+      await expect(decoration, `${name} should render once`).toHaveCount(1);
+      await expect(decoration).toHaveAttribute(
+        "src",
+        new RegExp(fileStem(specAsset(assetId).path)),
+      );
+    }
+  });
+
   test("stretches the seam edge to edge below the hero copy", async ({
     page,
   }) => {
