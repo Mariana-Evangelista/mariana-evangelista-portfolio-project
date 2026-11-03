@@ -39,8 +39,8 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
   <HeroSketch
     src={coffee}
     name="coffee"
-    width="w-3 sm:w-4 xl:w-5"
-    class="absolute top-0 right-full mr-1 sm:top-1/2 sm:-translate-y-1/2 sm:mr-4 xl:mr-5"
+    width="w-5 lg:w-6"
+    class="absolute top-0 right-full mr-3 hidden sm:block sm:top-1/2 sm:-translate-y-1/2"
   />
 
   <CtaButton href="#contact-me" id="hero-cta">
@@ -51,7 +51,7 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
 
   <a
     href="#projects"
-    class="inline-flex items-center gap-2 font-mono text-sm text-content-primary underline decoration-content-muted underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover sm:text-base"
+    class="inline-flex items-center gap-2 font-mono text-sm text-content-primary underline decoration-content-muted underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover"
   >
     <span {...seeMyWork.attrs}>{seeMyWork.text}</span>
     <HiOutlineArrowLongRight aria-hidden="true" className="h-3 w-3 shrink-0" />

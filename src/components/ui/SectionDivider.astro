@@ -13,10 +13,6 @@
  * edge to edge. Negative margins are used instead of `w-screen` because
  * `100vw` includes the scrollbar and would introduce horizontal overflow.
  *
- * The strip is lifted with the brand's `shadow-asset` token, the elevation the
- * design system reserves for floating paper and artwork, so the tear reads as
- * a physical layer over the navy canvas instead of a flat band.
- *
  * Pass a `class` to add vertical rhythm around the divider; the artwork itself
  * stays full width and keeps its natural aspect ratio.
  */
@@ -33,12 +29,12 @@ const { class: className } = Astro.props;
 <div
   aria-hidden="true"
   data-section-divider
-  class:list={["pointer-events-none -mx-4 select-none shadow-asset", className]}
+  class:list={["pointer-events-none select-none", className]}
 >
   <Image
     src={partition}
     alt=""
-    class="block h-auto w-full"
+    class="block w-full"
     loading="eager"
     decoding="async"
   />

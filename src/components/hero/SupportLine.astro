@@ -31,10 +31,10 @@ import HeroSketch from "./HeroSketch.astro";
 const supportText = localizedText(heroCopy, "supportText");
 ---
 
-<div class="mt-6 flex justify-center">
+<div class="mt-4 lg:mt-5 flex justify-center">
   <div class="relative inline-block max-w-full">
     <p
-      class="text-balance font-body sm:text-base leading-tight text-action-primary sm:text-lg lg:text-xl xl:text-2xl"
+      class="text-balance font-body sm:text-base leading-tight text-action-primary lg:text-xl xl:text-2xl"
     >
       <span {...supportText.attrs}>{supportText.text}</span>
     </p>
@@ -49,8 +49,8 @@ const supportText = localizedText(heroCopy, "supportText");
     <HeroSketch
       src={lamp}
       name="lamp"
-      width="w-5"
-      class="absolute bottom-0 left-full ml-3 hidden sm:block xl:ml-4"
+      width="w-5 lg:w-6"
+      class="absolute bottom-0 left-full ml-2 hidden sm:block"
     />
   </div>
 </div>
