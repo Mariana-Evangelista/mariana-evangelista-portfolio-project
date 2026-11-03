@@ -1,0 +1,44 @@
+---
+/**
+ * Shared renderer for the About Me illustrations.
+ *
+ * The slice places two sketches — the polaroid stack beside the copy and the
+ * arrow above the heading. Only the placement, the size, and the accessible
+ * name differ, so the rendering contract lives here once:
+ *
+ * - both images keep `pointer-events-none` and `select-none`, so an
+ *   illustration can never eat a tap or a drag-selection;
+ * - sizing stays in relative units and is passed by the caller, which keeps
+ *   the artwork in scale with the copy it belongs to;
+ * - the alt text comes from the PageSpec asset list, so the illustrations stay
+ *   described in one place.
+ *
+ * The measurements are intentionally not owned by this component: the
+ * portrait sets its own column width, and `AboutSummary` owns the arrow's
+ * overhang above the heading.
+ */
+import { Image } from "astro:assets";
+import type { AboutSketchProps } from "../../types/about-me";
+
+const {
+  src,
+  name,
+  width,
+  alt,
+  class: className,
+  loading = "eager",
+}: AboutSketchProps = Astro.props as AboutSketchProps;
+
+const classes = ["pointer-events-none h-auto select-none", width, className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Image
+  src={src}
+  alt={alt}
+  data-about-sketch={name}
+  class={classes}
+  loading={loading}
+  decoding="async"
+/>

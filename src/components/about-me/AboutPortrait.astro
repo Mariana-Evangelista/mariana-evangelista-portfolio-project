@@ -1,0 +1,26 @@
+---
+/**
+ * The polaroid stack.
+ *
+ * Below `md` it sits between the heading and the facts, so the section reads
+ * "About Me", then the photo, then the proof. From `md` it owns the left
+ * column of the horizontal row. The section wrapper caps the artwork at the
+ * same measured column as the copy, so the photo and the text share the same
+ * edges while that column is the only thing centered on the screen. The
+ * PageSpec alt describes the photo of Mariana, so the image is not hidden from
+ * assistive technology.
+ */
+import AboutSketch from "./AboutSketch.astro";
+import type { AboutPortraitProps } from "../../types/about-me";
+
+const { src, alt } = Astro.props as AboutPortraitProps;
+---
+
+<div class="w-full">
+  <AboutSketch
+    src={src}
+    name="polaroids"
+    alt={alt}
+    width="w-full"
+  />
+</div>

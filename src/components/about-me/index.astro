@@ -1,0 +1,63 @@
+---
+/**
+ * About Me slice.
+ *
+ * The section answers the question the hero raises: who is behind the work.
+ * The polaroid stack carries the person; the heading and the proof —
+ * education, experience, and the hackathon record — sit in the right column,
+ * under a heading the sketched arrow points back from.
+ *
+ * Below `md` the layout is vertical and reads "About Me", then the photo, then
+ * the facts: the text wrapper becomes `display: contents`, so its heading and
+ * list can be ordered around the photo. From `md` the wrapper is a block again
+ * and the two sides sit side by side, vertically centered on each other, with
+ * the photo leading on the left.
+ * They share the 1280px content column with the standard gutters, and the
+ * section itself stays on the navy canvas, letting the torn-paper seam that
+ * closes the hero do the visual work above.
+ *
+ * All visible strings come from the `about-me` copy object, which reads
+ * `page-spec.json` for both locales and carries the alternate language in data
+ * attributes. The shared locale store swaps the rendered text in place, so the
+ * header switcher updates this slice without a reload or duplicated markup.
+ *
+ * The vertical rhythm steps down with the type so the section never opens with
+ * a wall of navy on a phone.
+ */
+import polaroids from "../../assets/aboutme/polaroids-section.svg";
+import AboutDetails from "./AboutDetails.astro";
+import AboutPortrait from "./AboutPortrait.astro";
+import AboutSummary from "./AboutSummary.astro";
+import { assetAltFromSpec } from "../../i18n";
+
+/**
+ * Both PageSpec assets carry an alt today, but the reader returns `undefined`
+ * for a decorative asset. Falling back to an empty string keeps the renderer
+ * contract honest and would hide the artwork from assistive technology instead
+ * of announcing a missing label.
+ */
+const portraitAlt = assetAltFromSpec("about-photo") ?? "";
+---
+
+<section
+  id="about-me"
+  aria-labelledby="about-me-title"
+  class="relative overflow-hidden bg-surface-canvas"
+>
+  <div
+    class="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-4 py-5 sm:gap-3 sm:px-5 md:flex-row md:items-center md:justify-between md:gap-3 md:px-4 lg:gap-4 lg:px-6 lg:py-16 xl:px-0"
+  >
+    <div
+      class="order-2 mx-auto w-full max-w-[22rem] shrink-0 sm:max-w-[26rem] md:order-1 md:mx-0 md:w-[42%] md:max-w-none lg:w-[44%] xl:w-[33rem]"
+    >
+      <AboutPortrait src={polaroids} alt={portraitAlt} />
+    </div>
+
+    <div
+      class="contents w-full md:order-2 md:block md:w-[56%] md:shrink-0 lg:w-[52%] xl:w-[38rem]"
+    >
+      <AboutSummary />
+      <AboutDetails />
+    </div>
+  </div>
+</section>
