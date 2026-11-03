@@ -4,18 +4,17 @@
  *
  * One primary action (the gold pill, the only primary CTA in this view) and
  * one quieter path for visitors who want evidence before talking. The coffee
- * sketch sits just left of the pill as a hand-drawn aside, positioned out of
- * the flow so it never shifts the centered pair. The secondary link is set in
- * the mono face with an arrow, which keeps it from competing with the pill.
+ * sketch sits just left of the pair as a hand-drawn aside, positioned out of
+ * the flow so it never shifts the centered buttons. It is anchored to the
+ * action wrapper at every breakpoint: the wrapper is only as wide as its
+ * widest child, so the cup always has room in the gutter even when the
+ * pt-BR labels are longer, and it stays at the top of the column stack so it
+ * lines up with the pill on mobile.
  *
- * The coffee only appears from `md` upwards: between `sm` and `md` the action
- * pair already fills the content column in pt-BR (the longer CTA plus the
- * secondary work link), so an out-of-flow sketch anchored to its left would
- * be pushed past the viewport edge. Hiding it there keeps the illustration
- * from being clipped without changing the verified mobile or tablet layouts.
- *
- * Both labels come from the hero copy object, so the language switcher swaps
- * them in place through the data attributes rendered by `localizedText`.
+ * The secondary link is set in the mono face with an arrow, which keeps it
+ * from competing with the pill. Both labels come from the hero copy object,
+ * so the language switcher swaps them in place through the data attributes
+ * rendered by `localizedText`.
  */
 import { Image } from "astro:assets";
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
@@ -28,14 +27,14 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
 ---
 
 <div
-  class="relative mt-12 flex flex-col items-center justify-center gap-3 sm:mt-16 sm:gap-6 sm:flex-row"
+  class="relative mt-12 flex flex-col items-center justify-center gap-3 sm:mt-16 sm:flex-row sm:gap-6"
 >
   <Image
     src={coffee}
     alt=""
     aria-hidden="true"
-    class="pointer-events-none absolute right-full bottom-0 mr-2 hidden h-auto w-[4rem] md:block md:mr-4 xl:w-[5rem]"
-    loading="lazy"
+    class="pointer-events-none absolute top-0 right-full bottom-auto mr-1 h-auto w-[1.75rem] select-none sm:top-auto sm:bottom-0 sm:mr-4 sm:w-[3.5rem] xl:w-[5.5rem]"
+    loading="eager"
     decoding="async"
   />
 

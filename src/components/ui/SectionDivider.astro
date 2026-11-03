@@ -1,0 +1,41 @@
+---
+/**
+ * Torn-paper separator that closes a section and opens the next one.
+ *
+ * The artwork is a transparent PNG of a ripped paper strip, so it can sit on
+ * the navy canvas without a frame or a hard edge. The component is purely
+ * decorative: it is hidden from assistive technology and carries an empty
+ * `alt`, because the section change is already expressed by the headings that
+ * follow.
+ *
+ * The page's main landmark owns the horizontal gutter (`mx-4`, i.e. 2rem on
+ * each side), so the wrapper pulls back by the same amount to let the tear run
+ * edge to edge. Negative margins are used instead of `w-screen` because
+ * `100vw` includes the scrollbar and would introduce horizontal overflow.
+ *
+ * Pass a `class` to add vertical rhythm around the divider; the artwork itself
+ * stays full width and keeps its natural aspect ratio.
+ */
+import { Image } from "astro:assets";
+import partition from "../../assets/shared/partition.png";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  data-section-divider
+  class:list={["pointer-events-none -mx-4 select-none", className]}
+>
+  <Image
+    src={partition}
+    alt=""
+    class="block h-auto w-full"
+    loading="eager"
+    decoding="async"
+  />
+</div>
