@@ -9,6 +9,8 @@
  * transparent part of its canvas overlap the heading line box and keeps the
  * drawn arrow at the reference distance from the text. The horizontal
  * translate only leans it into the gutter, so it never covers the polaroids.
+ * Each breakpoint sizes the sketch against the heading it annotates, so the
+ * arrow keeps the reference scale instead of growing with the viewport.
  * The heading is the section's accessible name, referenced by the parent via
  * `aria-labelledby`.
  *
@@ -31,7 +33,7 @@ const arrowAlt = assetAltFromSpec("about-arrow-illustration");
       src={arrow}
       name="arrow"
       alt={arrowAlt}
-      width="mb-2 w-[5rem] -translate-x-1 sm:w-[6rem] lg:absolute lg:bottom-full lg:left-0 lg:mb-0 lg:w-[12rem] lg:-translate-x-8 lg:translate-y-[2rem] xl:w-[14rem] xl:-translate-x-[7.5rem]"
+      width="mb-2 w-[5rem] -translate-x-1 sm:w-[6rem] lg:absolute lg:bottom-full lg:left-0 lg:mb-0 lg:w-[11rem] lg:-translate-x-8 lg:translate-y-2 xl:w-[13.5rem] xl:-translate-x-[7.5rem]"
       loading="eager"
     />
 

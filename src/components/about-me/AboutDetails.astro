@@ -11,7 +11,10 @@
  * Type is set in the body face at the reference size with a snug line height —
  * the facts are read, not scanned — and the muted pale blue keeps the list
  * quieter than the gold heading above it. The list markers use the same muted
- * tone so they punctuate without competing.
+ * tone so they punctuate without competing. From `lg` the list is capped at a
+ * reading measure so the facts keep the reference line length instead of
+ * stretching across the whole copy column; below that breakpoint the stacked
+ * layout gives the text the full width it has available.
  */
 import type { AboutMeDetailKey } from "../../types/about-me";
 import { aboutMeCopy, localizedText } from "../../i18n";
@@ -29,7 +32,7 @@ const details = detailKeys.map((key) => ({
 ---
 
 <ul
-  class="mt-4 list-disc space-y-3 pl-3 font-body text-base leading-snug text-content-muted marker:text-content-muted lg:mt-5 lg:text-lg"
+  class="mt-4 list-disc space-y-3 pl-3 font-body text-base leading-snug text-content-muted marker:text-content-muted lg:mt-5 lg:max-w-[31rem] lg:text-lg"
 >
   {
     details.map((detail) => (
