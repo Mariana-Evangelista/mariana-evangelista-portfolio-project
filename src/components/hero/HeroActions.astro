@@ -4,39 +4,40 @@
  *
  * One primary action (the gold pill, the only primary CTA in this view) and
  * one quieter path for visitors who want evidence before talking. The coffee
- * sketch sits just left of the pill as a hand-drawn aside, positioned out of
- * the flow so it never shifts the centered pair. The secondary link is set in
- * the mono face with an arrow, which keeps it from competing with the pill.
+ * sketch sits just left of the pair as a hand-drawn aside, positioned out of
+ * the flow so it never shifts the centered buttons. It is anchored to the
+ * action wrapper only from `sm` up, where the pair sits in a row and the gutter
+ * has room for it; on the narrower stack the sketch is hidden rather than
+ * crowding the pill.
  *
- * The coffee only appears from `md` upwards: between `sm` and `md` the action
- * pair already fills the content column in pt-BR (the longer CTA plus the
- * secondary work link), so an out-of-flow sketch anchored to its left would
- * be pushed past the viewport edge. Hiding it there keeps the illustration
- * from being clipped without changing the verified mobile or tablet layouts.
+ * Placement contract: `right-full` pulls the cup into the gutter immediately
+ * left of the wrapper, and `top-1/2` with the matching negative translate
+ * centers it on the pill's baseline. The `HeroSketch` renderer supplies the
+ * decorative mark-up (empty alt, `aria-hidden`) and the relative sizes.
  *
- * Both labels come from the hero copy object, so the language switcher swaps
- * them in place through the data attributes rendered by `localizedText`.
+ * The secondary link is set in the mono face with an arrow, which keeps it
+ * from competing with the pill. Both labels come from the hero copy object,
+ * so the language switcher swaps them in place through the data attributes
+ * rendered by `localizedText`.
  */
-import { Image } from "astro:assets";
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import coffee from "../../assets/hero/coffee.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import { heroCopy, localizedText } from "../../i18n";
+import HeroSketch from "./HeroSketch.astro";
 
 const cta = localizedText(heroCopy, "cta");
 const seeMyWork = localizedText(heroCopy, "seeMyWork");
 ---
 
 <div
-  class="relative mt-12 flex flex-col items-center justify-center gap-3 sm:mt-16 sm:gap-6 sm:flex-row"
+  class="relative mt-12 flex flex-col items-center justify-center gap-3 sm:mt-16 sm:flex-row sm:gap-6"
 >
-  <Image
+  <HeroSketch
     src={coffee}
-    alt=""
-    aria-hidden="true"
-    class="pointer-events-none absolute right-full bottom-0 mr-2 hidden h-auto w-[4rem] md:block md:mr-4 xl:w-[5rem]"
-    loading="lazy"
-    decoding="async"
+    name="coffee"
+    width="w-5 lg:w-6"
+    class="absolute top-0 right-full mr-3 hidden sm:block sm:top-1/2 sm:-translate-y-1/2"
   />
 
   <CtaButton href="#contact-me" id="hero-cta">
@@ -47,7 +48,7 @@ const seeMyWork = localizedText(heroCopy, "seeMyWork");
 
   <a
     href="#projects"
-    class="inline-flex items-center gap-2 font-mono text-sm text-content-primary underline decoration-content-muted underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover sm:text-base"
+    class="inline-flex items-center gap-2 font-mono text-sm text-content-primary underline decoration-content-muted underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover"
   >
     <span {...seeMyWork.attrs}>{seeMyWork.text}</span>
     <HiOutlineArrowLongRight aria-hidden="true" className="h-3 w-3 shrink-0" />

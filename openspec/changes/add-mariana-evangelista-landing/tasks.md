@@ -62,7 +62,7 @@
 
 ## Place hero illustrations and separator
 
-- [ ] 4.2 [section:hero] Position the hero decorative assets: thought bubble above the name, lamp to the right of the support text, underline beneath the supporting text, and coffee cup to the left of the CTA. Add the torn-paper separator between hero and about.
+- [x] 4.2 [section:hero] Position the hero decorative assets: thought bubble above the name, lamp to the right of the support text, underline beneath the supporting text, and coffee cup to the left of the CTA. Add the torn-paper separator between hero and about.
 
 **Files:** src/components/Hero.astro, src/components/ui/SectionDivider.astro, src/assets/hero/thought-bubble.svg, src/assets/hero/lamp.svg, src/assets/hero/coffee.svg, src/assets/shared/underline.svg, src/assets/shared/partition.png
 

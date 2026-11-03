@@ -10,39 +10,47 @@
  * is what holds the primary CTA above the fold on desktop. The wrapper caps at
  * the column width so the longer pt-BR sentence wraps instead of clipping at
  * narrow viewports.
+ *
+ * Placement contract:
+ * - the underline is anchored to the wrapper's bottom edge and centered on the
+ *   sentence, one spacing step below the line box so it reads as a drawn
+ *   underline rather than a separate rule
+ * - the lamp hangs off the wrapper's right edge at `left-full`, aligned to the
+ *   text baseline and sized to the same drawn scale as the cup; it is hidden
+ *   below `sm` where the gutter is too narrow
+ *
+ * Both drawings keep their natural aspect ratio and stay inside the hero's
+ * overflow guard, so the geometry test at 1440px sees them to the right of and
+ * below the sentence without overlapping it.
  */
-import { Image } from "astro:assets";
 import lamp from "../../assets/hero/lamp.svg";
 import underline from "../../assets/shared/underline.svg";
 import { heroCopy, localizedText } from "../../i18n";
+import HeroSketch from "./HeroSketch.astro";
 
 const supportText = localizedText(heroCopy, "supportText");
 ---
 
-<div class="mt-6 flex justify-center">
+<div class="mt-4 lg:mt-5 flex justify-center">
   <div class="relative inline-block max-w-full">
     <p
-      class="text-balance font-body sm:text-base leading-tight text-action-primary sm:text-lg lg:text-xl xl:text-2xl"
+      class="text-balance font-body sm:text-base leading-tight text-action-primary lg:text-xl xl:text-2xl"
     >
       <span {...supportText.attrs}>{supportText.text}</span>
     </p>
 
-    <Image
+    <HeroSketch
       src={underline}
-      alt=""
-      aria-hidden="true"
-      class="pointer-events-none absolute top-full left-1/2 mt-2 h-auto w-[16rem] max-w-[85vw] -translate-x-1/2 opacity-80 sm:w-[20rem] xl:w-[25rem]"
-      loading="eager"
-      decoding="async"
+      name="underline"
+      width="w-[16rem] max-w-[85vw] sm:w-[20rem] xl:w-[25rem]"
+      class="absolute top-full left-1/2 mt-1 -translate-x-1/2"
     />
 
-    <Image
+    <HeroSketch
       src={lamp}
-      alt=""
-      aria-hidden="true"
-      class="pointer-events-none absolute -bottom-2 pl-4 left-full -ml-2 hidden h-auto w-[4.5rem] sm:block lg:w-[5.5rem] xl:w-[6rem]"
-      loading="eager"
-      decoding="async"
+      name="lamp"
+      width="w-5 lg:w-6"
+      class="absolute bottom-0 left-full ml-2 hidden sm:block"
     />
   </div>
 </div>
