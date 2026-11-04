@@ -28,13 +28,13 @@ test.describe("header — desktop", () => {
     expect(headerBox?.height).toBe(96);
     expect(headerBox?.y).toBe(0);
 
-    // The header row is full-bleed: no centered max-w column, just the px-4
-    // gutter (2rem) on each side of the viewport.
+    // The navy bar is full-bleed, but its row is centred on its own 1512px
+    // measure with the px-4 gutter (2rem) inside that row.
     const row = header.locator("div").first();
     const rowBox = await row.boundingBox();
     expect(rowBox?.width).toBe(1440);
     expect(rowBox?.x).toBe(0);
-    await expect(row).toHaveCSS("max-width", "none");
+    await expect(row).toHaveCSS("max-width", "1512px");
     await expect(row).toHaveCSS("padding-left", "32px");
     await expect(row).toHaveCSS("padding-right", "32px");
 
@@ -86,6 +86,13 @@ test.describe("header — desktop", () => {
     });
     expect(ctaStyles.backgroundColor).toBe("rgb(204, 156, 51)");
     expect(parseFloat(ctaStyles.borderRadius)).toBeGreaterThanOrEqual(999);
+
+    // Above the row cap the extra width becomes a centred gutter on both sides.
+    await page.setViewportSize({ width: 1920, height: 900 });
+
+    const centeredRow = await row.boundingBox();
+    expect(centeredRow?.width).toBe(1512);
+    expect(centeredRow?.x).toBe((1920 - 1512) / 2);
   });
 
   test("switches all header copy between en and pt-BR", async ({ page }) => {

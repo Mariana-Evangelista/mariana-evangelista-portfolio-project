@@ -5,13 +5,14 @@
  * The arrow is anchored to the heading with `absolute left-full`, so the sketch
  * never widens the heading block or drags the paper band below it: the canvas
  * is centered on the heading line box and only its transparent edges extend
- * past it. Each breakpoint resizes the arrow against the heading it annotates,
- * keeping the drawing in scale instead of letting it grow with the viewport.
+ * past it. A one-step gap keeps the sketch from touching the final letter, and
+ * each breakpoint resizes the arrow against the heading it annotates, keeping
+ * the drawing in scale instead of letting it grow with the viewport.
  *
- * The heading is inset from the 1280px column on wide screens, matching the
- * reference where the title sits inside the gutter rather than flush with the
- * paper band underneath. Below that it aligns with the standard gutters, so a
- * phone never wastes width on decoration.
+ * The heading is inset inside the 1440px content column on wide screens,
+ * matching the reference where the title sits inside the gutter rather than
+ * flush with the paper band underneath. Below that it aligns with the standard
+ * gutters, so a phone never wastes width on decoration.
  *
  * The heading is the section's accessible name, referenced by the parent via
  * `aria-labelledby`; the arrow alt text comes from the PageSpec asset list.
@@ -24,7 +25,7 @@ const heading = localizedText(servicesCopy, "heading");
 const arrowAlt = assetAltFromSpec("services-arrow-illustration") ?? "";
 ---
 
-<div class="relative inline-block lg:pl-6 xl:pl-7">
+<div class="relative inline-block">
   <h2
     id="services-title"
     class="font-display text-xl leading-none text-balance text-action-primary sm:text-2xl lg:text-3xl xl:text-4xl"
@@ -35,7 +36,7 @@ const arrowAlt = assetAltFromSpec("services-arrow-illustration") ?? "";
   <Image
     src={arrow}
     alt={arrowAlt}
-    class="pointer-events-none absolute left-full top-1/2 w-[3.5rem] -translate-y-1/2 select-none sm:w-[7rem] lg:w-[13rem]"
+    class="pointer-events-none absolute left-full top-1/2 ml-2 w-[3.5rem] -translate-y-1/2 select-none sm:w-[7rem] lg:w-[13rem]"
     loading="eager"
     decoding="async"
   />

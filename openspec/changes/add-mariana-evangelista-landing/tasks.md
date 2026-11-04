@@ -58,18 +58,19 @@
 - Hero renders name, role, subtitle, support text, and both CTAs from hero copy for the active locale
 - #hero-cta is present and styled with action-primary
 - CTA hover changes background to #D4A84A and focus shows a 2px ring with 3px offset
-- Content is centered at 1280px (max-w-7xl) with 80px gutters at 1440px; the header stays full-bleed
+- Content is capped at 1440px (max-w-content); the header bar stays full-bleed while its row centers on the 1512px max-w-header measure
 
 ## Place hero illustrations and separator
 
 - [x] 4.2 [section:hero] Position the hero decorative assets: thought bubble above the name, lamp to the right of the support text, underline beneath the supporting text, and coffee cup to the left of the CTA. Add the torn-paper separator between hero and about.
 
-**Files:** src/components/Hero.astro, src/components/ui/SectionDivider.astro, src/assets/hero/thought-bubble.svg, src/assets/hero/lamp.svg, src/assets/hero/coffee.svg, src/assets/shared/underline.svg, src/assets/shared/partition.png
+**Files:** src/components/Hero.astro, src/components/ui/SectionDivider.astro, src/components/ui/TornPaperFilters.astro, src/assets/hero/thought-bubble.svg, src/assets/hero/lamp.svg, src/assets/hero/coffee.svg, src/assets/shared/underline.svg
 
 **Acceptance:**
 - All four hero illustrations render with correct alt text from the assets spec
 - Decorations use the asset shadow token and do not overlap text at 1440px
 - Torn-paper separator spans full width between hero and about sections
+- Separator is only the light fiber edge (no filled paper block), generated with CSS and the shared SVG filters between 40px and 80px tall
 - Decorative images are aria-hidden where they duplicate adjacent text
 
 ## Build About Me section
@@ -81,20 +82,22 @@
 **Acceptance:**
 - Polaroid SVG sits on the left and arrow renders top-left of the heading
 - Education, experience, and hackathon text come from about-me copy in the active locale
-- Section aligns to the 1280px (max-w-7xl) content column
+- Section aligns to the 1440px (max-w-content) content column; below `md` only the photo is centered and the copy stays on the left gutter
 - Images include the specified alt text
 
 ## Build Services list
 
-- [ ] 6.1 [section:services] Implement the Services slice: heading with the right-pointing arrow, and a numbered paper-textured list of the four services (Websites, Design and Redesign, Maintenance and optimization, SASS) using the services background asset.
+- [ ] 6.1 [section:services] Implement the Services slice: heading with the right-pointing arrow, and a numbered list of the four services (Websites, Design and Redesign, Maintenance and optimization, SASS) on a CSS-generated torn-paper band that becomes torn cards on phones.
 
-**Files:** src/components/Services.astro, src/components/ui/ServiceItem.astro, src/assets/services/right-arrow.svg, src/assets/services/realistic-paper-bg-services.png
+**Files:** src/components/Services.astro, src/components/ui/ServiceItem.astro, src/components/ui/TornPaperFilters.astro, src/assets/services/right-arrow.svg, src/styles/global.css
 
 **Acceptance:**
 - All four services render title, description, and number from services copy for the active locale
-- Both arrows and paper background render without stretching or tiling artifacts
-- List stack is readable against the paper texture using content-primary text
-- Layout stays within the 1280px (max-w-7xl) column with consistent spacing tokens
+- Band and cards use the shared `.rasgado` classes with SVG turbulence filters and a subtle grain layer, no paper images
+- Separator is only the light fiber edge, without a filled paper block
+- Four columns on desktop, two on tablet, and one torn card per item on mobile from the same markup
+- Paper text uses the dark `paper-text` token and keeps at least 4.5:1 contrast on `paper-surface`
+- Layout stays within the 1440px (max-w-content) column with consistent spacing tokens
 
 ## Create projects data and iterate project cards
 
@@ -112,12 +115,13 @@
 
 - [ ] 7.2 [section:projects] Place the mobile mockup illustration in the left corner, the assets-frame illustration in the right corner, the underline beneath the Projects title, and the torn-paper separator between projects and contact.
 
-**Files:** src/components/Projects.astro, src/components/ui/SectionDivider.astro, src/assets/projects/mockup-frame-left.svg, src/assets/projects/assets-frame-right.svg, src/assets/shared/underline.svg, src/assets/shared/partition.png
+**Files:** src/components/Projects.astro, src/components/ui/SectionDivider.astro, src/components/ui/TornPaperFilters.astro, src/assets/projects/mockup-frame-left.svg, src/assets/projects/assets-frame-right.svg, src/assets/shared/underline.svg
 
 **Acceptance:**
 - Both corner illustrations are positioned without overlapping project cards at 1440px
 - Underline sits beneath the Projects heading
 - Torn-paper separator spans full width between projects and contact
+- Separator reuses the CSS `.rasgado--separador` classes and the shared SVG filters
 - Decorative assets carry alt text or aria-hidden as appropriate
 
 ## Build Contact section
@@ -134,13 +138,13 @@
 
 ## Build footer
 
-- [ ] 9.1 [section:footer] Implement the footer with the paper-textured background, logo, name, role, nav links mirroring the header, and the CTA button in the muted footer-icon styling.
+- [ ] 9.1 [section:footer] Implement the footer with the CSS torn-paper background, logo, name, role, nav links mirroring the header, and the CTA button in the muted footer-icon styling.
 
-**Files:** src/components/Footer.astro, src/assets/footer/realistic-paper-bg-footer.png, src/assets/shared/logo.svg
+**Files:** src/components/Footer.astro, src/components/ui/TornPaperFilters.astro, src/assets/shared/logo.svg, src/styles/global.css
 
 **Acceptance:**
 - Footer renders name, role, all five nav links, and the CTA from footer copy for the active locale
-- Paper background asset covers the footer without distortion
+- Footer paper surface reuses the shared `.rasgado` classes and filters, with no paper image
 - Footer icon color uses the utility-footer-icon token
 - Footer links are keyboard accessible with visible focus
 

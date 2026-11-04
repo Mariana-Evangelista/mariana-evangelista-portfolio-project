@@ -1,0 +1,225 @@
+---
+/**
+ * Single SVG sprite for the torn-paper edges.
+ *
+ * Every paper surface in the page references one of these filters from CSS
+ * (`filter: url(#…)`), so the filter definitions live in the document once
+ * instead of being repeated per component. Each surface uses two filters — one
+ * for the light fiber layer and one for the main sheet — with their own
+ * `seed`, `baseFrequency` and displacement scale so the two torn edges never
+ * line up.
+ *
+ * The four numbered pairs give each phone card its own silhouette. The `-fina`
+ * fiber is a calmer version for the low separator, where a large displacement
+ * would eat the whole light edge. All filters keep `numOctaves` between four
+ * and six, as the paper texture needs fine roughness.
+ */
+const cardFilters = [
+  {
+    fiber: { seed: 101, frequency: "0.018 0.05", octaves: 5, scale: 9 },
+    paper: { seed: 113, frequency: "0.03 0.08", octaves: 4, scale: 6 },
+  },
+  {
+    fiber: { seed: 127, frequency: "0.016 0.045", octaves: 5, scale: 9 },
+    paper: { seed: 139, frequency: "0.027 0.075", octaves: 4, scale: 6 },
+  },
+  {
+    fiber: { seed: 151, frequency: "0.02 0.055", octaves: 6, scale: 9 },
+    paper: { seed: 163, frequency: "0.033 0.085", octaves: 4, scale: 6 },
+  },
+  {
+    fiber: { seed: 179, frequency: "0.017 0.048", octaves: 5, scale: 9 },
+    paper: { seed: 191, frequency: "0.029 0.078", octaves: 4, scale: 6 },
+  },
+];
+---
+
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
+  focusable="false"
+  class="pointer-events-none absolute h-0 w-0"
+>
+  <defs>
+    <!-- Full-bleed band: wide, generous displacement on the horizontal edges -->
+    <filter
+      id="rasgado-fibra"
+      x="-6%"
+      y="-30%"
+      width="112%"
+      height="160%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.008 0.02"
+        numOctaves="5"
+        seed="12"
+        result="ruido"
+      />
+      <feGaussianBlur in="ruido" stdDeviation="0.9" result="ruidoSuave" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="ruidoSuave"
+        scale="16"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <filter
+      id="rasgado-papel"
+      x="-6%"
+      y="-30%"
+      width="112%"
+      height="160%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.014 0.035"
+        numOctaves="4"
+        seed="27"
+        result="ruido"
+      />
+      <feGaussianBlur in="ruido" stdDeviation="0.9" result="ruidoSuave" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="ruidoSuave"
+        scale="12"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <!-- Fine paper grain, blended over the already-displaced sheet -->
+    <filter
+      id="rasgado-ruido"
+      x="-10%"
+      y="-25%"
+      width="120%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.9"
+        numOctaves="3"
+        seed="97"
+        result="grao"
+      />
+      <feColorMatrix
+        in="grao"
+        type="saturate"
+        values="0"
+        result="graoCinza"
+      />
+      <feComponentTransfer in="graoCinza" result="graoSuave">
+        <feFuncA type="linear" slope="0.14" intercept="0" />
+      </feComponentTransfer>
+      <feComposite
+        in="graoSuave"
+        in2="SourceGraphic"
+        operator="in"
+        result="graoRecortado"
+      />
+      <feBlend
+        in="SourceGraphic"
+        in2="graoRecortado"
+        mode="multiply"
+      />
+    </filter>
+
+    <!-- Low separator: a calmer edge that leaves the strip readable -->
+    <filter
+      id="rasgado-fibra-fina"
+      x="-8%"
+      y="-30%"
+      width="116%"
+      height="160%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.02 0.055"
+        numOctaves="5"
+        seed="31"
+        result="ruido"
+      />
+      <feGaussianBlur in="ruido" stdDeviation="0.6" result="ruidoSuave" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="ruidoSuave"
+        scale="9"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <!-- Phone cards: one pair per position so the silhouettes differ -->
+    {
+      cardFilters.map(({ fiber, paper }, index) => (
+        <>
+          <filter
+            id={`rasgado-fibra-${index + 1}`}
+            x="-8%"
+            y="-14%"
+            width="116%"
+            height="128%"
+            color-interpolation-filters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency={fiber.frequency}
+              numOctaves={fiber.octaves}
+              seed={fiber.seed}
+              result="ruido"
+            />
+            <feGaussianBlur
+              in="ruido"
+              stdDeviation="0.5"
+              result="ruidoSuave"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="ruidoSuave"
+              scale={fiber.scale}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+
+          <filter
+            id={`rasgado-papel-${index + 1}`}
+            x="-8%"
+            y="-14%"
+            width="116%"
+            height="128%"
+            color-interpolation-filters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency={paper.frequency}
+              numOctaves={paper.octaves}
+              seed={paper.seed}
+              result="ruido"
+            />
+            <feGaussianBlur
+              in="ruido"
+              stdDeviation="0.5"
+              result="ruidoSuave"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="ruidoSuave"
+              scale={paper.scale}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </>
+      ))
+    }
+  </defs>
+</svg>

@@ -5,7 +5,7 @@
  * The section answers "what can I hire her for": the gold heading with its
  * sketched arrow sits on the navy canvas, then the four services print on a
  * torn-paper band that runs edge to edge under it. The heading is inset inside
- * the 1280px content column while the paper band is full-bleed, which is what
+ * the 1440px content column while the paper band is full-bleed, which is what
  * makes the band read as a sheet laid over the page rather than a card inside
  * it.
  *
@@ -31,10 +31,10 @@ const services = buildServiceEntries(servicesCopy, servicesNumbers);
 <section
   id="services"
   aria-labelledby="services-title"
-  class="relative overflow-hidden bg-surface-canvas"
+  class="relative overflow-x-clip bg-surface-canvas"
 >
   <div
-    class="mx-auto w-full max-w-7xl px-4 pt-7 sm:px-5 sm:pt-16 lg:px-6 xl:px-0"
+    class="mx-auto w-full max-w-content px-4 pt-7 sm:px-5 sm:pt-16 lg:px-6 xl:px-[14rem]"
   >
     <ServicesHeading />
   </div>

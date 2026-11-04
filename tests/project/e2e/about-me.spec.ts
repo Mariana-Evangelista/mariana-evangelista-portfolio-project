@@ -153,6 +153,27 @@ test.describe("about me", () => {
         );
         expect(photo.y + photo.height, label).toBeLessThanOrEqual(facts.y + 1);
         await expect(arrow, label).toBeHidden();
+
+        // Only the image is centred on small screens: the copy stays on the
+        // content gutter instead of being centred as a block.
+        const content = page.locator("#about-me > div");
+        const contentBox = await boxOf(content);
+        const contentPadding = await content.evaluate((element) =>
+          Number.parseFloat(getComputedStyle(element).paddingLeft),
+        );
+
+        expect(heading.x, label).toBeCloseTo(
+          contentBox.x + contentPadding,
+          0,
+        );
+        expect(facts.x, label).toBeCloseTo(
+          contentBox.x + contentPadding,
+          0,
+        );
+        expect(
+          Math.abs(photo.x + photo.width / 2 - (contentBox.x + contentBox.width / 2)),
+          label,
+        ).toBeLessThan(2);
       } else {
         // Horizontal: the photo owns the left column and the arrow annotates
         // the heading again.

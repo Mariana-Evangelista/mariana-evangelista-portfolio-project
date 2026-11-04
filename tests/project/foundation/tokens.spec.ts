@@ -142,7 +142,7 @@ test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
   }
 });
 
-test("asset shadow and the 7xl content column are exposed", async ({ page }) => {
+test("asset shadow and layout width tokens are exposed", async ({ page }) => {
   await page.goto("/");
 
   const result = await page.evaluate(() => {
@@ -163,6 +163,8 @@ test("asset shadow and the 7xl content column are exposed", async ({ page }) => 
       shadowVariable: root.getPropertyValue("--shadow-asset").trim(),
       shadow: read("shadow-asset", "boxShadow"),
       maxWidth: read("max-w-7xl", "maxWidth"),
+      contentWidth: read("max-w-content", "maxWidth"),
+      headerWidth: read("max-w-header", "maxWidth"),
     };
   });
 
@@ -177,8 +179,11 @@ test("asset shadow and the 7xl content column are exposed", async ({ page }) => 
     remLengths(shadowTokens.asset),
   );
   expect(result.shadow).toContain("rgba(0, 0, 0, 0.25) 0px 4px 4px 0px");
-  // The content column is Tailwind's 7xl (80rem); the header opts out of it.
+  // The legacy 7xl token stays available, while the page owns a 1440px content
+  // column and a slightly wider 1512px header row.
   expect(result.maxWidth).toBe("1280px");
+  expect(result.contentWidth).toBe("1440px");
+  expect(result.headerWidth).toBe("1512px");
 });
 
 test("all five brand typefaces are available", async ({ page }) => {

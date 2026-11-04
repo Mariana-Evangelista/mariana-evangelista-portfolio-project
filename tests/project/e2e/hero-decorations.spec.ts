@@ -36,6 +36,15 @@ const fileStem = (path: string): string =>
 const sketch = (page: Page, assetId: string): Locator =>
   page.locator(`#hero img[src*="${fileStem(specAsset(assetId).path)}"]`);
 
+const hexToRgb = (hex: string): string => {
+  const value = hex.replace("#", "");
+  const [red, green, blue] = [0, 2, 4].map((offset) =>
+    Number.parseInt(value.slice(offset, offset + 2), 16),
+  );
+
+  return `rgb(${red}, ${green}, ${blue})`;
+};
+
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
 
@@ -82,10 +91,30 @@ test.describe("hero decorations", () => {
     const seam = page.locator("#hero [data-section-divider]");
     await expect(seam).toHaveCount(1);
     await expect(seam).toHaveAttribute("aria-hidden", "true");
-    await expect(seam.locator("img")).toHaveAttribute(
-      "alt",
-      specAsset("hero-about-separator").alt ?? "",
-    );
+    await expect(seam).toHaveClass(/rasgado--separador/);
+
+    const seamPaper = seam.locator(":scope > .rasgado__fundo");
+    await expect(seamPaper).toHaveCount(1);
+
+    const surface = await seamPaper.evaluate((element) => {
+      const fiber = window.getComputedStyle(element, "::before");
+      const paper = window.getComputedStyle(element, "::after");
+
+      return {
+        fiber: fiber.backgroundColor,
+        fiberFilter: fiber.filter,
+        paperDisplay: paper.display,
+      };
+    });
+
+    const paperColors = pageSpec.brand.tokens.colors as Record<string, string>;
+
+    expect(surface.fiber).toBe(hexToRgb(paperColors["paper-fiber"]));
+    expect(surface.fiberFilter).toContain("url(");
+    expect(
+      surface.paperDisplay,
+      "the separator should be only the light fiber edge",
+    ).toBe("none");
   });
 
   test("tags every sketch with its PageSpec identity", async ({ page }) => {
@@ -119,6 +148,8 @@ test.describe("hero decorations", () => {
     expect(seam.y).toBeGreaterThanOrEqual(hero.y + hero.height - 1);
     expect(seam.x).toBeLessThanOrEqual(0.5);
     expect(seam.width).toBeGreaterThanOrEqual(layoutWidth - 0.5);
+    expect(seam.height, "the separator should stay a low strip").toBeGreaterThanOrEqual(40);
+    expect(seam.height, "the separator should stay a low strip").toBeLessThanOrEqual(80);
   });
 
   test("anchors each sketch to the copy it belongs to", async ({

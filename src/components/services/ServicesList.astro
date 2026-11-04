@@ -2,56 +2,35 @@
 /**
  * The numbered services, printed on the torn-paper band.
  *
- * The paper asset is a full-bleed layer behind the grid of entries: it is
- * absolutely positioned and `object-cover`, so it follows whatever height the
- * four entries need at each breakpoint without tiling or leaving the navy
- * canvas showing through the band. The artwork is decorative, so it stays out
- * of the accessibility tree while its accessible name comes from the PageSpec
- * asset list, keeping every rendered image labelled for crawlers. It loads
- * eagerly: it is the section's defining texture, and deferring it until the
- * band scrolls into view would let the section paint as bare navy on a slow
- * first paint.
+ * The band is pure CSS: `.rasgado--faixa` draws two solid layers and lets the
+ * SVG displacement filters tear the top and bottom edges, so the surface never
+ * crops, stretches or tiles like the old background images. The horizontal
+ * overshoot of the paper layers is clipped by the band itself, keeping the
+ * sides straight at the viewport edges. Drop-shadow belongs to the paper
+ * wrapper, not to the text, so the irregular silhouette gets a shadow without
+ * touching the copy.
  *
- * The sheet's torn top and bottom edges each eat a good fifth of the artwork's
- * height, so the entries cannot run to the band's edges once the artwork is
- * enlarged on a narrow screen. Below `lg` the grid therefore reserves taller
- * top and bottom padding — the torn margins of the scaled sheet — and
- * `object-left` keeps the flattest slice of the artwork in view, which is what
- * keeps every entry on paper instead of on the navy canvas. From `lg` the
- * artwork is shown at (or close to) its natural width, the whole sheet is
- * visible, and the regular `py-16` rhythm applies inside it.
+ * There is a single markup tree for every breakpoint. From `sm` the band is
+ * visible and the list folds from four columns (`xl`) to two. On phones the
+ * band paper is hidden and every entry becomes its own torn card
+ * (`.rasgado--card` in `ServiceItem`), stacked in one column.
  *
  * The list is a real `<ul>`: four services offered side by side, not a
- * sequence. From `lg` they share one row of four columns inside the 1280px
- * content column; below that the grid folds to two columns on tablets and one
- * column on phones, keeping the reference spacing tokens between entries.
- *
- * Each description is capped at a reading measure so the two-column tablets do
- * not stretch a single sentence across half the paper, while the desktop
- * columns already sit under that cap.
+ * sequence. Each description is capped at a reading measure so the two-column
+ * tablets do not stretch a single sentence across half the paper, while the
+ * desktop columns already sit under that cap.
  */
-import { Image } from "astro:assets";
-import paper from "../../assets/services/realistic-paper-bg-services.png";
 import ServiceItem from "./ServiceItem.astro";
-import { assetAltFromSpec } from "../../i18n";
 import type { ServicesListProps } from "../../types/services";
 
 const { services } = Astro.props as ServicesListProps;
-const paperAlt = assetAltFromSpec("services-list-background") ?? "";
 ---
 
-<div class="relative isolate">
-  <Image
-    src={paper}
-    alt={paperAlt}
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-left select-none"
-    loading="eager"
-    decoding="async"
-  />
+<div class="rasgado rasgado--faixa">
+  <span class="rasgado__fundo" aria-hidden="true"></span>
 
   <ul
-    class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-4 pt-[9rem] pb-[11rem] sm:grid-cols-2 sm:gap-5 sm:px-5 lg:grid-cols-4 lg:px-0 lg:py-16"
+    class="mx-auto grid w-full max-w-content grid-cols-1 gap-5 px-0 py-5 sm:grid-cols-2 sm:px-5 sm:py-0 xl:grid-cols-4 xl:px-0"
   >
     {
       services.map((service) => (

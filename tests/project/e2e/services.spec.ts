@@ -2,6 +2,10 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { servicesCopy } from "../../utils/copy";
 
+// The SVG turbulence filters are expensive to rasterise across many viewport
+// reloads; keep headroom for the parallel local runs without hiding failures.
+test.describe.configure({ timeout: 60_000 });
+
 /**
  * Services contract (task 6.1).
  *
@@ -9,11 +13,12 @@ import { servicesCopy } from "../../utils/copy";
  * band. Expected strings and alt text come from `page-spec.json`, so this spec
  * stays in sync when the copy changes.
  *
- * Geometry is verified on the reference desktop viewport: the arrow points at
- * the list from the right of the heading, the four entries share one row, and
- * every entry sits on the paper rather than on the navy canvas around it. Below
- * `lg` the grid folds to two columns on tablets and one column on phones, so
- * the entries stack instead of shrinking into unreadable columns.
+ * The paper is generated in CSS, so instead of looking for background images
+ * the spec probes the `.rasgado--faixa` layers and their SVG filters. Geometry
+ * is verified on the reference desktop viewport: the arrow points at the list
+ * from the right of the heading and the four entries share one row. Below `xl`
+ * the grid folds to two columns on the band; only phones (`xs`) drop the band
+ * and stack the entries as torn cards.
  */
 
 interface SpecAsset {
@@ -23,6 +28,7 @@ interface SpecAsset {
 }
 
 const assets = pageSpec.assets as unknown as readonly SpecAsset[];
+const colors = pageSpec.brand.tokens.colors as Record<string, string>;
 
 const specAsset = (id: string): SpecAsset => {
   const asset = assets.find((entry) => entry.id === id);
@@ -47,6 +53,41 @@ const numbers = servicesCopy.en.numbers as unknown as string[];
 
 const item = (page: Page, position: number): Locator =>
   page.locator(`#services li[data-service-position="${position}"]`);
+
+const hexToRgb = (hex: string): string => {
+  const value = hex.replace("#", "");
+  const [red, green, blue] = [0, 2, 4].map((offset) =>
+    Number.parseInt(value.slice(offset, offset + 2), 16),
+  );
+
+  return `rgb(${red}, ${green}, ${blue})`;
+};
+
+const relativeLuminance = (hex: string): number => {
+  const value = hex.replace("#", "");
+  const [red, green, blue] = [0, 2, 4].map((offset) => {
+    const channel = Number.parseInt(value.slice(offset, offset + 2), 16) / 255;
+
+    return channel <= 0.03928
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const contrastRatio = (foreground: string, background: string): number => {
+  const lighter = Math.max(
+    relativeLuminance(foreground),
+    relativeLuminance(background),
+  );
+  const darker = Math.min(
+    relativeLuminance(foreground),
+    relativeLuminance(background),
+  );
+
+  return (lighter + 0.05) / (darker + 0.05);
+};
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
@@ -90,15 +131,43 @@ test.describe("services", () => {
     }
   });
 
-  test("renders the paper band and the sketched arrow", async ({ page }) => {
-    const paper = asset(page, "services-list-background");
+  test("renders the CSS torn-paper band and the sketched arrow", async ({
+    page,
+  }) => {
+    const band = page.locator("#services .rasgado--faixa");
+    await expect(band, "the paper band should render once").toHaveCount(1);
 
-    await expect(paper, "the paper band should render once").toHaveCount(1);
-    await expect(paper).toBeVisible();
-    await expect(paper).toHaveAttribute(
-      "alt",
-      specAsset("services-list-background").alt ?? "",
-    );
+    const paper = band.locator(":scope > .rasgado__fundo");
+    await expect(paper).toHaveCount(1);
+
+    const width = page.viewportSize()?.width ?? 0;
+
+    if (width >= 640) {
+      await expect(paper).toBeVisible();
+
+      const surface = await paper.evaluate((element) => {
+        const fiber = window.getComputedStyle(element, "::before");
+        const sheet = window.getComputedStyle(element, "::after");
+
+        return {
+          fiber: fiber.backgroundColor,
+          sheet: sheet.backgroundColor,
+          fiberFilter: fiber.filter,
+          sheetFilter: sheet.filter,
+        };
+      });
+
+      expect(surface.fiber).toBe(hexToRgb(colors["paper-fiber"]));
+      expect(surface.sheet).toBe(hexToRgb(colors["paper-surface"]));
+      expect(surface.fiberFilter).toContain("url(");
+      expect(surface.sheetFilter).toContain("url(");
+      expect(surface.fiberFilter).not.toBe(surface.sheetFilter);
+    } else {
+      await expect(
+        paper,
+        "phones should replace the band with torn cards",
+      ).toBeHidden();
+    }
 
     const arrow = asset(page, "services-arrow-illustration");
 
@@ -108,6 +177,14 @@ test.describe("services", () => {
       "alt",
       specAsset("services-arrow-illustration").alt ?? "",
     );
+
+    const titleBox = await boxOf(page.locator("#services-title"));
+    const arrowBox = await boxOf(arrow);
+
+    expect(
+      arrowBox.x - (titleBox.x + titleBox.width),
+      "the arrow should keep a 1rem gap from the heading",
+    ).toBeCloseTo(16, 0);
   });
 
   test("folds the entries from four columns to two to one", async ({
@@ -126,7 +203,7 @@ test.describe("services", () => {
 
       const label = `${width}px`;
 
-      if (width >= 1024) {
+      if (width >= 1280) {
         // One row of four: same top edge, left to right.
         for (let index = 1; index < boxes.length; index += 1) {
           expect(Math.abs(boxes[index].y - boxes[0].y), label).toBeLessThan(2);
@@ -152,24 +229,94 @@ test.describe("services", () => {
     }
   });
 
-  test("keeps every entry inside the paper band", async ({ page }) => {
-    for (const width of [375, 768, 1440]) {
+  test("keeps every entry inside the torn-paper band", async ({ page }) => {
+    for (const width of [640, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
 
-      const paper = await boxOf(asset(page, "services-list-background"));
+      const band = await boxOf(page.locator("#services .rasgado--faixa"));
 
       for (const position of positions) {
         const entry = await boxOf(item(page, position));
         const label = `${width}px, service ${position}`;
 
-        expect(entry.y, label).toBeGreaterThanOrEqual(paper.y);
+        expect(entry.y, label).toBeGreaterThanOrEqual(band.y);
         expect(entry.y + entry.height, label).toBeLessThanOrEqual(
-          paper.y + paper.height,
+          band.y + band.height,
         );
       }
     }
+  });
+
+  test("turns each entry into a torn-paper card on phones", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(
+      page.locator('#services img[src*="realistic-paper"]'),
+      "paper images should be gone",
+    ).toHaveCount(0);
+
+    expect(
+      contrastRatio(colors["paper-text"], colors["paper-surface"]),
+      "paper text should stay readable",
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const filters = new Set<string>();
+
+    for (const position of positions) {
+      const card = item(page, position);
+
+      await expect(card).toHaveClass(/rasgado--card/);
+      await expect(
+        card.locator(":scope > .rasgado__fundo"),
+        `service ${position} should print its own paper`,
+      ).toBeVisible();
+
+      const styles = await card.evaluate((element) => {
+        const computed = window.getComputedStyle(element);
+        const paper = element.querySelector(
+          ":scope > .rasgado__fundo",
+        ) as HTMLElement;
+        const fiber = window.getComputedStyle(paper, "::before");
+        const sheet = window.getComputedStyle(paper, "::after");
+
+        return {
+          color: computed.color,
+          width: element.getBoundingClientRect().width,
+          transform: computed.transform,
+          fiber: fiber.backgroundColor,
+          sheet: sheet.backgroundColor,
+          fiberFilter: fiber.filter,
+          sheetFilter: sheet.filter,
+        };
+      });
+
+      expect(styles.color, `service ${position}`).toBe(
+        hexToRgb(colors["paper-text"]),
+      );
+      expect(styles.width, `service ${position}`).toBeLessThanOrEqual(520);
+      expect(styles.width, `service ${position}`).toBeLessThan(375);
+      expect(styles.transform, `service ${position}`).not.toBe("none");
+      expect(styles.fiber, `service ${position}`).toBe(
+        hexToRgb(colors["paper-fiber"]),
+      );
+      expect(styles.sheet, `service ${position}`).toBe(
+        hexToRgb(colors["paper-surface"]),
+      );
+      expect(styles.fiberFilter, `service ${position}`).toContain("url(");
+      expect(styles.sheetFilter, `service ${position}`).toContain("url(");
+
+      filters.add(styles.fiberFilter);
+    }
+
+    expect(filters.size, "each card should use its own seed").toBe(
+      positions.length,
+    );
   });
 
   test("swaps the section copy when the language toggles", async ({ page }) => {

@@ -11,9 +11,13 @@
  *
  * The marker is decorative — a numbered badge the reference uses to pace the
  * four entries — so it is hidden from assistive technology instead of being
- * read out twice next to the service name. Text sits on the light paper, so the
- * entry uses the navy canvas color instead of the pale-blue content color used
- * on the navy sections around it.
+ * read out twice next to the service name.
+ *
+ * On phones the entry is also a torn-paper card: `.rasgado--card` adds the
+ * light fiber border, the grain-free solid sheet, alternating tilt and a
+ * per-position filter silhouette. From `sm` the shared CSS strips the card
+ * chrome away and the same markup sits directly on the torn band. Text uses
+ * the dark paper ink token, which keeps contrast above 4.5:1 on `#8B8B8B`.
  */
 import type { ServiceItemProps } from "../../types/services";
 
@@ -23,24 +27,22 @@ const { number, title, description } = service;
 
 <li
   data-service-position={service.position}
-  class="flex flex-col items-center text-center"
+  class="rasgado rasgado--card flex flex-col items-center text-center"
 >
+  <span class="rasgado__fundo" aria-hidden="true"></span>
+
   <span
     aria-hidden="true"
-    class="flex size-[3.25rem] items-center justify-center rounded-full border border-surface-canvas/50 font-body text-xl leading-none text-surface-canvas"
+    class="flex size-[3.25rem] items-center justify-center rounded-full border border-surface-canvas/50 font-body text-xl leading-none"
   >
     <span data-service-number {...number.attrs}>{number.text}</span>
   </span>
 
-  <h3
-    class="mt-3 font-body text-xl leading-tight font-light text-balance text-surface-canvas"
-  >
+  <h3 class="mt-3 font-body text-xl leading-tight font-light text-balance">
     <span {...title.attrs}>{title.text}</span>
   </h3>
 
-  <p
-    class="mt-2 max-w-[18rem] font-body text-sm leading-relaxed text-pretty text-surface-canvas/80"
-  >
+  <p class="mt-2 max-w-[18rem] font-body text-sm leading-relaxed text-pretty">
     <span {...description.attrs}>{description.text}</span>
   </p>
 </li>
