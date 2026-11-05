@@ -108,7 +108,7 @@
 
 ## Create projects data and iterate project cards
 
-- [ ] 7.1 [section:projects] Create src/static-data/projects.json following the expected structure for pt-BR and en, then build the Projects section that imports it and renders cards with a .map(). Each card shows image, title, description, tags, and per-link icons chosen by the link type via react-icons.
+- [ ] [x] 7.1 [section:projects] Create src/static-data/projects.json following the expected structure for pt-BR and en, then build the Projects section that imports it and renders cards with a .map(). Each card shows image, title, description, tags, and per-link icons chosen by the link type via react-icons.
 
 **Files:** src/static-data/projects.json, src/components/Projects.astro, src/components/ui/ProjectCard.astro, src/assets/projects/project-preview.png
 
