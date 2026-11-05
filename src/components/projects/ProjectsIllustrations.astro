@@ -1,0 +1,44 @@
+---
+/**
+ * The two corner sketches that frame the Projects title.
+ *
+ * The phone mockup sits in the left corner and the UI asset sheet in the right
+ * one, both anchored to the header stage rather than to the title itself. That
+ * keeps the title centred on the page: the drawings overhang into the section
+ * gutters without widening the heading block or pushing the project list.
+ *
+ * Each sketch is scaled against the title it annotates instead of the
+ * viewport, so the pair keeps the reference proportions from `sm` up. Below
+ * `sm` the gutters are too narrow to hold them without touching the centred
+ * title, so both are hidden and the underline carries the hand-made accent on
+ * its own.
+ *
+ * Visible strings are not authored here: the accessible names come from the
+ * PageSpec asset list through `assetAltFromSpec`.
+ */
+import mockup from "../../assets/projects/mockup-frame-left.png";
+import assetsFrame from "../../assets/projects/assets-frame-right.svg";
+import { assetAltFromSpec } from "../../i18n";
+import ProjectsSketch from "./ProjectsSketch.astro";
+
+const mockupAlt = assetAltFromSpec("projects-left-mockup-illustration");
+const assetsAlt = assetAltFromSpec("projects-left-assets-illustration");
+---
+
+<>
+  <ProjectsSketch
+    src={mockup}
+    name="mockup"
+    alt={mockupAlt}
+    width="absolute -left-1 top-10 hidden w-14 sm:block md:w-22 lg:top-12 lg:w-32 xl:w-36"
+    loading="lazy"
+  />
+
+  <ProjectsSketch
+    src={assetsFrame}
+    name="assets-frame"
+    alt={assetsAlt}
+    width="absolute top-3 -right-1 hidden w-10 sm:block md:w-14 lg:-right-3 lg:w-16 xl:w-19"
+    loading="lazy"
+  />
+</>
