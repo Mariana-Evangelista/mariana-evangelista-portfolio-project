@@ -27,7 +27,8 @@ import placeholderImage from "../../../assets/projects/project-preview.png";
 
 const imageModules = import.meta.glob<ImageMetadata>(
   [
-    "../../../assets/projects/*.{png,jpg,jpeg,webp,svg}",
+    // Nested folders are allowed so a project can ship its own capture set.
+    "../../../assets/projects/**/*.{png,jpg,jpeg,webp,svg}",
     // Decorations belong to the section chrome, not to project cards.
     "!../../../assets/projects/mockup-frame-left.png",
     "!../../../assets/projects/assets-frame-right.svg",
@@ -35,19 +36,53 @@ const imageModules = import.meta.glob<ImageMetadata>(
   { eager: true, import: "default" },
 );
 
-/** Imported assets keyed by file name, matching the path stored in the data. */
-const imagesByName = new Map(
+/** Folder all project previews live in, relative to the repository root. */
+const PROJECT_ASSETS_FOLDER = "assets/projects/";
+
+/**
+ * Normalizes a data-file path or a Vite glob key to the same repo-relative
+ * form (`src/assets/projects/<file>`), so `projects.json` can name its image
+ * exactly as it appears on disk.
+ */
+const normalizeAssetPath = (path: string): string => {
+  const posix = path.replace(/\\/g, "/").replace(/^\.\//, "");
+  const folderIndex = posix.lastIndexOf(PROJECT_ASSETS_FOLDER);
+
+  return folderIndex === -1
+    ? posix
+    : `src/${posix.slice(folderIndex)}`;
+};
+
+/** Imported assets keyed by repo-relative path. */
+const imagesByPath = new Map(
   Object.entries(imageModules).map(([path, image]) => [
-    path.split("/").pop() ?? path,
+    normalizeAssetPath(path),
     image,
   ]),
 );
 
+/**
+ * Imported assets keyed by file name as well, so data files that store only
+ * the file name (`project-preview.png`) keep resolving.
+ */
+const imagesByName = new Map(
+  Object.entries(imageModules).map(([path, image]) => {
+    const normalized = normalizeAssetPath(path);
+
+    return [normalized.split("/").pop() ?? normalized, image] as const;
+  }),
+);
+
 /** Resolves a data-file image path, or the placeholder when unavailable. */
 const resolveImage = (path: string): ImageMetadata => {
-  const fileName = path.replace(/\\/g, "/").split("/").pop();
+  const normalized = normalizeAssetPath(path);
+  const fileName = normalized.split("/").pop() ?? "";
 
-  return (fileName ? imagesByName.get(fileName) : undefined) ?? placeholderImage;
+  return (
+    imagesByPath.get(normalized) ??
+    imagesByName.get(fileName) ??
+    placeholderImage
+  );
 };
 
 /** Visible link label: the bare host, or the raw URL for unusual schemes. */
