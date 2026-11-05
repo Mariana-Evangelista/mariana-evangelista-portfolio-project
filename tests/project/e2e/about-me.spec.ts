@@ -15,6 +15,11 @@ import { aboutMeCopy } from "../../utils/copy";
  * comes first, the photo sits under the heading, and the arrow is hidden
  * because it has no heading to point at. From `md` the row is horizontal again
  * in every project viewport.
+ *
+ * The portrait column is capped at 22rem on phones and 26rem from `sm`; at
+ * `xl` the photo owns 33rem and the copy 38rem. The heading steps `text-lg` →
+ * `sm:text-2xl` → `lg:text-3xl` → `xl:text-4xl`, and the facts step `text-sm` →
+ * `sm:text-base` → `lg:text-lg`.
  */
 
 interface SpecAsset {
@@ -125,6 +130,51 @@ test.describe("about me", () => {
     // edge is compared: the drawn arrow itself ends well above the text.
     expect(arrow.y).toBeLessThan(heading.y);
     expect(arrow.x).toBeLessThan(heading.x);
+  });
+
+  test("keeps the new column caps and type ramp", async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "The viewport matrix only needs to run once.",
+    );
+
+    const cases = [
+      { width: 375, photoMax: 352, heading: 18, facts: 14 },
+      { width: 639, photo: 352, heading: 18, facts: 14 },
+      { width: 640, photo: 416, heading: 24, facts: 16 },
+      { width: 1024, heading: 30, facts: 18 },
+      { width: 1440, photo: 528, copy: 608, heading: 36, facts: 18 },
+    ] as const;
+
+    for (const expected of cases) {
+      await page.setViewportSize({ width: expected.width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const label = `${expected.width}px`;
+      const columns = page.locator("#about-me > div > div");
+      const photo = await boxOf(columns.first());
+
+      if ("photoMax" in expected) {
+        expect(photo.width, label).toBeLessThanOrEqual(expected.photoMax);
+      } else if ("photo" in expected) {
+        expect(photo.width, label).toBeCloseTo(expected.photo, 0);
+      }
+
+      if ("copy" in expected) {
+        const copy = await boxOf(columns.nth(1));
+        expect(copy.width, label).toBeCloseTo(expected.copy, 0);
+      }
+
+      await expect(page.locator("#about-me-title"), label).toHaveCSS(
+        "font-size",
+        `${expected.heading}px`,
+      );
+      await expect(page.locator("#about-me ul"), label).toHaveCSS(
+        "font-size",
+        `${expected.facts}px`,
+      );
+    }
   });
 
   test("orders heading, photo, and facts below md and keeps the row from md", async ({

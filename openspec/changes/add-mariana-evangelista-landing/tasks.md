@@ -10,6 +10,7 @@
 - Tailwind theme exposes every brand token (surface-canvas, content-primary, action-primary/hover/pressed, technology-primary, utility-footer-icon) as usable classes
 - All five fonts load and are mapped to display/handwritten/body/ui/mono font families
 - BaseLayout renders a navy surface-canvas canvas with no unstyled flash
+- Measurements stay relative: rem values or canonical Tailwind numeric steps are allowed, while arbitrary pixel values are not
 - No <style> tags or inline style attributes are introduced
 
 ## Build header navigation and desktop layout
@@ -56,6 +57,7 @@
 
 **Acceptance:**
 - Hero renders name, role, subtitle, support text, and both CTAs from hero copy for the active locale
+- Below `sm` the action pair stacks vertically and the secondary link hides its arrow; from `sm` the row and arrow return
 - #hero-cta is present and styled with action-primary
 - CTA hover changes background to #D4A84A and focus shows a 2px ring with 3px offset
 - Content is capped at 1440px (max-w-content); the header bar stays full-bleed while its row centers on the 1512px max-w-header measure
@@ -83,6 +85,9 @@
 - Polaroid SVG sits on the left and arrow renders top-left of the heading
 - Education, experience, and hackathon text come from about-me copy in the active locale
 - Section aligns to the 1440px (max-w-content) content column; below `md` only the photo is centered and the copy stays on the left gutter
+- Portrait column is capped at 22rem on phones and 26rem from `sm`; at `xl` the photo owns 33rem and the copy 38rem
+- Heading steps `text-lg` → `sm:text-2xl` → `lg:text-3xl` → `xl:text-4xl`, and the facts step `text-sm` → `sm:text-base` → `lg:text-lg`
+- A Playwright visual snapshot covers `#about-me` on desktop, tablet, and mobile
 - Images include the specified alt text
 
 ## Build Services list
@@ -97,7 +102,9 @@
 - Separator is only the light fiber edge, without a filled paper block
 - Four columns on desktop, two on tablet, and one torn card per item on mobile from the same markup
 - Paper text uses the dark `paper-text` token and keeps at least 4.5:1 contrast on `paper-surface`
-- Layout stays within the 1440px (max-w-content) column with consistent spacing tokens
+- Paper band is centred with 1.5rem side gutters and capped at 96rem (`max-w-192`), so it no longer bleeds to the viewport edges; the list itself stays within the 1440px (max-w-content) column
+- Heading, item titles, descriptions, and number markers follow the revised type scale, including the 48px/52px marker
+- A Playwright visual snapshot covers `#services` on desktop, tablet, and mobile
 
 ## Create projects data and iterate project cards
 
@@ -170,4 +177,5 @@
 - No horizontal overflow at 375px, 768px, or 1440px
 - All interactive elements have visible focus states and accessible names
 - Visual output matches the reference within the 0.1 tolerance at 1440px
+- Every implemented section has a committed Playwright screenshot at desktop, tablet, and mobile
 - No accessibility violations reported by the web-design-guidelines review

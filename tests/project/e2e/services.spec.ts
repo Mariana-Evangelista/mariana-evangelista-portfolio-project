@@ -14,11 +14,13 @@ test.describe.configure({ timeout: 60_000 });
  * stays in sync when the copy changes.
  *
  * The paper is generated in CSS, so instead of looking for background images
- * the spec probes the `.rasgado--faixa` layers and their SVG filters. Geometry
- * is verified on the reference desktop viewport: the arrow points at the list
- * from the right of the heading and the four entries share one row. Below `xl`
- * the grid folds to two columns on the band; only phones (`xs`) drop the band
- * and stack the entries as torn cards.
+ * the spec probes the `.rasgado--faixa` layers and their SVG filters. The band
+ * is centred and inset from the viewport edges, with a 96rem cap; the list
+ * inside stays on the 1440px content column. Geometry is verified on the
+ * reference desktop viewport: the arrow points at the list from the right of
+ * the heading and the four entries share one row. Below `xl` the grid folds to
+ * two columns on the band; only phones (`xs`) drop the band and stack the
+ * entries as torn cards.
  */
 
 interface SpecAsset {
@@ -185,6 +187,79 @@ test.describe("services", () => {
       arrowBox.x - (titleBox.x + titleBox.width),
       "the arrow should keep a 1rem gap from the heading",
     ).toBeCloseTo(16, 0);
+  });
+
+  test("keeps the paper band inset from the viewport and capped", async ({
+    page,
+  }) => {
+    for (const width of [640, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const band = await boxOf(page.locator("#services .rasgado--faixa"));
+      const label = `${width}px`;
+
+      expect(band.x, label).toBeCloseTo(24, 0);
+      expect(band.width, label).toBeCloseTo(width - 48, 0);
+      expect(band.x + band.width, label).toBeCloseTo(width - 24, 0);
+    }
+
+    // Wide screens stop the sheet at 96rem and centre it instead of letting the
+    // paper grow with the viewport.
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    const band = await boxOf(page.locator("#services .rasgado--faixa"));
+    const list = await boxOf(page.locator("#services ul"));
+
+    expect(band.width).toBeCloseTo(1536, 0);
+    expect(band.x).toBeCloseTo((1920 - 1536) / 2, 0);
+    expect(list.width).toBeCloseTo(1440, 0);
+    expect(list.x).toBeGreaterThanOrEqual(band.x);
+    expect(list.x + list.width).toBeLessThanOrEqual(band.x + band.width + 1);
+  });
+
+  test("uses the revised type scale across breakpoints", async ({ page }) => {
+    const expectations = [
+      { width: 375, heading: 18, title: 18, description: 14, badge: 48 },
+      { width: 768, heading: 24, title: 20, description: 16, badge: 52 },
+      { width: 1024, heading: 30, title: 20, description: 18, badge: 52 },
+      { width: 1440, heading: 36, title: 20, description: 18, badge: 52 },
+    ];
+
+    for (const expected of expectations) {
+      await page.setViewportSize({ width: expected.width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const entry = item(page, 1);
+      const sizes = await entry.evaluate((element) => {
+        const badge = element.querySelector("[data-service-number]")
+          ?.parentElement as HTMLElement | null;
+
+        return {
+          title: getComputedStyle(
+            element.querySelector("h3") as HTMLElement,
+          ).fontSize,
+          description: getComputedStyle(
+            element.querySelector("p") as HTMLElement,
+          ).fontSize,
+          badge: badge ? getComputedStyle(badge).width : "",
+        };
+      });
+
+      const label = `${expected.width}px`;
+
+      await expect(page.locator("#services-title")).toHaveCSS(
+        "font-size",
+        `${expected.heading}px`,
+      );
+      expect(sizes.title, label).toBe(`${expected.title}px`);
+      expect(sizes.description, label).toBe(`${expected.description}px`);
+      expect(sizes.badge, label).toBe(`${expected.badge}px`);
+    }
   });
 
   test("folds the entries from four columns to two to one", async ({

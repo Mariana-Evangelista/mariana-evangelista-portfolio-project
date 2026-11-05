@@ -2,35 +2,86 @@
 /**
  * Single SVG sprite for the torn-paper edges.
  *
- * Every paper surface in the page references one of these filters from CSS
- * (`filter: url(#…)`), so the filter definitions live in the document once
- * instead of being repeated per component. Each surface uses two filters — one
- * for the light fiber layer and one for the main sheet — with their own
- * `seed`, `baseFrequency` and displacement scale so the two torn edges never
- * line up.
+ * Every paper surface references one of these filters from CSS
+ * (`filter: url(#…)`), so the definitions live in the document once.
+ * Each surface uses two filters: `fibra` (light fibre layer) and `papel`
+ * (main sheet).
  *
- * The four numbered pairs give each phone card its own silhouette. The `-fina`
- * fiber is a calmer version for the low separator, where a large displacement
- * would eat the whole light edge. All filters keep `numOctaves` between four
- * and six, as the paper texture needs fine roughness.
+ * How the tear is built
+ * ---------------------
+ * 1. BROAD pass: a fractal noise (5 octaves) bends the edge. It carries both
+ *    the slow undulation and the medium irregularity of a real tear.
+ * 2. FUZZ pass: a tiny, high-frequency displacement that frays the very tip.
+ *
+ * `fibra` and `papel` of the same pair share the SAME broad noise (same seed
+ * and frequency), so their edges run parallel like two fibre layers of one
+ * sheet. Only the fuzz seed differs, and `fibra` frays a bit more, which
+ * leaves an uneven light fringe along the edge.
+ *
+ * Why the contrast boost matters
+ * ------------------------------
+ * feTurbulence (fractalNoise) values cluster around 0.5, and
+ * feDisplacementMap moves pixels by `scale * (value - 0.5)`. Without
+ * stretching the noise, a `scale` of 10 only moves the edge about ±1px.
+ * `boost` stretches R and G around 0.5 (and forces alpha to 1) so `scale`
+ * behaves like the real displacement in pixels.
  */
-const cardFilters = [
+const boost = "2.6 0 0 0 -0.8  0 2.6 0 0 -0.8  0 0 1 0 0  0 0 0 0 1";
+
+const band = { x: "-6%", y: "-30%", width: "112%", height: "160%" };
+const thin = { x: "-8%", y: "-30%", width: "116%", height: "160%" };
+const card = { x: "-8%", y: "-14%", width: "116%", height: "128%" };
+
+const bandBroad = { freq: "0.008 0.03", seed: 12 };
+const thinBroad = { freq: "0.012 0.04", seed: 31 };
+
+const edges = [
+  // Full-bleed band
   {
-    fiber: { seed: 101, frequency: "0.018 0.05", octaves: 5, scale: 9 },
-    paper: { seed: 113, frequency: "0.03 0.08", octaves: 4, scale: 6 },
+    id: "rasgado-fibra",
+    region: band,
+    broad: { ...bandBroad, scale: 11 },
+    fuzz: { freq: "0.35 0.5", seed: 312, scale: 2.6 },
   },
   {
-    fiber: { seed: 127, frequency: "0.016 0.045", octaves: 5, scale: 9 },
-    paper: { seed: 139, frequency: "0.027 0.075", octaves: 4, scale: 6 },
+    id: "rasgado-papel",
+    region: band,
+    broad: { ...bandBroad, scale: 10 },
+    fuzz: { freq: "0.4 0.55", seed: 327, scale: 1.6 },
+  },
+  // Low separator: calmer, so the strip stays readable
+  {
+    id: "rasgado-fibra-fina",
+    region: thin,
+    broad: { ...thinBroad, scale: 6 },
+    fuzz: { freq: "0.35 0.5", seed: 331, scale: 1.8 },
   },
   {
-    fiber: { seed: 151, frequency: "0.02 0.055", octaves: 6, scale: 9 },
-    paper: { seed: 163, frequency: "0.033 0.085", octaves: 4, scale: 6 },
+    id: "rasgado-papel-fina",
+    region: thin,
+    broad: { ...thinBroad, scale: 5.5 },
+    fuzz: { freq: "0.4 0.55", seed: 344, scale: 1.2 },
   },
-  {
-    fiber: { seed: 179, frequency: "0.017 0.048", octaves: 5, scale: 9 },
-    paper: { seed: 191, frequency: "0.029 0.078", octaves: 4, scale: 6 },
-  },
+  // Phone cards: one pair per position so the silhouettes differ
+  ...[
+    { freq: "0.014 0.04", seed: 101, fibraFuzz: 201, papelFuzz: 213 },
+    { freq: "0.012 0.036", seed: 127, fibraFuzz: 227, papelFuzz: 239 },
+    { freq: "0.016 0.044", seed: 151, fibraFuzz: 251, papelFuzz: 263 },
+    { freq: "0.013 0.038", seed: 179, fibraFuzz: 279, papelFuzz: 291 },
+  ].flatMap(({ freq, seed, fibraFuzz, papelFuzz }, index) => [
+    {
+      id: `rasgado-fibra-${index + 1}`,
+      region: card,
+      broad: { freq, seed, scale: 7.5 },
+      fuzz: { freq: "0.35 0.5", seed: fibraFuzz, scale: 2.4 },
+    },
+    {
+      id: `rasgado-papel-${index + 1}`,
+      region: card,
+      broad: { freq, seed, scale: 7 },
+      fuzz: { freq: "0.4 0.55", seed: papelFuzz, scale: 1.5 },
+    },
+  ]),
 ];
 ---
 
@@ -42,58 +93,66 @@ const cardFilters = [
   class="pointer-events-none absolute h-0 w-0"
 >
   <defs>
-    <!-- Full-bleed band: wide, generous displacement on the horizontal edges -->
-    <filter
-      id="rasgado-fibra"
-      x="-6%"
-      y="-30%"
-      width="112%"
-      height="160%"
-      color-interpolation-filters="sRGB"
-    >
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.008 0.02"
-        numOctaves="5"
-        seed="12"
-        result="ruido"
-      />
-      <feGaussianBlur in="ruido" stdDeviation="0.9" result="ruidoSuave" />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="ruidoSuave"
-        scale="16"
-        xChannelSelector="R"
-        yChannelSelector="G"
-      />
-    </filter>
+    {
+      edges.map(({ id, region, broad, fuzz }) => (
+        <filter
+          id={id}
+          x={region.x}
+          y={region.y}
+          width={region.width}
+          height={region.height}
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={broad.freq}
+            numOctaves="5"
+            seed={broad.seed}
+            result="ruidoBruto"
+          />
+          <feColorMatrix
+            in="ruidoBruto"
+            type="matrix"
+            values={boost}
+            result="ruido"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="ruido"
+            scale={broad.scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="ondulado"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={fuzz.freq}
+            numOctaves="4"
+            seed={fuzz.seed}
+            result="fiapoBruto"
+          />
+          <feColorMatrix
+            in="fiapoBruto"
+            type="matrix"
+            values={boost}
+            result="fiapo"
+          />
+          <feDisplacementMap
+            in="ondulado"
+            in2="fiapo"
+            scale={fuzz.scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      ))
+    }
 
-    <filter
-      id="rasgado-papel"
-      x="-6%"
-      y="-30%"
-      width="112%"
-      height="160%"
-      color-interpolation-filters="sRGB"
-    >
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.014 0.035"
-        numOctaves="4"
-        seed="27"
-        result="ruido"
-      />
-      <feGaussianBlur in="ruido" stdDeviation="0.9" result="ruidoSuave" />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="ruidoSuave"
-        scale="12"
-        xChannelSelector="R"
-        yChannelSelector="G"
-      />
-    </filter>
-
-    <!-- Fine paper grain, blended over the already-displaced sheet -->
+    <!--
+      Paper surface: a very light grain plus slow mottling, multiplied over
+      the sheet. Kept faint on purpose; no lighting filter, which produced a
+      visible regular dot pattern.
+    -->
     <filter
       id="rasgado-ruido"
       x="-10%"
@@ -104,122 +163,39 @@ const cardFilters = [
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.9"
+        baseFrequency="0.65"
         numOctaves="3"
         seed="97"
-        result="grao"
-      />
-      <feColorMatrix
-        in="grao"
-        type="saturate"
-        values="0"
-        result="graoCinza"
-      />
-      <feComponentTransfer in="graoCinza" result="graoSuave">
-        <feFuncA type="linear" slope="0.14" intercept="0" />
+        result="grao"></feTurbulence>
+      <feColorMatrix in="grao" type="saturate" values="0" result="graoCinza"
+      ></feColorMatrix>
+      <feComponentTransfer in="graoCinza" result="graoFino">
+        <feFuncA type="linear" slope="0.09" intercept="0"></feFuncA>
       </feComponentTransfer>
-      <feComposite
-        in="graoSuave"
-        in2="SourceGraphic"
-        operator="in"
-        result="graoRecortado"
-      />
-      <feBlend
-        in="SourceGraphic"
-        in2="graoRecortado"
-        mode="multiply"
-      />
-    </filter>
 
-    <!-- Low separator: a calmer edge that leaves the strip readable -->
-    <filter
-      id="rasgado-fibra-fina"
-      x="-8%"
-      y="-30%"
-      width="116%"
-      height="160%"
-      color-interpolation-filters="sRGB"
-    >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.02 0.055"
-        numOctaves="5"
-        seed="31"
-        result="ruido"
-      />
-      <feGaussianBlur in="ruido" stdDeviation="0.6" result="ruidoSuave" />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="ruidoSuave"
-        scale="9"
-        xChannelSelector="R"
-        yChannelSelector="G"
-      />
+        baseFrequency="0.012 0.02"
+        numOctaves="3"
+        seed="5"
+        result="mancha"></feTurbulence>
+      <feColorMatrix in="mancha" type="saturate" values="0" result="manchaCinza"
+      ></feColorMatrix>
+      <feComponentTransfer in="manchaCinza" result="manchaSuave">
+        <feFuncA type="linear" slope="0.1" intercept="0"></feFuncA>
+      </feComponentTransfer>
+
+      <feMerge result="textura">
+        <feMergeNode in="graoFino"></feMergeNode>
+        <feMergeNode in="manchaSuave"></feMergeNode>
+      </feMerge>
+      <feComposite
+        in="textura"
+        in2="SourceGraphic"
+        operator="in"
+        result="texturaRecortada"></feComposite>
+      <feBlend in="SourceGraphic" in2="texturaRecortada" mode="multiply"
+      ></feBlend>
     </filter>
-
-    <!-- Phone cards: one pair per position so the silhouettes differ -->
-    {
-      cardFilters.map(({ fiber, paper }, index) => (
-        <>
-          <filter
-            id={`rasgado-fibra-${index + 1}`}
-            x="-8%"
-            y="-14%"
-            width="116%"
-            height="128%"
-            color-interpolation-filters="sRGB"
-          >
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={fiber.frequency}
-              numOctaves={fiber.octaves}
-              seed={fiber.seed}
-              result="ruido"
-            />
-            <feGaussianBlur
-              in="ruido"
-              stdDeviation="0.5"
-              result="ruidoSuave"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="ruidoSuave"
-              scale={fiber.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-
-          <filter
-            id={`rasgado-papel-${index + 1}`}
-            x="-8%"
-            y="-14%"
-            width="116%"
-            height="128%"
-            color-interpolation-filters="sRGB"
-          >
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={paper.frequency}
-              numOctaves={paper.octaves}
-              seed={paper.seed}
-              result="ruido"
-            />
-            <feGaussianBlur
-              in="ruido"
-              stdDeviation="0.5"
-              result="ruidoSuave"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="ruidoSuave"
-              scale={paper.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </>
-      ))
-    }
   </defs>
 </svg>

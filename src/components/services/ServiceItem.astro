@@ -27,22 +27,22 @@ const { number, title, description } = service;
 
 <li
   data-service-position={service.position}
-  class="rasgado rasgado--card flex flex-col items-center text-center"
+  class="rasgado rasgado--card flex flex-col items-center text-center px-2"
 >
   <span class="rasgado__fundo" aria-hidden="true"></span>
 
   <span
     aria-hidden="true"
-    class="flex size-[3.25rem] items-center justify-center rounded-full border border-surface-canvas/50 font-body text-xl leading-none"
+    class="flex size-5 text-lg sm:size-6.5 items-center justify-center rounded-full border border-surface-canvas/70 font-body sm:text-xl leading-none"
   >
     <span data-service-number {...number.attrs}>{number.text}</span>
   </span>
 
-  <h3 class="mt-3 font-body text-xl leading-tight font-light text-balance">
+  <h3 class="mt-2 font-body text-lg sm:text-xl">
     <span {...title.attrs}>{title.text}</span>
   </h3>
 
-  <p class="mt-2 max-w-[18rem] font-body text-sm leading-relaxed text-pretty">
+  <p class="mt-2 font-body text-sm sm:text-base lg:text-lg leading-snug">
     <span {...description.attrs}>{description.text}</span>
   </p>
 </li>

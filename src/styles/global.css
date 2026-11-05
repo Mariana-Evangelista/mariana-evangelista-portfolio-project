@@ -180,14 +180,8 @@
    */
   .rasgado--faixa {
     overflow-x: clip;
-    padding-block: clamp(3.5rem, 7vw, 7rem);
-    max-width: 100%;
-  }
-
-  .rasgado--faixa > .rasgado__fundo::before,
-  .rasgado--faixa > .rasgado__fundo::after {
-    left: -2rem;
-    right: -2rem;
+    padding-block: clamp(4rem, 4vw, 4rem);
+    margin-inline: auto;
   }
 
   /*
@@ -223,7 +217,7 @@
     --rasgado-rotacao: -0.6deg;
     width: min(calc(100% - 2rem), 520px);
     margin-inline: auto;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(3rem, 3vw, 2rem);
     transform: rotate(var(--rasgado-rotacao));
   }
 
