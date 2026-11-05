@@ -32,6 +32,7 @@ export {
   headerTextAlt,
 } from "./sections/header";
 export { heroCopy } from "./sections/hero";
+export { projectsCopy } from "./sections/projects";
 export { servicesCopy, servicesNumbers } from "./sections/services";
 
 export {
