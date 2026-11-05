@@ -21,7 +21,9 @@ test.describe("hero", () => {
     const hero = page.locator("#hero");
     await expect(hero).toBeVisible();
 
-    await expect(hero.getByRole("img")).toHaveAttribute(
+    await expect(
+      hero.locator('[data-hero-sketch="thought-bubble"]'),
+    ).toHaveAttribute(
       "alt",
       "A sketch-style Illustration thought bubble with the text 'Hello World! I'm'",
     );

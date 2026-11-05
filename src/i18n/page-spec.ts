@@ -80,6 +80,64 @@ export function copyFromSpec<T extends object>(
 }
 
 /**
+ * Reads a list-valued copy key of `sectionId` for both locales, keeping only
+ * the strings the section renders.
+ *
+ * A few sections render a short sequence — the numbers above the services, for
+ * instance — that the spec authors as an array rather than a sentence.
+ * `copyFromSpec` only accepts strings, so those keys go through this sibling
+ * helper instead. It keeps the same contract: one key, both locales, and a loud
+ * build-time failure when the spec leaves a locale or an entry empty.
+ *
+ * The two locales may list a different number of entries; consumers pair them
+ * by index, which is how the spec numbers line up with its copy.
+ *
+ * @param sectionId Section id in `page-spec.json` (e.g. `"services"`).
+ * @param key List-valued copy key the consuming component renders.
+ */
+export function listFromSpec(
+  sectionId: string,
+  key: string,
+): LocaleCopy<string[]> {
+  const section = sections.find((entry) => entry.id === sectionId);
+
+  if (!section?.copy) {
+    throw new Error(
+      `page-spec.json: section "${sectionId}" has no copy block.`,
+    );
+  }
+
+  const readLocale = (locale: Locale): string[] => {
+    const source = section.copy?.[locale];
+
+    if (!source) {
+      throw new Error(
+        `page-spec.json: section "${sectionId}" is missing the "${locale}" copy.`,
+      );
+    }
+
+    const value = source[key];
+
+    if (
+      !Array.isArray(value) ||
+      value.length === 0 ||
+      value.some((item) => typeof item !== "string" || item.trim().length === 0)
+    ) {
+      throw new Error(
+        `page-spec.json: section "${sectionId}" (${locale}) needs a non-empty string list for "${key}".`,
+      );
+    }
+
+    return [...(value as string[])];
+  };
+
+  return {
+    en: readLocale("en"),
+    "pt-BR": readLocale("pt-BR"),
+  };
+}
+
+/**
  * Reads the accessible name of a PageSpec asset.
  *
  * Illustrations that carry meaning of their own (the greeting bubble) take

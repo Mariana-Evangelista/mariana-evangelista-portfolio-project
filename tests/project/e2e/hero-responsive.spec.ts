@@ -10,6 +10,9 @@ import { test, expect } from "@playwright/test";
  * It guards the two failures that are invisible in the committed snapshots:
  * - the hero headline outgrowing the section and being clipped below 320px;
  * - the coffee sketch pushed off-screen by the longer pt-BR action labels.
+ *
+ * It also guards the action pair: below `sm` the buttons stack and the
+ * secondary link hides its arrow; from `sm` the row and arrow return.
  */
 const viewports = [
   { width: 280, height: 800 },
@@ -93,6 +96,39 @@ test.describe("hero responsiveness", () => {
           geometry.viewportWidth,
         );
         expect(geometry.clippedDecorations, label).toEqual([]);
+      }
+    }
+  });
+
+  test("hides the secondary arrow while the action pair stacks", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "The viewport matrix only needs to run once.",
+    );
+
+    for (const width of [375, 639, 640, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const secondary = page.locator("#hero-cta + a");
+      const arrow = secondary.locator("svg");
+      const direction = await page
+        .locator("#hero-cta")
+        .evaluate(
+          (cta) =>
+            getComputedStyle(cta.parentElement as HTMLElement).flexDirection,
+        );
+      const label = `${width}px`;
+
+      if (width < 640) {
+        expect(direction, label).toBe("column");
+        await expect(arrow, label).toBeHidden();
+      } else {
+        expect(direction, label).toBe("row");
+        await expect(arrow, label).toBeVisible();
       }
     }
   });

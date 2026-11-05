@@ -170,6 +170,7 @@ acceptance_gates:
       - "Lock viewport and fonts"
       - "Wait for fonts and images to load"
       - "Compare critical regions in addition to the global score"
+      - "Every section has a committed Playwright snapshot at desktop, tablet, and mobile"
       - "Intermediate scores require human review"
 
   security:

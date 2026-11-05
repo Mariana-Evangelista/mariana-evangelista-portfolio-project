@@ -1,0 +1,37 @@
+---
+/**
+ * The numbered services, printed on the torn-paper band.
+ *
+ * The band is pure CSS: `.rasgado--faixa` draws two solid layers and lets the
+ * SVG displacement filters tear the top and bottom edges, so the surface never
+ * crops, stretches or tiles like the old background images. The horizontal
+ * overshoot of the paper layers is clipped by the band itself, keeping the
+ * sides straight at the viewport edges. Drop-shadow belongs to the paper
+ * wrapper, not to the text, so the irregular silhouette gets a shadow without
+ * touching the copy.
+ *
+ * There is a single markup tree for every breakpoint. From `sm` the band is
+ * visible and the list folds from four columns (`xl`) to two. On phones the
+ * band paper is hidden and every entry becomes its own torn card
+ * (`.rasgado--card` in `ServiceItem`), stacked in one column.
+ *
+ * The list is a real `<ul>`: four services offered side by side, not a
+ * sequence. Each description is capped at a reading measure so the two-column
+ * tablets do not stretch a single sentence across half the paper, while the
+ * desktop columns already sit under that cap.
+ */
+import ServiceItem from "./ServiceItem.astro";
+import type { ServicesListProps } from "../../types/services";
+
+const { services } = Astro.props as ServicesListProps;
+---
+
+<div class="rasgado rasgado--faixa max-w-192 w-full">
+  <span class="rasgado__fundo" aria-hidden="true"></span>
+
+  <ul
+    class="mx-auto grid w-full max-w-content grid-cols-1 gap-5 px-0 py-5 sm:grid-cols-2 sm:px-2 sm:py-0 xl:grid-cols-4 xl:px-0"
+  >
+    {services.map((service) => <ServiceItem service={service} />)}
+  </ul>
+</div>

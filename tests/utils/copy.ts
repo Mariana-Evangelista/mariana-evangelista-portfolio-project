@@ -32,3 +32,4 @@ export const sectionCopy = (sectionId: string): SectionCopy => {
 export const heroCopy = sectionCopy("hero");
 export const headerCopy = sectionCopy("header");
 export const aboutMeCopy = sectionCopy("about-me");
+export const servicesCopy = sectionCopy("services");

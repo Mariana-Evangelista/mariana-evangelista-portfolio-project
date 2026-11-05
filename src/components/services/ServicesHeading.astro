@@ -1,0 +1,43 @@
+---
+/**
+ * The Services heading and the sketched arrow that points into the list.
+ *
+ * The arrow is anchored to the heading with `absolute left-full`, so the sketch
+ * never widens the heading block or drags the paper band below it: the canvas
+ * is centered on the heading line box and only its transparent edges extend
+ * past it. A one-step gap keeps the sketch from touching the final letter, and
+ * each breakpoint resizes the arrow against the heading it annotates, keeping
+ * the drawing in scale instead of letting it grow with the viewport.
+ *
+ * The heading is inset inside the 1440px content column on wide screens,
+ * matching the reference where the title sits inside the gutter rather than
+ * flush with the paper band underneath. Below that it aligns with the standard
+ * gutters, so a phone never wastes width on decoration.
+ *
+ * The heading is the section's accessible name, referenced by the parent via
+ * `aria-labelledby`; the arrow alt text comes from the PageSpec asset list.
+ */
+import { Image } from "astro:assets";
+import arrow from "../../assets/services/right-arrow.svg";
+import { assetAltFromSpec, localizedText, servicesCopy } from "../../i18n";
+
+const heading = localizedText(servicesCopy, "heading");
+const arrowAlt = assetAltFromSpec("services-arrow-illustration") ?? "";
+---
+
+<div class="relative inline-block">
+  <h2
+    id="services-title"
+    class="font-display text-lg text-action-primary sm:text-2xl lg:text-3xl xl:text-4xl"
+  >
+    <span {...heading.attrs}>{heading.text}</span>
+  </h2>
+
+  <Image
+    src={arrow}
+    alt={arrowAlt}
+    class="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 select-none w-14 lg:w-26"
+    loading="eager"
+    decoding="async"
+  />
+</div>

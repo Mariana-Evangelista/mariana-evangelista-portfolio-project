@@ -2,22 +2,23 @@
 /**
  * Torn-paper separator that closes a section and opens the next one.
  *
- * The artwork is a transparent PNG of a ripped paper strip, so it can sit on
- * the navy canvas without a frame or a hard edge. The component is purely
- * decorative: it is hidden from assistive technology and carries an empty
- * `alt`, because the section change is already expressed by the headings that
- * follow.
+ * The seam is drawn in CSS: the shared `.rasgado--separador` classes displace
+ * two solid layers with the SVG filters from `TornPaperFilters.astro`, leaving
+ * an organic bottom edge without an image or JavaScript. The component is
+ * purely decorative, so it stays out of the accessibility tree; it has no
+ * content and no accessible name to announce.
  *
  * The page's main landmark spans the full viewport width, so the strip already
  * runs edge to edge without negative margins or `w-screen`, which would include
  * the scrollbar and introduce horizontal overflow.
  *
- * Pass a `class` to add vertical rhythm around the divider; the artwork itself
- * stays full width and keeps its natural aspect ratio.
+ * The area uncovered by the torn edge is transparent by default, so the page
+ * canvas shows through. Set `--rasgado-seguinte` on the divider (from a class
+ * passed in) when the following section uses a different background.
+ *
+ * Pass a `class` to add vertical rhythm around the divider; the torn strip
+ * itself stays full width and keeps the low separator height.
  */
-import { Image } from "astro:assets";
-import partition from "../../assets/shared/partition.png";
-
 interface Props {
   class?: string;
 }
@@ -28,13 +29,10 @@ const { class: className } = Astro.props;
 <div
   aria-hidden="true"
   data-section-divider
-  class:list={["pointer-events-none select-none", className]}
+  class:list={[
+    "rasgado rasgado--separador pointer-events-none select-none",
+    className,
+  ]}
 >
-  <Image
-    src={partition}
-    alt=""
-    class="block w-full"
-    loading="eager"
-    decoding="async"
-  />
+  <span class="rasgado__fundo" aria-hidden="true"></span>
 </div>
