@@ -86,7 +86,7 @@
 
 ## Build Services list
 
-- [ ] 6.1 [section:services] Implement the Services slice: heading with the right-pointing arrow, and a numbered paper-textured list of the four services (Websites, Design and Redesign, Maintenance and optimization, SASS) using the services background asset.
+- [ ] [x] 6.1 [section:services] Implement the Services slice: heading with the right-pointing arrow, and a numbered paper-textured list of the four services (Websites, Design and Redesign, Maintenance and optimization, SASS) using the services background asset.
 
 **Files:** src/components/Services.astro, src/components/ui/ServiceItem.astro, src/assets/services/right-arrow.svg, src/assets/services/realistic-paper-bg-services.png
 
