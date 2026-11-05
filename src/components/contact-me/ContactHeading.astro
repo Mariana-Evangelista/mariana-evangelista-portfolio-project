@@ -6,8 +6,9 @@
  * marked up on paper. They are anchored to the heading with absolute
  * positioning so the drawing never widens the text block or drags the support
  * sentence below it. Each breakpoint scales the sketch against the heading it
- * annotates, and the title follows the same display ramp as the other section
- * headings.
+ * annotates and keeps its left overhang inside the viewport gutter; only the
+ * wide `xl` measure pulls it fully outside the heading, as in the reference.
+ * The title follows the same display ramp as the other section headings.
  *
  * The heading is the section's accessible name, referenced by the parent via
  * `aria-labelledby`; its text comes from the `contact-me` copy object. The
@@ -27,7 +28,7 @@ const emphasisAlt = assetAltFromSpec("contact-emphasis") ?? "";
     src={emphasis}
     name="emphasis"
     alt={emphasisAlt}
-    width="absolute -left-3 -top-10 w-10 sm:-left-6 sm:-top-12 sm:w-12 lg:-left-10 lg:-top-12 lg:w-12"
+    width="absolute -left-2 -top-10 w-10 sm:-left-3 sm:-top-12 sm:w-12 lg:-left-4 lg:-top-12 lg:w-12 xl:-left-10"
   />
 
   <h2

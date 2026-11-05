@@ -9,8 +9,11 @@
  *
  * On desktop the copy block and the phone share a centred 56rem measure, so the
  * heading lands inside the page rather than against the gutter and the drawing
- * has room to sit beside the contact rows. Below `md` the phone drops under the
- * action and centres, while the copy keeps the standard content gutter.
+ * has room to sit beside the contact rows. The sketch is inset from the right
+ * edge at `xl` to match the reference, where the phone floats near the middle
+ * of the column instead of hugging the measure. Below `md` the phone drops
+ * under the action and centres, while the copy keeps the standard content
+ * gutter.
  *
  * All visible strings come from the `contact-me` section of `page-spec.json`
  * through `contactCopy`; the channel builder only derives hrefs from those
@@ -64,7 +67,7 @@ const phoneAlt = assetAltFromSpec("contact-phone-illustration") ?? "";
           src={phone}
           name="phone"
           alt={phoneAlt}
-          width="mx-auto w-20 shrink-0 sm:w-24 md:mx-0 md:w-20 lg:w-24"
+          width="mx-auto w-20 shrink-0 sm:w-24 md:mx-0 md:w-24 lg:w-28 xl:mr-6"
           loading="lazy"
         />
       </div>
