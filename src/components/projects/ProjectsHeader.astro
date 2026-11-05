@@ -1,0 +1,22 @@
+---
+/**
+ * The Projects header stage: the title, its underline, and the corner sketches.
+ *
+ * The stage owns the vertical rhythm above the project list. On desktop its
+ * top padding lifts the title far enough down the navy canvas to leave the
+ * drawings breathing room above and beside it, while the absolute sketches
+ * stay out of the flow so they never widen the centred heading. The padding
+ * steps down with the type at each breakpoint, keeping the section from
+ * opening with a wall of empty canvas on a phone.
+ *
+ * The three illustrations live in `ProjectsIllustrations` and
+ * `ProjectsHeading`; this component only composes them.
+ */
+import ProjectsHeading from "./ProjectsHeading.astro";
+import ProjectsIllustrations from "./ProjectsIllustrations.astro";
+---
+
+<div class="relative pt-6 sm:pt-10 lg:pt-24">
+  <ProjectsIllustrations />
+  <ProjectsHeading />
+</div>

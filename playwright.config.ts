@@ -10,7 +10,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI, 
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // The visual snapshots rasterise tall sections and nested SVG turbulence
+  // filters at the tablet device scale factor. Four parallel captures saturate
+  // a 4-core machine and starve each other (the tablet runs time out while
+  // waiting for fonts), so keep the local run at two workers.
+  workers: 2,
   reporter: [["html"], ["list"]],
 
 

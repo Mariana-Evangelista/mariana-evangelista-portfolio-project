@@ -31,10 +31,9 @@ tech_stack:
   icons: "react-icons"               # Required icon library
   testing: "Playwright"
   orchestration: "Mastra (v1+)"
-  ai_provider: "OpenCode (OpenAI-compatible)"
-  ai_model: "opencode/nemotron-3.5-super-vl-free"
+  ai_provider: "OpenCode Go (OpenAI-compatible)"
+  ai_model: "opencode/deepseek-v4.1-flash"
   planning: "OpenSpec"
-  worktree_tool: "Orca CLI with headless Git fallback"
   package_manager: "npm"
   node_version: ">=22.13.0"
 
@@ -360,15 +359,13 @@ environment:
 skills:
 
   required:
-    - "astro-foundations"
-    - "react-islands"
-    - "tailwind-tokens"
-    - "react-icons"
-    - "playwright"
-    - "seo"
-    - "accessibility"
-    - "git-task"
-    - "landing-page-components"
+    - "building-components"
+    - "git-commit"
+    - "landing-page-convertion-audit"
+    - "frontend-design"
+    - "playwright-cli"
+    - "seo-audit"
+    - "web-design-guidelines"
 
   policy:
     - "Skills are user-provided and versioned"

@@ -2,8 +2,8 @@ import { test, expect } from "@playwright/test";
 import { waitForVisualStability } from "../../utils/stability";
 
 // The section is captured across three viewports; give the stitched element
-// screenshot enough headroom for the tablet run to settle.
-test.describe.configure({ timeout: 90_000 });
+// screenshot enough headroom for the tablet run to settle under machine load.
+test.describe.configure({ timeout: 150_000 });
 
 /**
  * Visual snapshot for the Projects slice.
@@ -25,6 +25,6 @@ test("projects — visual @visual", async ({ page }) => {
   await waitForVisualStability(page);
   await expect(page.locator("#projects")).toHaveScreenshot("projects.png", {
     maxDiffPixelRatio: 0.001,
-    timeout: 45_000,
+    timeout: 90_000,
   });
 });

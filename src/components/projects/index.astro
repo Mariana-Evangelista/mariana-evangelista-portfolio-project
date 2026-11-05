@@ -9,46 +9,48 @@
  *
  * The card column is capped at 70rem and centred inside the 1440px content
  * column, matching the reference where the preview sits inset from the section
- * gutters. The heading stays centred above it, so the eye lands on the title
- * before it travels down the first preview.
+ * gutters. Above it, the header stage (`ProjectsHeader`) centres the gold
+ * title, draws the sketch underline beneath it, and anchors the phone mockup
+ * and the UI asset sheet in the two corners. The list opens after a generous
+ * desktop pause so the drawings and the title read as one composition before
+ * the first preview.
  *
  * The heading is the section's accessible name and comes from the `projects`
  * section of `page-spec.json`; project content is data and arrives localized
- * from the resolver.
+ * from the resolver. The torn-paper `SectionDivider` closes the slice and is
+ * the visual seam between Projects and the Contact section that follows.
  */
 import ProjectCard from "./ProjectCard.astro";
+import ProjectsHeader from "./ProjectsHeader.astro";
 import { buildProjectEntries } from "./utils/entries";
-import { localizedText, projectsCopy } from "../../i18n";
 import projectsData from "../../static-data/projects.json";
+import SectionDivider from "../ui/SectionDivider.astro";
 
-const heading = localizedText(projectsCopy, "heading");
 const projects = buildProjectEntries(projectsData);
 ---
 
-<section
-  id="projects"
-  aria-labelledby="projects-title"
-  class="relative overflow-x-clip bg-surface-canvas py-5 sm:py-6 lg:py-7"
->
-  <div class="mx-auto w-full max-w-content px-4 sm:px-5">
-    <h2
-      id="projects-title"
-      class="text-balance text-center font-display text-2xl text-action-primary sm:text-3xl lg:text-4xl"
-    >
-      <span {...heading.attrs}>{heading.text}</span>
-    </h2>
+<div id="projects" class="relative overflow-x-clip bg-surface-canvas">
+  <section
+    aria-labelledby="projects-title"
+    class="relative pb-5 sm:pb-6 lg:pb-7"
+  >
+    <div class="mx-auto w-full max-w-content px-4 sm:px-5">
+      <ProjectsHeader />
 
-    <ul
-      data-projects-list
-      class="mx-auto mt-5 flex w-full max-w-[70rem] flex-col gap-7 sm:mt-6 lg:mt-7"
-    >
-      {
-        projects.map((project) => (
-          <li class="w-full">
-            <ProjectCard project={project} />
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
+      <ul
+        data-projects-list
+        class="mx-auto mt-5 flex w-full max-w-140 flex-col gap-7 sm:mt-14 lg:mt-24"
+      >
+        {
+          projects.map((project) => (
+            <li class="w-full">
+              <ProjectCard project={project} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <SectionDivider />
+</div>

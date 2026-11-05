@@ -98,3 +98,24 @@ export interface ProjectLinkProps {
 export interface ProjectsListProps {
   projects: readonly ProjectEntry[];
 }
+
+/**
+ * PageSpec asset id of a section illustration, mirrored into
+ * `data-project-sketch` for tests and debugging.
+ */
+export type ProjectsSketchName = "mockup" | "assets-frame" | "underline";
+
+/** Props for the decorative sketch renderer shared by the section chrome. */
+export interface ProjectsSketchProps {
+  /** Imported asset from the PageSpec asset list. */
+  src: ImageMetadata;
+  /** Short identity of the sketch, mirrored into the DOM. */
+  name: ProjectsSketchName;
+  /** Relative size utilities owned by the placement. */
+  width: string;
+  /** PageSpec alt text for the illustration. */
+  alt?: string;
+  /** Positioning utilities owned by the block the sketch decorates. */
+  class?: string;
+  loading?: "eager" | "lazy";
+}

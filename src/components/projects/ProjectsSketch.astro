@@ -1,0 +1,50 @@
+---
+/**
+ * Shared renderer for the Projects illustrations.
+ *
+ * The slice places three sketches around its header: the phone mockup in the
+ * left corner, the UI asset sheet in the right corner, and the underline under
+ * the title. Only the placement, the size and the accessible name differ, so
+ * the rendering contract lives here once:
+ *
+ * - sketches are decorative unless the PageSpec gives them alt text. Without
+ *   alt text they are hidden from assistive technology and announced by the
+ *   copy they accompany.
+ * - every sketch keeps `pointer-events-none` and `select-none`, so an
+ *   absolutely positioned drawing can never eat a tap or a drag-selection.
+ * - sizing stays in relative units and is passed by the caller, which keeps
+ *   the drawn edge in scale with the title it belongs to.
+ *
+ * The measurements are intentionally not owned by this component:
+ * `ProjectsIllustrations` owns the corner overhangs and `ProjectsHeading`
+ * owns the underline's distance from the title.
+ */
+import { Image } from "astro:assets";
+import type { ProjectsSketchProps } from "../../types/projects";
+
+const {
+  src,
+  name,
+  width,
+  alt,
+  class: className,
+  loading = "lazy",
+}: ProjectsSketchProps = Astro.props as ProjectsSketchProps;
+
+/** No alt text means the PageSpec treats the sketch as decorative. */
+const decorative = alt === undefined;
+
+const classes = ["pointer-events-none h-auto select-none", width, className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Image
+  src={src}
+  alt={alt ?? ""}
+  aria-hidden={decorative ? "true" : undefined}
+  data-project-sketch={name}
+  class={classes}
+  loading={loading}
+  decoding="async"
+/>
