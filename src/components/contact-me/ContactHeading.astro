@@ -1,0 +1,40 @@
+---
+/**
+ * The Contact Me heading and its two sketched emphasis strokes.
+ *
+ * The strokes sit above and to the left of the title, the way a note would be
+ * marked up on paper. They are anchored to the heading with absolute
+ * positioning so the drawing never widens the text block or drags the support
+ * sentence below it. Each breakpoint scales the sketch against the heading it
+ * annotates and keeps its left overhang inside the viewport gutter; only the
+ * wide `xl` measure pulls it fully outside the heading, as in the reference.
+ * The title follows the same display ramp as the other section headings.
+ *
+ * The heading is the section's accessible name, referenced by the parent via
+ * `aria-labelledby`; its text comes from the `contact-me` copy object. The
+ * strokes are decorative and take their accessible name from the PageSpec
+ * asset list.
+ */
+import emphasis from "../../assets/contactme/emphasis-bright.svg";
+import ContactSketch from "./ContactSketch.astro";
+import { assetAltFromSpec, contactCopy, localizedText } from "../../i18n";
+
+const heading = localizedText(contactCopy, "heading");
+const emphasisAlt = assetAltFromSpec("contact-emphasis") ?? "";
+---
+
+<div class="relative inline-block max-w-full">
+  <ContactSketch
+    src={emphasis}
+    name="emphasis"
+    alt={emphasisAlt}
+    width="absolute -left-2 hidden sm:block -top-10 w-10 sm:-left-8 sm:-top-9 md:w-10 lg:-left-10 lg:-top-12 lg:w-12 xl:-left-10"
+  />
+
+  <h2
+    id="contact-me-title"
+    class="font-display text-balance text-lg text-action-primary sm:text-2xl lg:text-3xl xl:text-4xl"
+  >
+    <span {...heading.attrs}>{heading.text}</span>
+  </h2>
+</div>

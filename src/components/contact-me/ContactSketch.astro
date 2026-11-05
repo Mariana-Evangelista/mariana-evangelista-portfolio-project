@@ -1,0 +1,39 @@
+---
+/**
+ * Shared renderer for the Contact Me illustrations.
+ *
+ * The slice places two sketches: the emphasis strokes above the heading and the
+ * vintage phone beside the contact details. Only their placement, size, and
+ * accessible name differ, so the rendering contract lives here once:
+ *
+ * - the sizes and offsets are owned by the caller and stay in relative units;
+ * - `pointer-events-none` and `select-none` keep a decorative drawing from
+ *   eating a tap or a drag selection;
+ * - the alt text comes from the PageSpec asset list, so the artwork stays
+ *   described in one place.
+ */
+import { Image } from "astro:assets";
+import type { ContactSketchProps } from "../../types/contact-me";
+
+const {
+  src,
+  name,
+  alt,
+  width,
+  class: className,
+  loading = "lazy",
+}: ContactSketchProps = Astro.props as ContactSketchProps;
+
+const classes = ["pointer-events-none h-auto select-none", width, className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Image
+  src={src}
+  alt={alt}
+  data-contact-sketch={name}
+  class={classes}
+  loading={loading}
+  decoding="async"
+/>
