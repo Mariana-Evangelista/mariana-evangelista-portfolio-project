@@ -6,10 +6,9 @@ import { contactMeCopy } from "../../utils/copy";
  * Contact Me contract (task 8.1).
  *
  * The slice closes the page with a heading, one support sentence, four contact
- * rows, the primary action, and the vintage phone illustration. Expected
- * strings and alt text come from `page-spec.json`, so this spec stays in sync
- * when the copy changes. Destinations are derived from the same values instead
- * of being repeated.
+ * rows, and the vintage phone illustration. Expected strings and alt text come
+ * from `page-spec.json`, so this spec stays in sync when the copy changes.
+ * Destinations are derived from the same values instead of being repeated.
  */
 
 interface SpecAsset {
@@ -59,7 +58,7 @@ test.describe("contact me", () => {
     await page.evaluate(() => document.fonts.ready);
   });
 
-  test("renders the heading, support text, channels, and CTA", async ({
+  test("renders the heading, support text, and channels", async ({
     page,
   }) => {
     await expect(
@@ -102,20 +101,11 @@ test.describe("contact me", () => {
         /noopener/,
       );
     }
-
-    const cta = page.locator("#contact-me [data-contact-cta]");
-
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveText(contactMeCopy.en.cta);
-    await expect(cta).toHaveAttribute(
-      "href",
-      `mailto:${contactMeCopy.en.email}`,
-    );
   });
 
   test("renders both PageSpec illustrations with their accessible names", async ({
     page,
-  }) => {
+  }, testInfo) => {
     for (const id of [
       "contact-emphasis",
       "contact-phone-illustration",
@@ -126,8 +116,19 @@ test.describe("contact me", () => {
       await expect(image).toHaveAttribute("alt", specAsset(id).alt ?? "");
     }
 
-    await expect(sketch(page, "contact-emphasis")).toBeVisible();
-    await expect(sketch(page, "contact-phone-illustration")).toBeVisible();
+    const emphasis = sketch(page, "contact-emphasis");
+    const phone = sketch(page, "contact-phone-illustration");
+
+    if (testInfo.project.name === "mobile") {
+      // The drawings are decorative, so the narrow layout drops both instead
+      // of squeezing them against the copy.
+      await expect(emphasis).toBeHidden();
+      await expect(phone).toBeHidden();
+      return;
+    }
+
+    await expect(emphasis).toBeVisible();
+    await expect(phone).toBeVisible();
   });
 
   test("orders the copy and places the phone beside it on desktop", async ({
@@ -159,7 +160,7 @@ test.describe("contact me", () => {
     expect(emphasis.x).toBeLessThan(heading.x);
   });
 
-  test("stacks the phone under the action below md", async ({
+  test("drops the phone below md and restores it from md", async ({
     page,
   }, testInfo) => {
     test.skip(
@@ -167,21 +168,25 @@ test.describe("contact me", () => {
       "The viewport matrix only needs to run once.",
     );
 
+    const phone = sketch(page, "contact-phone-illustration");
+
     for (const width of [375, 640]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
 
-      const label = `${width}px`;
-      const cta = await boxOf(page.locator("#contact-me [data-contact-cta]"));
-      const list = await boxOf(page.locator("#contact-me address"));
-      const phone = await boxOf(
-        sketch(page, "contact-phone-illustration"),
-      );
-
-      expect(list.y, label).toBeLessThan(cta.y);
-      expect(phone.y, label).toBeGreaterThan(cta.y + cta.height);
+      await expect(phone, `${width}px`).toBeHidden();
+      await expect(
+        page.locator("#contact-me address"),
+        `${width}px`,
+      ).toBeVisible();
     }
+
+    await page.setViewportSize({ width: 768, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(phone, "768px").toBeVisible();
   });
 
   test("swaps the section copy when the language toggles", async ({ page }) => {
@@ -193,9 +198,6 @@ test.describe("contact me", () => {
     );
     await expect(page.locator("#contact-me p").first()).toHaveText(
       contactMeCopy["pt-BR"].supportText,
-    );
-    await expect(page.locator("#contact-me [data-contact-cta]")).toHaveText(
-      contactMeCopy["pt-BR"].cta,
     );
 
     for (const id of channels) {
