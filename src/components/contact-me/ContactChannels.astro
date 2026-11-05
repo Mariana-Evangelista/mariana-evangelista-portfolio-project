@@ -1,0 +1,54 @@
+---
+/**
+ * The four contact destinations, printed as icon-plus-value rows.
+ *
+ * `address` is the semantic home for contact information, so the list needs no
+ * extra landmark or invented heading. Each value is both the visible label and
+ * the accessible name, which keeps the rows honest: a screen reader hears the
+ * same email, phone number, or profile URL the visitor reads.
+ *
+ * The icon is decorative and hidden from assistive technology. External
+ * profiles open in a new tab with `rel="noopener noreferrer"`; the email and
+ * phone rows use `mailto:` and `tel:` destinations built by
+ * `utils/channels.ts`. Visible strings come from the spec through the channel
+ * entry, never from this component.
+ */
+import type { ContactChannelsProps } from "../../types/contact-me";
+import { contactChannelIcon } from "./utils/channel-icons";
+
+const { channels } = Astro.props as ContactChannelsProps;
+---
+
+<address class="not-italic">
+  <ul class="flex flex-col gap-2">
+    {
+      channels.map((channel) => {
+        const Icon = contactChannelIcon(channel.id);
+        const externalAttrs = channel.external
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {};
+
+        return (
+          <li>
+            <a
+              href={channel.href}
+              data-contact-channel={channel.id}
+              {...externalAttrs}
+              class="flex w-full items-start gap-1 font-body text-sm leading-snug text-content-primary underline decoration-content-muted/30 underline-offset-4 transition-colors duration-200 hover:text-action-primary hover:decoration-action-primary/60 focus-visible:text-action-primary sm:gap-2 sm:text-base lg:text-lg"
+            >
+              <span
+                aria-hidden="true"
+                class="mt-0.5 inline-flex shrink-0 items-center justify-center"
+              >
+                <Icon className="size-2.5" focusable="false" />
+              </span>
+              <span class="min-w-0 break-words" translate="no">
+                {channel.label.text}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</address>

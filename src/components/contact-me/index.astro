@@ -1,0 +1,75 @@
+---
+/**
+ * Contact Me slice.
+ *
+ * The page closes on the invitation that the header CTA has been pointing at:
+ * the heading with its sketched emphasis strokes, one support sentence, the
+ * four contact channels, the primary "Let's Talk!" action, and the ringing
+ * vintage phone on the right.
+ *
+ * On desktop the copy block and the phone share a centred 56rem measure, so the
+ * heading lands inside the page rather than against the gutter and the drawing
+ * has room to sit beside the contact rows. Below `md` the phone drops under the
+ * action and centres, while the copy keeps the standard content gutter.
+ *
+ * All visible strings come from the `contact-me` section of `page-spec.json`
+ * through `contactCopy`; the channel builder only derives hrefs from those
+ * values. The torn-paper `SectionDivider` closes the slice and is the seam
+ * between the page and the footer that follows.
+ */
+import phone from "../../assets/contactme/vintage-phone.svg";
+import ContactChannels from "./ContactChannels.astro";
+import ContactCta from "./ContactCta.astro";
+import ContactHeading from "./ContactHeading.astro";
+import ContactSketch from "./ContactSketch.astro";
+import { buildContactChannels } from "./utils/channels";
+import SectionDivider from "../ui/SectionDivider.astro";
+import {
+  assetAltFromSpec,
+  contactCopy,
+  localizedText,
+} from "../../i18n";
+
+const channels = buildContactChannels();
+const support = localizedText(contactCopy, "supportText");
+const phoneAlt = assetAltFromSpec("contact-phone-illustration") ?? "";
+---
+
+<section
+  id="contact-me"
+  aria-labelledby="contact-me-title"
+  class="relative overflow-x-clip bg-surface-canvas"
+>
+  <div
+    class="mx-auto w-full max-w-content px-3 pt-7 pb-6 sm:px-5 sm:pb-7"
+  >
+    <div class="mx-auto flex w-full max-w-4xl flex-col">
+      <ContactHeading />
+
+      <p
+        class="mt-4 font-body text-base leading-snug text-content-muted sm:text-lg lg:text-xl"
+      >
+        <span {...support.attrs}>{support.text}</span>
+      </p>
+
+      <div
+        class="mt-5 flex flex-col gap-4 sm:mt-6 sm:gap-5 md:flex-row md:items-start md:justify-between md:gap-4 lg:gap-5"
+      >
+        <div class="w-full max-w-lg lg:max-w-xl">
+          <ContactChannels channels={channels} />
+          <ContactCta />
+        </div>
+
+        <ContactSketch
+          src={phone}
+          name="phone"
+          alt={phoneAlt}
+          width="mx-auto w-20 shrink-0 sm:w-24 md:mx-0 md:w-20 lg:w-24"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+
+  <SectionDivider />
+</section>

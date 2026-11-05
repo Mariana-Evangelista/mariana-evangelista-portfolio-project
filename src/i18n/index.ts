@@ -24,6 +24,7 @@ export { assetAltFromSpec, copyFromSpec, listFromSpec } from "./page-spec";
 export { localizedAria, localizedPair, localizedText } from "./localized";
 
 export { aboutMeCopy } from "./sections/about-me";
+export { contactCopy } from "./sections/contact-me";
 export {
   headerCopy,
   headerLinks,
