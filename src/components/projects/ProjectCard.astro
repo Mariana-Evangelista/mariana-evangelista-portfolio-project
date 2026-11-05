@@ -1,0 +1,60 @@
+---
+/**
+ * One project card: a wide preview, its technology chips, the title, the
+ * summary, and one icon-labelled link per destination.
+ *
+ * The card is a single reading column rather than a bordered box. On the navy
+ * canvas it follows the reference: a flat, full-width preview frame, then the
+ * tags, heading and copy left-aligned beneath it. The image keeps a fixed wide
+ * ratio so cards stay rhythmically consistent when real project captures have
+ * different dimensions; the preview asset fills it with `object-cover`.
+ *
+ * All visible project strings arrive localized from `buildProjectEntries`,
+ * with the alternate locale in data attributes. The tags, title, description
+ * and image alt each carry those attributes on their own node, so the shared
+ * locale store can swap them without touching the link rows or the wrapper.
+ */
+import { Image } from "astro:assets";
+import type { ProjectCardProps } from "../../types/projects";
+import ProjectLink from "./ProjectLink.astro";
+
+const { project } = Astro.props as ProjectCardProps;
+---
+
+<article data-project-id={project.id} class="flex w-full flex-col">
+  <div class="w-full overflow-hidden bg-paper-fiber/20">
+    <Image
+      src={project.image}
+      alt={project.imageAlt}
+      {...project.imageAltAttrs}
+      class="aspect-[5/2] w-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <ul class="mt-3 flex flex-wrap gap-2">
+    {
+      project.tags.map((tag) => (
+        <li
+          data-project-tag
+          class="rounded-full bg-technology-primary px-3 py-1 font-body text-xs leading-none text-surface-canvas"
+        >
+          <span translate="no" {...tag.attrs}>{tag.text}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="mt-3 font-body text-lg leading-tight text-content-primary text-pretty sm:text-xl">
+    <span {...project.title.attrs}>{project.title.text}</span>
+  </h3>
+
+  <p class="mt-1 font-body text-sm leading-snug text-content-muted text-pretty sm:text-base">
+    <span {...project.description.attrs}>{project.description.text}</span>
+  </p>
+
+  <ul class="mt-3 flex flex-col gap-1">
+    {project.links.map((link) => <ProjectLink link={link} />)}
+  </ul>
+</article>

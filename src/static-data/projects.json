@@ -5,11 +5,12 @@
       "id": "proj-1",
       "title": "Meu Portfólio",
       "description": "Um portfólio feito com Astro e IA.",
-      "image": "src/assets/projects/proj-1-preview.png",
+      "image": "src/assets/projects/project-preview.png",
       "tags": ["Astro", "Tailwind", "TypeScript"],
       "links": [
         { "type": "github", "url": "https://github.com/Mariana-Evangelista" },
-        { "type": "figma", "url": "https://figma.com/file/..." }
+        { "type": "figma", "url": "https://figma.com/file/..." },
+        { "type": "website", "url": "https://mevangelista.com" }
       ]
     }
   ],
@@ -19,11 +20,12 @@
       "id": "proj-1",
       "title": "My Portfolio",
       "description": "A portfolio built with Astro and AI.",
-      "image": "src/assets/projects/proj-1-preview.png",
+      "image": "src/assets/projects/project-preview.png",
       "tags": ["Astro", "Tailwind", "TypeScript"],
       "links": [
         { "type": "github", "url": "https://github.com/Mariana-Evangelista" },
-        { "type": "figma", "url": "https://figma.com/file/..." }
+        { "type": "figma", "url": "https://figma.com/file/..." },
+        { "type": "website", "url": "https://mevangelista.com" }
       ]
     }
   ]
