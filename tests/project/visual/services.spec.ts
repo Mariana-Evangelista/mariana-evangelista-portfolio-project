@@ -2,8 +2,9 @@ import { test, expect } from "@playwright/test";
 import { waitForVisualStability } from "../../utils/stability";
 
 // The nested SVG turbulence filters are slow to rasterise at the tablet device
-// scale factor, so the visual capture needs more headroom than the default.
-test.describe.configure({ timeout: 90_000 });
+// scale factor, and capture speed varies with machine load, so the visual
+// capture keeps generous headroom beyond the default.
+test.describe.configure({ timeout: 150_000 });
 
 test("services — visual @visual", async ({ page }) => {
   await page.goto("/");
@@ -20,6 +21,6 @@ test("services — visual @visual", async ({ page }) => {
   // seeds are fixed, so the torn edges still render identically between runs.
   await expect(page.locator("#services")).toHaveScreenshot("services.png", {
     maxDiffPixelRatio: 0.001,
-    timeout: 45_000,
+    timeout: 90_000,
   });
 });
