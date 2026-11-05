@@ -1,0 +1,48 @@
+---
+/**
+ * One numbered service inside the paper list.
+ *
+ * The entry reads top to bottom: the marker circle, the service name, and the
+ * description. The gap under the title is one full spacing step, matching the
+ * reference where the paragraph breathes away from the name instead of hugging
+ * its baseline. All three strings come from the section copy object, so the
+ * language switcher can swap them in place; the attributes of the inner spans
+ * are the ones the shared locale store rewrites.
+ *
+ * The marker is decorative — a numbered badge the reference uses to pace the
+ * four entries — so it is hidden from assistive technology instead of being
+ * read out twice next to the service name.
+ *
+ * On phones the entry is also a torn-paper card: `.rasgado--card` adds the
+ * light fiber border, the grain-free solid sheet, alternating tilt and a
+ * per-position filter silhouette. From `sm` the shared CSS strips the card
+ * chrome away and the same markup sits directly on the torn band. Text uses
+ * the dark paper ink token, which keeps contrast above 4.5:1 on `#8B8B8B`.
+ */
+import type { ServiceItemProps } from "../../types/services";
+
+const { service } = Astro.props as ServiceItemProps;
+const { number, title, description } = service;
+---
+
+<li
+  data-service-position={service.position}
+  class="rasgado rasgado--card flex flex-col items-center text-center px-2"
+>
+  <span class="rasgado__fundo" aria-hidden="true"></span>
+
+  <span
+    aria-hidden="true"
+    class="flex size-5 text-lg sm:size-6.5 items-center justify-center rounded-full border border-surface-canvas/70 font-body sm:text-xl leading-none"
+  >
+    <span data-service-number {...number.attrs}>{number.text}</span>
+  </span>
+
+  <h3 class="mt-2 font-body text-lg sm:text-xl">
+    <span {...title.attrs}>{title.text}</span>
+  </h3>
+
+  <p class="mt-2 font-body text-sm sm:text-base lg:text-lg leading-snug">
+    <span {...description.attrs}>{description.text}</span>
+  </p>
+</li>

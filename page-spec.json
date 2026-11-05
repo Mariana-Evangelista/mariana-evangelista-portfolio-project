@@ -16,7 +16,7 @@
       "Handcrafted editorial style with the precision of a digital product",
       "Navy canvas as a background; gold guides action, while pale blue ensures readability",
       "Torn-paper textures, scribbles, and Polaroid-style frames",
-      "Content column at 1280px (max-w-7xl) with 80px gutters at 1440px; the header is full-bleed and ignores max-w"
+      "Content column capped at 1440px (max-w-content); the header bar is full-bleed but its row is centred on a 1512px max-w-header measure"
     ]
   },
   "brand": {
@@ -30,7 +30,10 @@
         "action-hover": "#D4A84A",
         "action-pressed": "#B98C2E",
         "technology-primary": "#28A2ADDE",
-        "utility-footer-icon": "#828A91"
+        "utility-footer-icon": "#828A91",
+        "paper-surface": "#8B8B8B",
+        "paper-fiber": "#D6D6D6",
+        "paper-text": "#1C1C1C"
       },
       "typography": {
         "display": "BBH Bartle, sans-serif",
@@ -391,12 +394,6 @@
       "alt": "A sketch-style illustration of a coffee cup"
     },
     {
-      "id": "hero-about-separator",
-      "path": "src/assets/shared/partition.png",
-      "type": "image",
-      "usage": "Section separator that mimics a torn paper edge."
-    },
-    {
       "id": "about-photo",
       "path": "src/assets/aboutme/polaroids-section.svg",
       "type": "image",
@@ -416,12 +413,6 @@
       "type": "image",
       "usage": "Sketch-style illustration of an arrow pointing to the right, to be positioned to the right of the 'Services' heading",
       "alt": "A sketch-style illustration of an arrow pointing to the right."
-    },
-    {
-      "id": "services-list-background",
-      "path": "src/assets/services/realistic-paper-bg-services.png",
-      "type": "image",
-      "usage": "Paper-style background to be used in the list of services."
     },
     {
       "id": "projects-left-mockup-illustration",
@@ -445,12 +436,6 @@
       "alt": "A sketch-style illustration of an underline"
     },
     {
-      "id": "projects-contact-separator",
-      "path": "src/assets/shared/partition.png",
-      "type": "image",
-      "usage": "Section separator that mimics a torn paper edge."
-    },
-    {
       "id": "contact-emphasis",
       "path": "src/assets/contactme/emphasis-bright.svg",
       "type": "image",
@@ -463,12 +448,6 @@
       "type": "image",
       "usage": "A sketch-style illustration of a vintage telephone ringing; it should be positioned to the right of the contact information.",
       "alt": "A sketch-style illustration of a vintage telephone ringing"
-    },
-    {
-      "id": "footer-background",
-      "path": "src/assets/footer/realistic-paper-bg-footer.png",
-      "type": "image",
-      "usage": "Paper-style background to be used in the footer section."
     }
   ],
   "libraries": {

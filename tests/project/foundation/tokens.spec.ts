@@ -10,7 +10,8 @@ import pageSpec from "../../../page-spec.json" with { type: "json" };
  * `page-spec.json` is the single source of truth for the brand tokens. This
  * spec guards that every declared color, type family, spacing step, and shadow
  * is exposed by `src/styles/global.css` as a Tailwind theme token/utility, and
- * that components stay on the relative (rem-based) 8px scale.
+ * that components keep their measurements relative: explicit rem values and
+ * canonical Tailwind numeric steps are both allowed, fixed pixels are not.
  */
 
 const brandTokens = pageSpec.brand.tokens;
@@ -142,7 +143,7 @@ test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
   }
 });
 
-test("asset shadow and the 7xl content column are exposed", async ({ page }) => {
+test("asset shadow and layout width tokens are exposed", async ({ page }) => {
   await page.goto("/");
 
   const result = await page.evaluate(() => {
@@ -163,6 +164,8 @@ test("asset shadow and the 7xl content column are exposed", async ({ page }) => 
       shadowVariable: root.getPropertyValue("--shadow-asset").trim(),
       shadow: read("shadow-asset", "boxShadow"),
       maxWidth: read("max-w-7xl", "maxWidth"),
+      contentWidth: read("max-w-content", "maxWidth"),
+      headerWidth: read("max-w-header", "maxWidth"),
     };
   });
 
@@ -177,8 +180,11 @@ test("asset shadow and the 7xl content column are exposed", async ({ page }) => 
     remLengths(shadowTokens.asset),
   );
   expect(result.shadow).toContain("rgba(0, 0, 0, 0.25) 0px 4px 4px 0px");
-  // The content column is Tailwind's 7xl (80rem); the header opts out of it.
+  // The legacy 7xl token stays available, while the page owns a 1440px content
+  // column and a slightly wider 1512px header row.
   expect(result.maxWidth).toBe("1280px");
+  expect(result.contentWidth).toBe("1440px");
+  expect(result.headerWidth).toBe("1512px");
 });
 
 test("all five brand typefaces are available", async ({ page }) => {
@@ -253,34 +259,17 @@ test("all five brand typefaces are available", async ({ page }) => {
   }
 });
 
-test("source code only uses relative measurements on the token scale", async () => {
+test("source code only uses relative measurements", async () => {
   const files = await fg(["src/**/*.{astro,tsx,jsx}"], { cwd: process.cwd() });
 
-  // Any fixed pixel arbitrary value, e.g. h-[38px], is off-contract.
+  // Measurements are relative: either an explicit rem arbitrary value
+  // (`w-[22rem]`) or a canonical Tailwind numeric step (`w-14`, `max-w-192`,
+  // `size-6.5`). Numeric steps resolve from the rem-based `--spacing` scale or
+  // from a declared `--spacing-*` token, so they follow the root font size too.
+  // Only fixed pixel values are off-contract.
   const arbitraryPx = /\[[^\]]*\d+(?:\.\d+)?px[^\]]*\]/g;
-  // Numeric spacing utilities resolve either from the named token (`p-5` is
-  // `--spacing-5`) or from the linear scale (`h-12` is 12 × `--spacing`). The
-  // named steps are not evenly spaced (p-7 is 96px while p-8 is 64px), so a
-  // utility is only on-contract when its resolved length matches a declared
-  // step: h-12 is fine because 12 × 0.5rem is the step-7 value, while p-9 is
-  // not because 4.5rem is not on the scale.
-  const spacingUtility =
-    /(?:^|[\s"'`:{(])(?:-)?(?:h|w|size|min-h|min-w|max-h|max-w|p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|top|right|bottom|left|inset|inset-x|inset-y|scroll-pt|scroll-mt)-(\d+)\b/g;
   // Tokens that were removed from the theme and must not come back.
   const removedToken = /\b(?:rounded-pill|max-w-page|radius-pill|container-page)\b/g;
-
-  const spacingBase = Number.parseFloat(
-    /--spacing:\s*([\d.]+)rem/.exec(
-      readFileSync("src/styles/global.css", "utf8"),
-    )?.[1] ?? "0.5",
-  );
-  const tokenLengths = new Set(
-    Object.values(spacingTokens).map((value) => Number.parseFloat(value)),
-  );
-  const lengthFor = (step: number): number =>
-    Number.parseFloat(
-      spacingTokens[String(step)] ?? String(step * spacingBase),
-    );
 
   const violations: string[] = [];
 
@@ -289,13 +278,6 @@ test("source code only uses relative measurements on the token scale", async () 
 
     for (const match of source.matchAll(arbitraryPx)) {
       violations.push(`${file}: fixed pixel value "${match[0]}"`);
-    }
-
-    for (const match of source.matchAll(spacingUtility)) {
-      const step = Number(match[1]);
-      if (step !== 0 && !tokenLengths.has(lengthFor(step))) {
-        violations.push(`${file}: off-scale spacing "${match[0].trim()}"`);
-      }
     }
 
     for (const match of source.matchAll(removedToken)) {

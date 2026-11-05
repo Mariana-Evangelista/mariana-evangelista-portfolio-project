@@ -1,0 +1,201 @@
+---
+/**
+ * Single SVG sprite for the torn-paper edges.
+ *
+ * Every paper surface references one of these filters from CSS
+ * (`filter: url(#…)`), so the definitions live in the document once.
+ * Each surface uses two filters: `fibra` (light fibre layer) and `papel`
+ * (main sheet).
+ *
+ * How the tear is built
+ * ---------------------
+ * 1. BROAD pass: a fractal noise (5 octaves) bends the edge. It carries both
+ *    the slow undulation and the medium irregularity of a real tear.
+ * 2. FUZZ pass: a tiny, high-frequency displacement that frays the very tip.
+ *
+ * `fibra` and `papel` of the same pair share the SAME broad noise (same seed
+ * and frequency), so their edges run parallel like two fibre layers of one
+ * sheet. Only the fuzz seed differs, and `fibra` frays a bit more, which
+ * leaves an uneven light fringe along the edge.
+ *
+ * Why the contrast boost matters
+ * ------------------------------
+ * feTurbulence (fractalNoise) values cluster around 0.5, and
+ * feDisplacementMap moves pixels by `scale * (value - 0.5)`. Without
+ * stretching the noise, a `scale` of 10 only moves the edge about ±1px.
+ * `boost` stretches R and G around 0.5 (and forces alpha to 1) so `scale`
+ * behaves like the real displacement in pixels.
+ */
+const boost = "2.6 0 0 0 -0.8  0 2.6 0 0 -0.8  0 0 1 0 0  0 0 0 0 1";
+
+const band = { x: "-6%", y: "-30%", width: "112%", height: "160%" };
+const thin = { x: "-8%", y: "-30%", width: "116%", height: "160%" };
+const card = { x: "-8%", y: "-14%", width: "116%", height: "128%" };
+
+const bandBroad = { freq: "0.008 0.03", seed: 12 };
+const thinBroad = { freq: "0.012 0.04", seed: 31 };
+
+const edges = [
+  // Full-bleed band
+  {
+    id: "rasgado-fibra",
+    region: band,
+    broad: { ...bandBroad, scale: 11 },
+    fuzz: { freq: "0.35 0.5", seed: 312, scale: 2.6 },
+  },
+  {
+    id: "rasgado-papel",
+    region: band,
+    broad: { ...bandBroad, scale: 10 },
+    fuzz: { freq: "0.4 0.55", seed: 327, scale: 1.6 },
+  },
+  // Low separator: calmer, so the strip stays readable
+  {
+    id: "rasgado-fibra-fina",
+    region: thin,
+    broad: { ...thinBroad, scale: 6 },
+    fuzz: { freq: "0.35 0.5", seed: 331, scale: 1.8 },
+  },
+  {
+    id: "rasgado-papel-fina",
+    region: thin,
+    broad: { ...thinBroad, scale: 5.5 },
+    fuzz: { freq: "0.4 0.55", seed: 344, scale: 1.2 },
+  },
+  // Phone cards: one pair per position so the silhouettes differ
+  ...[
+    { freq: "0.014 0.04", seed: 101, fibraFuzz: 201, papelFuzz: 213 },
+    { freq: "0.012 0.036", seed: 127, fibraFuzz: 227, papelFuzz: 239 },
+    { freq: "0.016 0.044", seed: 151, fibraFuzz: 251, papelFuzz: 263 },
+    { freq: "0.013 0.038", seed: 179, fibraFuzz: 279, papelFuzz: 291 },
+  ].flatMap(({ freq, seed, fibraFuzz, papelFuzz }, index) => [
+    {
+      id: `rasgado-fibra-${index + 1}`,
+      region: card,
+      broad: { freq, seed, scale: 7.5 },
+      fuzz: { freq: "0.35 0.5", seed: fibraFuzz, scale: 2.4 },
+    },
+    {
+      id: `rasgado-papel-${index + 1}`,
+      region: card,
+      broad: { freq, seed, scale: 7 },
+      fuzz: { freq: "0.4 0.55", seed: papelFuzz, scale: 1.5 },
+    },
+  ]),
+];
+---
+
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
+  focusable="false"
+  class="pointer-events-none absolute h-0 w-0"
+>
+  <defs>
+    {
+      edges.map(({ id, region, broad, fuzz }) => (
+        <filter
+          id={id}
+          x={region.x}
+          y={region.y}
+          width={region.width}
+          height={region.height}
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={broad.freq}
+            numOctaves="5"
+            seed={broad.seed}
+            result="ruidoBruto"
+          />
+          <feColorMatrix
+            in="ruidoBruto"
+            type="matrix"
+            values={boost}
+            result="ruido"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="ruido"
+            scale={broad.scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="ondulado"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={fuzz.freq}
+            numOctaves="4"
+            seed={fuzz.seed}
+            result="fiapoBruto"
+          />
+          <feColorMatrix
+            in="fiapoBruto"
+            type="matrix"
+            values={boost}
+            result="fiapo"
+          />
+          <feDisplacementMap
+            in="ondulado"
+            in2="fiapo"
+            scale={fuzz.scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      ))
+    }
+
+    <!--
+      Paper surface: a very light grain plus slow mottling, multiplied over
+      the sheet. Kept faint on purpose; no lighting filter, which produced a
+      visible regular dot pattern.
+    -->
+    <filter
+      id="rasgado-ruido"
+      x="-10%"
+      y="-25%"
+      width="120%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.65"
+        numOctaves="3"
+        seed="97"
+        result="grao"></feTurbulence>
+      <feColorMatrix in="grao" type="saturate" values="0" result="graoCinza"
+      ></feColorMatrix>
+      <feComponentTransfer in="graoCinza" result="graoFino">
+        <feFuncA type="linear" slope="0.09" intercept="0"></feFuncA>
+      </feComponentTransfer>
+
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.012 0.02"
+        numOctaves="3"
+        seed="5"
+        result="mancha"></feTurbulence>
+      <feColorMatrix in="mancha" type="saturate" values="0" result="manchaCinza"
+      ></feColorMatrix>
+      <feComponentTransfer in="manchaCinza" result="manchaSuave">
+        <feFuncA type="linear" slope="0.1" intercept="0"></feFuncA>
+      </feComponentTransfer>
+
+      <feMerge result="textura">
+        <feMergeNode in="graoFino"></feMergeNode>
+        <feMergeNode in="manchaSuave"></feMergeNode>
+      </feMerge>
+      <feComposite
+        in="textura"
+        in2="SourceGraphic"
+        operator="in"
+        result="texturaRecortada"></feComposite>
+      <feBlend in="SourceGraphic" in2="texturaRecortada" mode="multiply"
+      ></feBlend>
+    </filter>
+  </defs>
+</svg>
