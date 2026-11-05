@@ -7,6 +7,7 @@
 **Files:** tailwind.config.mjs, src/styles/global.css, src/layouts/BaseLayout.astro, src/pages/index.astro, package.json
 
 **Acceptance:**
+
 - Tailwind theme exposes every brand token (surface-canvas, content-primary, action-primary/hover/pressed, technology-primary, utility-footer-icon) as usable classes
 - All five fonts load and are mapped to display/handwritten/body/ui/mono font families
 - BaseLayout renders a navy surface-canvas canvas with no unstyled flash
@@ -20,6 +21,7 @@
 **Files:** src/components/Header.astro, src/components/ui/CtaButton.astro, src/assets/shared/logo.svg, src/pages/index.astro
 
 **Acceptance:**
+
 - Header matches the reference at 1440px wide: full-bleed row with the logo on the left gutter, the nav in the middle of the free space, and the CTA on the right gutter
 - Logo renders from src/assets/shared/logo.svg with the provided alt text
 - CTA uses the action-primary token with rounded-full and is keyboard focusable
@@ -32,6 +34,7 @@
 **Files:** src/components/LanguageToggle.tsx, src/i18n/copy.ts, src/i18n/store.ts, src/components/Header.astro
 
 **Acceptance:**
+
 - Clicking #language-toggle updates every section's text without a reload
 - Toggle has an aria-label describing the action and a visible focus ring
 - Copy for both locales comes from the PageSpec copy objects, not hardcoded strings
@@ -44,6 +47,7 @@
 **Files:** src/components/MobileMenu.tsx, src/components/Header.astro
 
 **Acceptance:**
+
 - Clicking #mobile-menu-button sets aria-expanded=true and shows a full-screen menu
 - Header remains visible and not obscured by the overlay
 - Menu contains all nav links plus the CTA and is fully keyboard navigable with a visible focus order
@@ -56,6 +60,7 @@
 **Files:** src/components/Hero.astro, src/components/ui/CtaButton.astro
 
 **Acceptance:**
+
 - Hero renders name, role, subtitle, support text, and both CTAs from hero copy for the active locale
 - Below `sm` the action pair stacks vertically and the secondary link hides its arrow; from `sm` the row and arrow return
 - #hero-cta is present and styled with action-primary
@@ -69,6 +74,7 @@
 **Files:** src/components/Hero.astro, src/components/ui/SectionDivider.astro, src/components/ui/TornPaperFilters.astro, src/assets/hero/thought-bubble.svg, src/assets/hero/lamp.svg, src/assets/hero/coffee.svg, src/assets/shared/underline.svg
 
 **Acceptance:**
+
 - All four hero illustrations render with correct alt text from the assets spec
 - Decorations use the asset shadow token and do not overlap text at 1440px
 - Torn-paper separator spans full width between hero and about sections
@@ -82,6 +88,7 @@
 **Files:** src/components/AboutMe.astro, src/assets/aboutme/polaroids-section.svg, src/assets/aboutme/left-arrow.svg
 
 **Acceptance:**
+
 - Polaroid SVG sits on the left and arrow renders top-left of the heading
 - Education, experience, and hackathon text come from about-me copy in the active locale
 - Section aligns to the 1440px (max-w-content) content column; below `md` only the photo is centered and the copy stays on the left gutter
@@ -97,6 +104,7 @@
 **Files:** src/components/Services.astro, src/components/ui/ServiceItem.astro, src/components/ui/TornPaperFilters.astro, src/assets/services/right-arrow.svg, src/styles/global.css
 
 **Acceptance:**
+
 - All four services render title, description, and number from services copy for the active locale
 - Band and cards use the shared `.rasgado` classes with SVG turbulence filters and a subtle grain layer, no paper images
 - Separator is only the light fiber edge, without a filled paper block
@@ -113,6 +121,7 @@
 **Files:** src/static-data/projects.json, src/components/Projects.astro, src/components/ui/ProjectCard.astro, src/assets/projects/project-preview.png
 
 **Acceptance:**
+
 - projects.json matches the expected structure with id, title, description, image, tags, and links for both locales
 - Projects.astro imports the JSON and renders cards with .map(); no project is hardcoded in the markup
 - Each card renders its image and one icon per link selected from the link.type via react-icons
@@ -120,11 +129,12 @@
 
 ## Add projects decorations and separator
 
-- [ ] 7.2 [section:projects] Place the mobile mockup illustration in the left corner, the assets-frame illustration in the right corner, the underline beneath the Projects title, and the torn-paper separator between projects and contact.
+- [x]  7.2 \[section:projects\] Place the mobile mockup illustration in the left corner, the assets-frame illustration in the right corner, the underline beneath the Projects title, and the torn-paper separator between projects and contact.
 
 **Files:** src/components/Projects.astro, src/components/ui/SectionDivider.astro, src/components/ui/TornPaperFilters.astro, src/assets/projects/mockup-frame-left.svg, src/assets/projects/assets-frame-right.svg, src/assets/shared/underline.svg
 
 **Acceptance:**
+
 - Both corner illustrations are positioned without overlapping project cards at 1440px
 - Underline sits beneath the Projects heading
 - Torn-paper separator spans full width between projects and contact
@@ -138,6 +148,7 @@
 **Files:** src/components/ContactMe.astro, src/assets/contactme/emphasis-bright.svg, src/assets/contactme/vintage-phone.svg
 
 **Acceptance:**
+
 - Email uses a mailto: link and phone uses a tel: link with the exact values from the spec
 - GitHub and LinkedIn render as external links with rel="noopener noreferrer"
 - Vintage phone illustration renders to the right of the contact information
@@ -150,6 +161,7 @@
 **Files:** src/components/Footer.astro, src/components/ui/TornPaperFilters.astro, src/assets/shared/logo.svg, src/styles/global.css
 
 **Acceptance:**
+
 - Footer renders name, role, all five nav links, and the CTA from footer copy for the active locale
 - Footer paper surface reuses the shared `.rasgado` classes and filters, with no paper image
 - Footer icon color uses the utility-footer-icon token
@@ -157,11 +169,12 @@
 
 ## Add SEO metadata and final page assembly
 
-- [ ] 10.1 [section:global] Wire the page-level SEO head (title, description, canonical https://mevangelista.com, keywords, robots index,follow, Open Graph) and assemble all section components in order on the single route so the page matches the reference top to bottom.
+- [ ] 10.1 [section:global] Wire the page-level SEO head (title, description, canonical [https://mevangelista.com](https://mevangelista.com), keywords, robots index,follow, Open Graph) and assemble all section components in order on the single route so the page matches the reference top to bottom.
 
 **Files:** src/layouts/BaseLayout.astro, src/pages/index.astro
 
 **Acceptance:**
+
 - Page title, meta description, canonical, keywords, and robots tags match the spec exactly
 - Sections render in order: header, hero, about-me, services, projects, contact-me, footer
 - Root route / builds and serves without errors
@@ -174,6 +187,7 @@
 **Files:** src/styles/global.css, src/components/Header.astro, src/components/Hero.astro, src/components/Projects.astro, src/components/ContactMe.astro
 
 **Acceptance:**
+
 - No horizontal overflow at 375px, 768px, or 1440px
 - All interactive elements have visible focus states and accessible names
 - Visual output matches the reference within the 0.1 tolerance at 1440px
