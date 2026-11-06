@@ -31,6 +31,7 @@ const boost = "2.6 0 0 0 -0.8  0 2.6 0 0 -0.8  0 0 1 0 0  0 0 0 0 1";
 const band = { x: "-6%", y: "-30%", width: "112%", height: "160%" };
 const thin = { x: "-8%", y: "-30%", width: "116%", height: "160%" };
 const card = { x: "-8%", y: "-14%", width: "116%", height: "128%" };
+const footer = { x: "-6%", y: "-30%", width: "112%", height: "150%" };
 
 const bandBroad = { freq: "0.008 0.03", seed: 12 };
 const thinBroad = { freq: "0.012 0.04", seed: 31 };
@@ -61,6 +62,20 @@ const edges = [
     region: thin,
     broad: { ...thinBroad, scale: 5.5 },
     fuzz: { freq: "0.4 0.55", seed: 344, scale: 1.2 },
+  },
+  // Footer sheet: a deep, slow tear so the top edge rises and falls like the
+  // reference instead of hugging the element box.
+  {
+    id: "rasgado-rodape-fibra",
+    region: footer,
+    broad: { freq: "0.0013 0.009", seed: 61, scale: 54 },
+    fuzz: { freq: "0.14 0.22", seed: 407, scale: 1.6 },
+  },
+  {
+    id: "rasgado-rodape-papel",
+    region: footer,
+    broad: { freq: "0.0013 0.009", seed: 61, scale: 50 },
+    fuzz: { freq: "0.16 0.24", seed: 419, scale: 1.2 },
   },
   // Phone cards: one pair per position so the silhouettes differ
   ...[

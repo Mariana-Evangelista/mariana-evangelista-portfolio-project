@@ -212,17 +212,50 @@
    * against the end of the page while its upper edge stays organic. The
    * horizontal overshoot is clipped too, keeping the sides straight at the
    * viewport edges.
+   *
+   * The sheet starts below the element's top edge (`--rasgado-rodape-topo`),
+   * so the navy canvas shows through above the tear and the edge can rise and
+   * fall with the wider `rasgado-rodape` filters without ever reaching the
+   * section above. A slightly larger recuo leaves a visible light fibre fringe
+   * along the whole silhouette.
    */
   .rasgado--rodape {
+    --rasgado-fibra: url(#rasgado-rodape-fibra);
+    --rasgado-papel: url(#rasgado-rodape-papel);
+    --rasgado-recuo: 0.55rem;
+    --rasgado-rodape-topo: 1.5rem;
     overflow: clip;
   }
 
   .rasgado--rodape > .rasgado__fundo::before {
-    inset: 0 -2rem -2rem;
+    inset: var(--rasgado-rodape-topo) -2rem -2rem;
   }
 
   .rasgado--rodape > .rasgado__fundo::after {
-    inset: var(--rasgado-recuo) -2rem -2rem;
+    inset: calc(var(--rasgado-rodape-topo) + var(--rasgado-recuo)) -2rem -2rem;
+  }
+
+  /*
+   * Phones keep the calmer band filters: the sheet sits close to the section
+   * above, so the deep footer tear would not have room to breathe.
+   */
+  @media (max-width: 47.999rem) {
+    .rasgado--rodape {
+      --rasgado-fibra: url(#rasgado-fibra);
+      --rasgado-papel: url(#rasgado-papel);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .rasgado--rodape {
+      --rasgado-rodape-topo: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .rasgado--rodape {
+      --rasgado-rodape-topo: 4.25rem;
+    }
   }
 
   /*

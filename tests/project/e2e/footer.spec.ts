@@ -65,6 +65,17 @@ test.describe("footer", () => {
     await expect(footer).toHaveClass(/rasgado--rodape/);
     await expect(footer.locator(".rasgado__fundo")).toHaveCount(1);
 
+    // The sheet starts below the element top, so the navy canvas shows above
+    // the tear and the edge can rise and fall with the shared paper filters.
+    const paper = await footer.locator(".rasgado__fundo").evaluate((layer) => {
+      const style = getComputedStyle(layer, "::before");
+
+      return { filter: style.filter, top: style.top };
+    });
+
+    expect(paper.filter).toContain("rasgado-");
+    expect(Number.parseFloat(paper.top)).toBeGreaterThan(0);
+
     // No raster paper is allowed: the only image in the footer is the logo.
     const images = await footer.locator("img").evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("src")),
