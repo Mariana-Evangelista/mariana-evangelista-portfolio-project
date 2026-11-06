@@ -26,6 +26,13 @@ export { localizedAria, localizedPair, localizedText } from "./localized";
 export { aboutMeCopy } from "./sections/about-me";
 export { contactCopy } from "./sections/contact-me";
 export {
+  footerCopy,
+  footerLinks,
+  footerNav,
+  footerText,
+  footerTextAlt,
+} from "./sections/footer";
+export {
   headerCopy,
   headerLinks,
   headerNav,

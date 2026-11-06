@@ -207,6 +207,25 @@
   }
 
   /*
+   * Footer sheet. Only the top edge is torn: both paper layers run past the
+   * bottom of the element and are clipped by it, so the footer sits flush
+   * against the end of the page while its upper edge stays organic. The
+   * horizontal overshoot is clipped too, keeping the sides straight at the
+   * viewport edges.
+   */
+  .rasgado--rodape {
+    overflow: clip;
+  }
+
+  .rasgado--rodape > .rasgado__fundo::before {
+    inset: 0 -2rem -2rem;
+  }
+
+  .rasgado--rodape > .rasgado__fundo::after {
+    inset: var(--rasgado-recuo) -2rem -2rem;
+  }
+
+  /*
    * Standalone card for the one-column phone list. Cards alternate their tilt
    * and use four filter pairs (assigned by position below) so no two pieces
    * share the same torn silhouette.

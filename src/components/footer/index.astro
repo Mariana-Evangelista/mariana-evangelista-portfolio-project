@@ -1,0 +1,61 @@
+---
+/**
+ * Footer slice.
+ *
+ * The page closes on a full-bleed torn-paper sheet produced entirely in CSS:
+ * `.rasgado--rodape` reuses the shared fibre and paper filters from
+ * `TornPaperFilters.astro`, tears only the top edge, and clips the paper flush
+ * with the end of the page. No paper image enters the build.
+ *
+ * Inside the sheet, the composition follows the reference on a 72rem measure:
+ * the brand block on the left (logo, name, role, social icons), the five
+ * header links in a two-row column grid in the middle, and the gold CTA on the
+ * right. The three groups are spread with `justify-between`, so their widths
+ * alone decide the rhythm. Below `md` they stack while keeping the same DOM
+ * order and reading sequence.
+ *
+ * All visible copy comes from the `footer` section of `page-spec.json`.
+ */
+import CtaButton from "../ui/CtaButton.astro";
+import FooterBrand from "./FooterBrand.astro";
+import FooterLinks from "./FooterLinks.astro";
+import { buildFooterSocialLinks } from "./utils/social-links";
+import {
+  footerCopy,
+  footerLinks,
+  footerText,
+  footerTextAlt,
+  localizedAria,
+  localizedText,
+} from "../../i18n";
+
+const navLabel = localizedAria(
+  footerText.primaryNavLabel,
+  footerTextAlt.primaryNavLabel,
+);
+const cta = localizedText(footerCopy, "cta");
+const socials = buildFooterSocialLinks();
+---
+
+<footer
+  id="footer"
+  class="rasgado rasgado--rodape relative w-full bg-surface-canvas text-paper-text"
+>
+  <span class="rasgado__fundo" aria-hidden="true"></span>
+
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-7 md:pb-5 lg:pt-[9.875rem] lg:pb-[2.75rem]"
+  >
+    <FooterBrand socials={socials} />
+
+    <FooterLinks links={footerLinks} label={navLabel} />
+
+    <CtaButton
+      href="#contact-me"
+      id="footer-cta"
+      class="shrink-0 focus-visible:outline-surface-canvas"
+    >
+      <span {...cta.attrs}>{cta.text}</span>
+    </CtaButton>
+  </div>
+</footer>

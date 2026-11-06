@@ -1,0 +1,48 @@
+---
+/**
+ * Icon-only social links on the footer sheet.
+ *
+ * The row is a real navigation landmark, but its entries carry no visible
+ * text: each anchor takes its accessible name from the contact value it
+ * points at (email address, phone number, or profile URL). Glyphs are
+ * decorative and follow the `utility-footer-icon` token, which is the muted
+ * ink the footer uses for secondary iconography on the paper.
+ *
+ * The links reuse the destinations resolved for the Contact Me slice, so the
+ * footer never keeps a second copy of an address or profile URL.
+ */
+import type { FooterSocialProps } from "../../types/footer";
+import { footerSocialIcon } from "./utils/social-links";
+
+const { links } = Astro.props as FooterSocialProps;
+
+const linkClass =
+  "inline-flex size-3 items-center justify-center rounded-full bg-surface-canvas text-utility-footer-icon transition-colors duration-200 hover:text-action-primary focus-visible:outline-surface-canvas";
+---
+
+<nav data-footer-social class="mt-3 pl-[3.5rem]">
+  <ul class="flex items-center gap-4">
+    {
+      links.map((link) => {
+        const Icon = footerSocialIcon(link.id);
+        const externalAttrs = link.external
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {};
+
+        return (
+          <li class="flex">
+            <a
+              href={link.href}
+              aria-label={link.label.label}
+              {...link.label.attrs}
+              {...externalAttrs}
+              class={linkClass}
+            >
+              <Icon className="size-2.5" aria-hidden="true" focusable="false" />
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

@@ -35,3 +35,4 @@ export const aboutMeCopy = sectionCopy("about-me");
 export const servicesCopy = sectionCopy("services");
 export const projectsCopy = sectionCopy("projects");
 export const contactMeCopy = sectionCopy("contact-me");
+export const footerCopy = sectionCopy("footer");
