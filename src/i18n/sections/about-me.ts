@@ -14,6 +14,7 @@ const aboutMeKeys = [
   "heading",
   "education",
   "experience",
+  "stack",
   "hackathons",
 ] as const satisfies readonly (keyof AboutMeCopy)[];
 

@@ -11,8 +11,10 @@
  * the brand block on the left (logo, name, role, social icons), the five
  * header links in a two-row column grid in the middle, and the gold CTA on the
  * right. The three groups are spread with `justify-between`, so their widths
- * alone decide the rhythm. Below `md` they stack while keeping the same DOM
- * order and reading sequence.
+ * alone decide the rhythm. Below `sm` they stack in DOM order; from `sm` to
+ * `md` the brand and the CTA share the first row (spread to the edges) with
+ * the links on a full-width second row; from `md` up the three groups return
+ * to one row.
  *
  * All visible copy comes from the `footer` section of `page-spec.json`.
  */
@@ -48,16 +50,21 @@ const socials = buildFooterSocialLinks();
   <span class="rasgado__fundo" aria-hidden="true"></span>
 
   <div
-    class="mx-auto flex w-full items-center max-w-content flex-col gap-5 px-4 pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-16 md:pb-5 lg:pt-19.75 lg:pb-5.5"
+    class="mx-auto flex w-full max-w-content items-center flex-col gap-5 px-4 pt-12 pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:flex-nowrap md:items-center md:justify-between md:pt-16 md:pb-5 lg:pt-19.75 lg:pb-5.5"
   >
     <FooterBrand socials={socials} socialLabel={socialLabel} />
 
-    <FooterLinks links={footerLinks} label={navLabel} />
+    <FooterLinks
+      links={footerLinks}
+      label={navLabel}
+      class="sm:order-3 sm:w-full md:order-none md:w-auto sm:pl-6 md:pl-0"
+    />
 
     <CtaButton
       href="#contact-me"
       id="footer-cta"
-      class="focus-visible:outline-surface-canvas max-md:w-40"
+      class="focus-visible:outline-surface-canvas sm:order-2 md:order-none max-sm:w-40"
+      {...cta.attrs}
     >
       <span {...cta.attrs}>{cta.text}</span>
     </CtaButton>

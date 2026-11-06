@@ -84,7 +84,7 @@
             "projects": "Projetos",
             "contactMe": "Contato",
             "languageLabel": "Idioma",
-            "cta": "Saiba Mais!"
+            "cta": "Fale Comigo!"
           },
           "en": {
             "home": "Home",
@@ -111,10 +111,10 @@
           "pt-BR": {
             "name": "Mariana Evangelista",
             "role": "Software Developer | UI/UX Designer",
-            "subtitle": "Construindo soluções únicas que convertem com criatividade.",
-            "supportText": "Eu te ajudo a transformar suas ideias em realidade.",
-            "cta": "Saiba mais!",
-            "seeMyWork": "Conheça meu trabalho"
+            "subtitle": "Soluções únicas que convertem com muita criatividade.",
+            "supportText": "Eu te ajudo a dar vida às suas ideias.",
+            "cta": "Fale Comigo!",
+            "seeMyWork": "Veja meu trabalho"
           },
           "en": {
             "name": "Mariana Evangelista",
@@ -140,14 +140,16 @@
           "pt-BR": {
             "heading": "Sobre mim",
             "education": "Bacharel em Ciência da Computação (2026).",
-            "experience": "3 anos entregando produtos digitais testados e otimizados usando React, Next.js, TypeScript e Node.js.",
-            "hackathons": "2x campeã do Hack Barão (2023 e 2025), transformando ideias em produtos funcionais mesmo em prazos apertados."
+            "experience": "Comecei em 2023 como estagiária e fazendo voluntariado até me tornar desenvolvedora. Hoje, 3 anos depois, atuo em projetos complexos de forma autônoma, com entregas bem-sucedidas e foco em resultados.",
+            "stack": "Minha stack inclui React, Next.js, TypeScript, Node.js, TailwindCSS e Astro, além de Figma para design de UI/UX.",
+            "hackathons": "2x campeã do Hack Barão (2023 e 2025), transformando problemas em produtos funcionais em poucas horas."
           },
           "en": {
             "heading": "About Me",
-            "education": "Computer Science degree (2026).",
-            "experience": "3 years delivering tested and optimized digital products using React, Next.js, TypeScript, and Node.js.",
-            "hackathons": "2x Hack Barão champion (2023 and 2025), turning ideas into working products on tight deadlines."
+            "education": "B.S. in Computer Science (2026).",
+            "experience": "I started in 2023 as an intern and volunteer before becoming a software developer. Today, 3 years later, I work autonomously on complex projects, delivering successful results with a focus on impact.",
+            "stack": "My stack includes React, Next.js, TypeScript, Node.js, TailwindCSS, and Astro. I also have experience with Figma for UI/UX design.",
+            "hackathons": "2x Hack Barão champion (2023 & 2025), turning complex problems into functional products in just a few hours."
           }
         }
       },
@@ -163,7 +165,7 @@
         },
         "copy": {
           "pt-BR": {
-            "heading": "Serviços",
+            "heading": "Servicos",
             "item1Title": "Websites",
             "item1Description": "Construo landing pages, sites corporativos, blogs e lojas online focadas em SEO, performance e conversão. Tudo pensado para ser encontrado no Google e transformar visitas em vendas.",
             "item2Title": "Design e Redesenho",
@@ -278,7 +280,7 @@
         "copy": {
           "pt-BR": {
             "heading": "Contato",
-            "supportText": "Um projeto customizado para o seu negócio. Entre em contato hoje e solicite um orçamento gratuito.",
+            "supportText": "Precisa de um projeto customizado para o seu negócio? Entre em contato hoje e solicite um orçamento gratuito e sem compromisso.",
             "email": "marianadonascimentoevangelista@gmail.com",
             "phone": "+55 (16) 98833-0890",
             "github": "https://github.com/Mariana-Evangelista",
@@ -287,7 +289,7 @@
           },
           "en": {
             "heading": "Contact Me",
-            "supportText": "A custom project built for your business. Get in touch today and request a free quote.",
+            "supportText": "Need a custom project for your business? Get in touch today and request a free quote and no obligation.",
             "email": "marianadonascimentoevangelista@gmail.com",
             "phone": "+55 (16) 98833-0890",
             "github": "https://github.com/Mariana-Evangelista",
@@ -315,7 +317,7 @@
             "services": "Serviços",
             "projects": "Projetos",
             "contactMe": "Contato",
-            "cta": "Saiba mais!"
+            "cta": "Fale comigo!"
           },
           "en": {
             "name": "Mariana Evangelista",

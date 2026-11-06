@@ -1,8 +1,8 @@
 ---
 /**
- * The education, experience, and hackathon facts.
+ * The education, experience, stack, and hackathon facts.
  *
- * The three facts are one list rather than three paragraphs: they share a
+ * The four facts are one list rather than four paragraphs: they share a
  * shape (a short claim about Mariana's background) and a marker, and a screen
  * reader announces the count. The copy is read key by key from the
  * `about-me` section, in the reference order, so the list can never drift from
@@ -24,6 +24,7 @@ import { aboutMeCopy, localizedText } from "../../i18n";
 const detailKeys = [
   "education",
   "experience",
+  "stack",
   "hackathons",
 ] as const satisfies readonly AboutMeDetailKey[];
 

@@ -164,7 +164,7 @@
 
 - Footer renders name, role, all five nav links, and the CTA from footer copy for the active locale
 - Footer paper surface reuses the shared `.rasgado` classes and filters, with no paper image
-- Footer icon color uses the utility-footer-icon token
+- Footer social glyphs use the navy `surface-canvas` ink on the paper sheet
 - Footer links are keyboard accessible with visible focus
 
 ## Add SEO metadata and final page assembly

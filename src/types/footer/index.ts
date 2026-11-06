@@ -70,6 +70,8 @@ export interface FooterLinksProps {
   links: readonly FooterLink[];
   /** Localized accessible name for the nav landmark. */
   label: LocalizedAriaLabel;
+  /** Layout classes supplied by the footer composition. */
+  class?: string;
 }
 
 /** Props for the social link row. */

@@ -5,7 +5,7 @@ import { aboutMeCopy } from "../../utils/copy";
 /**
  * About Me contract (task 5.1).
  *
- * The slice pairs one illustration with a heading and three facts. Expected
+ * The slice pairs one illustration with a heading and four facts. Expected
  * strings and alt text come from `page-spec.json`, so this spec stays in sync
  * when the copy changes. Geometry is verified on the reference desktop
  * viewport: the photo belongs on the left, the arrow above and slightly left
@@ -46,7 +46,12 @@ const fileStem = (path: string): string =>
 const sketch = (page: Page, assetId: string): Locator =>
   page.locator(`#about-me img[src*="${fileStem(specAsset(assetId).path)}"]`);
 
-const detailKeys = ["education", "experience", "hackathons"] as const;
+const detailKeys = [
+  "education",
+  "experience",
+  "stack",
+  "hackathons",
+] as const;
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();

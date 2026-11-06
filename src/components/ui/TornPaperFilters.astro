@@ -77,6 +77,38 @@ const edges = [
     broad: { freq: "0.0013 0.009", seed: 61, scale: 50 },
     fuzz: { freq: "0.16 0.24", seed: 419, scale: 1.2 },
   },
+  // Compact footer sheet (small tablets): the same slow tear as the full
+  // footer, scaled to the shorter headroom above the sheet. The pair shares
+  // one broad noise like the other pairs, and the wider gap between the scales
+  // keeps the light fibre fringe thin and uneven instead of a constant band
+  // along a nearly straight edge.
+  {
+    id: "rasgado-rodape-compacto-fibra",
+    region: footer,
+    broad: { freq: "0.0035 0.016", seed: 71, scale: 26 },
+    fuzz: { freq: "0.14 0.22", seed: 461, scale: 2 },
+  },
+  {
+    id: "rasgado-rodape-compacto-papel",
+    region: footer,
+    broad: { freq: "0.0035 0.016", seed: 71, scale: 17 },
+    fuzz: { freq: "0.16 0.24", seed: 473, scale: 1.4 },
+  },
+  // Phone footer sheet: the tight crinkle of the service cards, reusing their
+  // broad noise so the sheet reads as the same paper, with a wider fibre
+  // fringe so the torn border stays visible at this size.
+  {
+    id: "rasgado-rodape-xs-fibra",
+    region: footer,
+    broad: { freq: "0.014 0.04", seed: 101, scale: 8 },
+    fuzz: { freq: "0.35 0.5", seed: 501, scale: 2.4 },
+  },
+  {
+    id: "rasgado-rodape-xs-papel",
+    region: footer,
+    broad: { freq: "0.014 0.04", seed: 101, scale: 7 },
+    fuzz: { freq: "0.4 0.55", seed: 513, scale: 1.5 },
+  },
   // Phone cards: one pair per position so the silhouettes differ
   ...[
     { freq: "0.014 0.04", seed: 101, fibraFuzz: 201, papelFuzz: 213 },

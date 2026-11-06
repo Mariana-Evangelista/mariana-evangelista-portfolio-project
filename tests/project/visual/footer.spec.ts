@@ -9,6 +9,11 @@ import { waitForVisualStability } from "../../utils/stability";
  * the desktop, tablet, and mobile projects, giving the footer one committed
  * reference per breakpoint.
  */
+// The torn-paper filters rasterise slowly at the tablet scale factor, and the
+// capture competes with the other slices' turbulence filters for the same
+// workers, so the default 30s test budget is not enough.
+test.describe.configure({ timeout: 120_000 });
+
 test("footer — visual @visual", async ({ page }) => {
   await page.goto("/");
   await page.addStyleTag({
