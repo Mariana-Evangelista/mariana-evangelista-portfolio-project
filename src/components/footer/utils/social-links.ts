@@ -35,9 +35,9 @@ const SOCIAL_ICONS: Readonly<Record<ContactChannelId, IconType>> = {
 /** Reference order: messaging, then the two profiles, then email. */
 const SOCIAL_ORDER: readonly ContactChannelId[] = [
   "phone",
+  "email",
   "linkedin",
   "github",
-  "email",
 ];
 
 /** Resolves the glyph for a channel; ids are a closed union, so no fallback. */

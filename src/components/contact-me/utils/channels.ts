@@ -29,10 +29,11 @@ interface ChannelDefinition {
 }
 
 const CHANNELS: readonly ChannelDefinition[] = [
-  { id: "email", key: "email", prefix: "mailto:", external: false },
   { id: "phone", key: "phone", prefix: "tel:", external: false },
-  { id: "github", key: "github", external: true },
+  { id: "email", key: "email", prefix: "mailto:", external: false },  
   { id: "linkedin", key: "linkedin", external: true },
+  { id: "github", key: "github", external: true },
+  
 ];
 
 /**

@@ -11,15 +11,15 @@ import type { IconType } from "react-icons";
 import {
   FaGithub,
   FaLinkedin,
-  FaPhone,
+  FaWhatsapp,
   FaRegEnvelope,
 } from "react-icons/fa6";
 
 import type { ContactChannelId } from "../../../types/contact-me";
 
 const CHANNEL_ICONS: Readonly<Record<ContactChannelId, IconType>> = {
+  phone: FaWhatsapp,
   email: FaRegEnvelope,
-  phone: FaPhone,
   github: FaGithub,
   linkedin: FaLinkedin,
 };

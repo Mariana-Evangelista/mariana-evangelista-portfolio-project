@@ -17,12 +17,12 @@ import { footerSocialIcon } from "./utils/social-links";
 const { links, label } = Astro.props as FooterSocialProps;
 
 const linkClass =
-  "inline-flex size-3 items-center justify-center rounded-full bg-surface-canvas text-utility-footer-icon transition-colors duration-200 hover:text-action-primary focus-visible:outline-surface-canvas";
+  "inline-flex items-center justify-center text-surface-canvas transition-colors duration-200 hover:text-surface-canvas/70 focus-visible:outline-surface-canvas";
 ---
 
 <nav
   data-footer-social
-  class="mt-3 pl-[3.5rem]"
+  class="mt-3 pl-8"
   aria-label={label.label}
   {...label.attrs}
 >
@@ -43,7 +43,7 @@ const linkClass =
               {...externalAttrs}
               class={linkClass}
             >
-              <Icon className="size-2" aria-hidden="true" focusable="false" />
+              <Icon className="size-2.5" aria-hidden="true" focusable="false" />
             </a>
           </li>
         );

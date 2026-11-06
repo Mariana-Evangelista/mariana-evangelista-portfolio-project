@@ -48,7 +48,7 @@ const socials = buildFooterSocialLinks();
   <span class="rasgado__fundo" aria-hidden="true"></span>
 
   <div
-    class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-7 md:pb-5 lg:pt-[9.875rem] lg:pb-[2.75rem]"
+    class="mx-auto flex w-full items-center max-w-content flex-col gap-5 px-4 pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-16 md:pb-5 lg:pt-19.75 lg:pb-5.5"
   >
     <FooterBrand socials={socials} socialLabel={socialLabel} />
 
@@ -57,7 +57,7 @@ const socials = buildFooterSocialLinks();
     <CtaButton
       href="#contact-me"
       id="footer-cta"
-      class="shrink-0 focus-visible:outline-surface-canvas"
+      class="focus-visible:outline-surface-canvas max-md:w-40"
     >
       <span {...cta.attrs}>{cta.text}</span>
     </CtaButton>
