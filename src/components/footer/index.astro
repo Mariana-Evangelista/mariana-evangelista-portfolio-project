@@ -33,6 +33,10 @@ const navLabel = localizedAria(
   footerText.primaryNavLabel,
   footerTextAlt.primaryNavLabel,
 );
+const socialLabel = localizedAria(
+  footerText.socialNavLabel,
+  footerTextAlt.socialNavLabel,
+);
 const cta = localizedText(footerCopy, "cta");
 const socials = buildFooterSocialLinks();
 ---
@@ -46,7 +50,7 @@ const socials = buildFooterSocialLinks();
   <div
     class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-7 md:pb-5 lg:pt-[9.875rem] lg:pb-[2.75rem]"
   >
-    <FooterBrand socials={socials} />
+    <FooterBrand socials={socials} socialLabel={socialLabel} />
 
     <FooterLinks links={footerLinks} label={navLabel} />
 

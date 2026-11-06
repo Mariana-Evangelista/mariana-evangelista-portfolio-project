@@ -75,9 +75,13 @@ export interface FooterLinksProps {
 /** Props for the social link row. */
 export interface FooterSocialProps {
   links: readonly FooterSocialLink[];
+  /** Localized accessible name for the social nav landmark. */
+  label: LocalizedAriaLabel;
 }
 
 /** Props for the brand block: logo, name, role, and the social row. */
 export interface FooterBrandProps {
   socials: readonly FooterSocialLink[];
+  /** Localized accessible name for the social nav landmark. */
+  socialLabel: LocalizedAriaLabel;
 }

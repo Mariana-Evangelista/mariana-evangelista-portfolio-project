@@ -92,6 +92,25 @@ test.describe("footer", () => {
     expect(socialColor).toBe("rgb(130, 138, 145)");
   });
 
+  test("names both footer landmarks and localizes the social label", async ({
+    page,
+  }) => {
+    const nav = page.locator("#footer [data-footer-nav]");
+    const social = page.locator("#footer [data-footer-social]");
+
+    await expect(nav).toHaveAttribute("aria-label", /\S+/);
+    await expect(social).toHaveAttribute("aria-label", /\S+/);
+
+    const socialLabel = await social.getAttribute("aria-label");
+
+    await social.locator("a").first().focus();
+    await expect(social.locator("a").first()).toBeFocused();
+
+    await page.locator("#language-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(social).not.toHaveAttribute("aria-label", socialLabel ?? "");
+  });
+
   test("swaps the footer copy when the language toggles", async ({ page }) => {
     await page.locator("#language-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");

@@ -15,7 +15,7 @@ import FooterSocial from "./FooterSocial.astro";
 import type { FooterBrandProps } from "../../types/footer";
 import { footerCopy, localizedText } from "../../i18n";
 
-const { socials } = Astro.props as FooterBrandProps;
+const { socials, socialLabel } = Astro.props as FooterBrandProps;
 
 const name = localizedText(footerCopy, "name");
 const role = localizedText(footerCopy, "role");
@@ -43,5 +43,5 @@ const role = localizedText(footerCopy, "role");
     </div>
   </div>
 
-  <FooterSocial links={socials} />
+  <FooterSocial links={socials} label={socialLabel} />
 </div>

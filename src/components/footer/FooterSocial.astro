@@ -14,13 +14,18 @@
 import type { FooterSocialProps } from "../../types/footer";
 import { footerSocialIcon } from "./utils/social-links";
 
-const { links } = Astro.props as FooterSocialProps;
+const { links, label } = Astro.props as FooterSocialProps;
 
 const linkClass =
   "inline-flex size-3 items-center justify-center rounded-full bg-surface-canvas text-utility-footer-icon transition-colors duration-200 hover:text-action-primary focus-visible:outline-surface-canvas";
 ---
 
-<nav data-footer-social class="mt-3 pl-[3.5rem]">
+<nav
+  data-footer-social
+  class="mt-3 pl-[3.5rem]"
+  aria-label={label.label}
+  {...label.attrs}
+>
   <ul class="flex items-center gap-4">
     {
       links.map((link) => {
