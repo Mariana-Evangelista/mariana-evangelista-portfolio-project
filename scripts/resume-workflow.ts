@@ -5,12 +5,36 @@ import readline from "node:readline/promises";
 import { stdin as input, stdout as output, exit } from "node:process";
 import Database from "better-sqlite3";
 import { mastra } from "../src/mastra";
+import { join } from "node:path";
+import { readdir, readFile } from "node:fs/promises";
 
 const execFileAsync = promisify(execFile);
 
 interface AwaitingReviewPR {
   number: number;
   url: string;
+}
+
+async function hasPendingTasks(): Promise<boolean> {
+  const changesDir = join(process.cwd(), "openspec", "changes");
+  try {
+    const changes = await readdir(changesDir);
+    for (const change of changes) {
+      if (change === "archive") continue;
+      const tasksPath = join(changesDir, change, "tasks.md");
+      try {
+        const content = await readFile(tasksPath, "utf-8");
+        if (/^[-*]\s+\[\s*\]/m.test(content)) {
+          return true;
+        }
+      } catch {
+        void 0
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
 }
 
 async function getLatestAwaitingReviewPR(): Promise<AwaitingReviewPR | null> {
@@ -162,12 +186,17 @@ async function main() {
     } else if (result.status === "success") {
       console.warn("🎉 All tasks completed successfully!");
 
-      console.warn("\n🚀 Starting the next task automatically...");
+       const pending = await hasPendingTasks();
 
-      try {
-        execSync("npm run engine:run", { stdio: "inherit" });
-      } catch (e) {
-        console.error("❌ Failed to auto-run engine:run:", (e as Error).message);
+       if (pending) {
+        console.warn("\n🚀 Starting the next task automatically...");
+        try {
+          execSync("npm run engine:run", { stdio: "inherit" });
+        } catch (e) {
+          console.error("❌ Failed to auto-run engine:run:", (e as Error).message);
+        }
+      } else {
+        console.warn("\n🏁 No pending tasks left. The project is complete!");
       }
     }
   } catch (err) {

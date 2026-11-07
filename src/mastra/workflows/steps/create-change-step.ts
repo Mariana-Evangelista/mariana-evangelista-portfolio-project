@@ -1,6 +1,6 @@
 import { createStep } from "@mastra/core/workflows";
 import { promisify } from "node:util";
-import { writeFile, mkdir, readFile } from "node:fs/promises";
+import { writeFile, mkdir, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import {
@@ -65,6 +65,37 @@ export const createChangeStep = createStep({
     const changeId = `add-${inputData.projectId}-landing`;
     const changeDir = join(process.cwd(), "openspec", "changes", changeId);
     const tasksPath = join(changeDir, "tasks.md");
+    const archiveDir = join(process.cwd(), "openspec", "changes", "archive");
+
+    try {
+      const archivedDirs = await readdir(archiveDir);
+      if (archivedDirs.some((d) => d.includes(changeId))) {
+        throw new Error(
+          `Change "${changeId}" has already been archived. All tasks are complete. Nothing left to do.`
+        );
+      }
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT" && !(err as Error).message.includes("already been archived")) {
+        throw err;
+      }
+      if ((err as Error).message.includes("already been archived")) {
+        throw err;
+      }
+    }
+
+    try {
+      await readFile(tasksPath, "utf-8");
+      console.warn(`tasks.md already exists. Skipping generation.`);
+      return {
+        runId: inputData.runId,
+        pageSpec: inputData.pageSpec,
+        projectId: inputData.projectId,
+        changeId,
+        taskId: "pending",
+      };
+    } catch {
+      void 0
+    }
 
     try {
       await readFile(tasksPath, "utf-8");
