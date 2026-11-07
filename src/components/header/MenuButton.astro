@@ -7,6 +7,10 @@
  * localized "open" and "close" labels. Keeping the trigger in its own
  * component leaves `HeaderRow.astro` responsible for layout only and gives the
  * overlay a single, predictable control to point `aria-controls` at.
+ *
+ * The icon stays visually on the right gutter while `min-h-5` and `pl-3`
+ * enlarge the hit area to 48 by 48, so the target clears the minimum touch
+ * size without moving the drawn glyph.
  */
 import { FiMenu, FiX } from "react-icons/fi";
 
@@ -29,7 +33,7 @@ const menuLabels = {
   aria-expanded="false"
   aria-controls="mobile-menu"
   {...menuLabels}
-  class="inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full text-content-primary transition-colors duration-200 hover:text-action-primary md:hidden"
+  class="inline-flex min-h-5 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full pl-3 text-content-primary transition-colors duration-200 hover:text-action-primary md:hidden"
 >
   <FiMenu data-menu-icon="open" aria-hidden="true" className="size-3" />
   <FiX data-menu-icon="close" aria-hidden="true" className="hidden size-3" />

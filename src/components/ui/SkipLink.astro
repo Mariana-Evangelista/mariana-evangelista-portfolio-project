@@ -2,9 +2,13 @@
 /**
  * First focusable element on the page: lets keyboard users jump past the
  * fixed header straight into the `#main` landmark. Hidden until focused.
+ *
+ * The fixed header shares the z-50 band, so the focused link climbs above it
+ * with z-60; otherwise the header background would paint over the only focus
+ * indicator a keyboard visitor sees before the first Tab.
  */
 const skipLinkClass =
-  "sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-action-primary focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-surface-canvas";
+  "sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-action-primary focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-surface-canvas";
 ---
 
 <a href="#main" class={skipLinkClass}>Skip to content</a>

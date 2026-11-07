@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { headerCopy, logoAlt } from "../../utils/copy";
+import { headerCopy, localeCodes, logoAlt } from "../../utils/copy";
 
 /**
  * Header slice contract (task 2.1).
@@ -102,7 +102,7 @@ test.describe("header — desktop", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(toggle).toHaveAttribute(
       "aria-label",
-      `${headerCopy.en.languageLabel}: Switch to Portuguese`,
+      `${localeCodes.en} — ${headerCopy.en.languageLabel}: Switch to Portuguese`,
     );
 
     await toggle.click();
@@ -116,7 +116,7 @@ test.describe("header — desktop", () => {
     );
     await expect(toggle).toHaveAttribute(
       "aria-label",
-      `${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
+      `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
     );
 
     await toggle.click();
