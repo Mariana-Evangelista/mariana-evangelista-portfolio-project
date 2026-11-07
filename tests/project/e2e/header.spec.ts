@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { headerCopy } from "../../utils/copy";
+import { headerCopy, logoAlt } from "../../utils/copy";
 
 /**
  * Header slice contract (task 2.1).
@@ -38,7 +38,7 @@ test.describe("header — desktop", () => {
     await expect(row).toHaveCSS("padding-left", "32px");
     await expect(row).toHaveCSS("padding-right", "32px");
 
-    const logo = page.getByRole("img", { name: "ME Anagram Logo" });
+    const logo = header.getByRole("img", { name: logoAlt });
     await expect(logo).toBeVisible();
 
     const nav = page.locator("#header nav").first();
@@ -149,7 +149,9 @@ test.describe("header — mobile", () => {
     await expect(menu.getByRole("link")).toHaveCount(6); // five links + CTA
 
     // The header stays visible above the overlay.
-    await expect(page.getByRole("img", { name: "ME Anagram Logo" })).toBeVisible();
+    await expect(
+      page.locator("#header").getByRole("img", { name: logoAlt }),
+    ).toBeVisible();
     await expect(page.locator("#language-toggle")).toBeVisible();
     await expect(menuButton).toBeVisible();
 

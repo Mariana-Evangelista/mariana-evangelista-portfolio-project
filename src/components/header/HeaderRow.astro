@@ -16,6 +16,7 @@ import CtaButton from "../ui/CtaButton.astro";
 import LanguageToggle from "./LanguageToggle.astro";
 import MenuButton from "./MenuButton.astro";
 import {
+  assetAltFromSpec,
   headerCopy,
   headerLinks,
   headerText,
@@ -24,6 +25,7 @@ import {
   localizedText,
 } from "../../i18n";
 
+const logoAlt = assetAltFromSpec("header-footer-logo");
 const navLabel = localizedAria(
   headerText.primaryNavLabel,
   headerTextAlt.primaryNavLabel,
@@ -41,7 +43,7 @@ const navLinkClass =
     <a href="#hero">
       <img
         src={logo.src}
-        alt="ME Anagram Logo"
+        alt={logoAlt}
         width={logo.width}
         height={logo.height}
         class="h-5 w-5 m-auto"

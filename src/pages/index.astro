@@ -2,21 +2,26 @@
 /**
  * Landing page.
  *
- * Owns the document itself: <html>, the <head> metadata (SEO, fonts, icons),
- * and the <body> defaults. The visible chrome — fixed header, main landmark,
- * top-level heading — lives in `layouts/Default.astro`, imported here.
+ * Owns the document itself: `<html>`, the `<head>` metadata (SEO, fonts,
+ * icons), and the `<body>` defaults. The visible sections are assembled in
+ * order by `components/global/index.astro`; the fixed header and the page
+ * landmarks live in `layouts/Default.astro`, which also receives the footer
+ * through its named slot.
  */
 import "../styles/global.css";
 import SeoHead from "../components/seo/SeoHead.astro";
+import PageSections from "../components/global/index.astro";
 import SkipLink from "../components/ui/SkipLink.astro";
-import AboutMe from "../components/about-me/index.astro";
-import ContactMe from "../components/contact-me/index.astro";
 import Footer from "../components/footer/index.astro";
-import Hero from "../components/hero/index.astro";
-import Projects from "../components/projects/index.astro";
-import Services from "../components/services/index.astro";
 import Default from "../layouts/Default.astro";
 import { site } from "../config/site";
+import pageSpec from "../../page-spec.json";
+
+/**
+ * Page-level metadata, wired explicitly from `page-spec.json` so the route
+ * states what the document advertises instead of inheriting it implicitly.
+ */
+const { seo } = pageSpec;
 
 /** Self-hosted latin subsets in /public/fonts; preloaded to avoid a swap flash. */
 const fontPreloads = [
@@ -47,7 +52,13 @@ const fontPreloads = [
       ))
     }
 
-    <SeoHead />
+    <SeoHead
+      title={seo.title}
+      description={seo.description}
+      canonical={seo.canonical}
+      keywords={seo.keywords}
+      robots={seo.robots}
+    />
   </head>
   <body
     id="global"
@@ -56,12 +67,8 @@ const fontPreloads = [
     <SkipLink />
 
     <Default>
-      <Hero />
-      <AboutMe />
-      <Services />
-      <Projects />
-      <ContactMe />
-      <Footer />
+      <PageSections />
+      <Footer slot="footer" />
     </Default>
   </body>
 </html>

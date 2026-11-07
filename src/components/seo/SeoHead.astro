@@ -15,6 +15,7 @@ type Props = SeoProps;
 const {
   title = site.title,
   description = site.description,
+  canonical = site.canonical,
   robots = site.robots,
   image = site.ogImage.path,
   imageAlt = site.ogImage.alt,
@@ -23,11 +24,16 @@ const {
   type = "website",
 } = Astro.props;
 
+/**
+ * The home page uses the canonical URL exactly as authored in `page-spec.json`.
+ * Any other route keeps that origin but resolves its own path, so a future
+ * page never self-canonicalises to the home page.
+ */
 const canonicalUrl =
   Astro.url.pathname === "/"
-    ? site.url
-    : new URL(Astro.url.pathname, site.url).href;
-const imageUrl = absoluteUrl(image);
+    ? canonical
+    : new URL(Astro.url.pathname, canonical).href;
+const imageUrl = image ? absoluteUrl(image) : undefined;
 const jsonLd = toJsonLd(structuredData);
 ---
 
@@ -53,11 +59,12 @@ const jsonLd = toJsonLd(structuredData);
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={site.locale} />
+<meta property="og:locale:alternate" content={site.alternateLocale} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 {
-  image && (
+  imageUrl && (
     <>
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:type" content={site.ogImage.type} />
@@ -72,7 +79,7 @@ const jsonLd = toJsonLd(structuredData);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {
-  image && (
+  imageUrl && (
     <>
       <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={imageAlt} />

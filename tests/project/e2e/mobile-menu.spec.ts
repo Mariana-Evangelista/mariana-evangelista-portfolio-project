@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { headerCopy } from "../../utils/copy";
+import { headerCopy, logoAlt } from "../../utils/copy";
 
 /**
  * Mobile menu slice contract (task 3.1).
@@ -51,7 +51,7 @@ test.describe("header — mobile menu", () => {
     expect(Number(headerZ)).toBeGreaterThan(Number(menuZ));
 
     // Logo hugs the left gutter; language switcher sits beside the hamburger.
-    const logo = page.getByRole("img", { name: "ME Anagram Logo" });
+    const logo = header.getByRole("img", { name: logoAlt });
     const language = page.locator("#language-toggle");
     await expect(logo).toBeVisible();
     await expect(language).toBeVisible();
@@ -116,7 +116,9 @@ test.describe("header — mobile menu", () => {
 
     // Tabbing past the CTA wraps to the first control in the header.
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "ME Anagram Logo" })).toBeFocused();
+    await expect(
+      page.locator("#header").getByRole("link", { name: logoAlt }),
+    ).toBeFocused();
 
     // Shift+Tab from the first control wraps back to the CTA.
     await page.keyboard.press("Shift+Tab");
