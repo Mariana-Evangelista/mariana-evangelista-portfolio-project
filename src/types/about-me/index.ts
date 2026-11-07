@@ -1,10 +1,10 @@
 /**
  * Types for the `about-me` section.
  *
- * The section pairs a single illustration with four copy keys: the heading and
- * the three facts that describe Mariana's education, experience, and
+ * The section pairs a single illustration with five copy keys: the heading and
+ * the four facts that describe Mariana's education, experience, stack, and
  * hackathon record. The facts are rendered as one list, so their keys are kept
- * in a dedicated union and the component can never render a fourth entry the
+ * in a dedicated union and the component can never render a fifth entry the
  * spec does not provide.
  *
  * The decorative contract is shared by the polaroid stack and the arrow: both
@@ -19,8 +19,10 @@ export interface AboutMeCopy {
   heading: string;
   /** Degree and graduation year. */
   education: string;
-  /** Years of practice and the stack used. */
+  /** Years of practice and how she works today. */
   experience: string;
+  /** Languages, frameworks, and tools she works with. */
+  stack: string;
   /** Hackathon record and what it says about her way of working. */
   hackathons: string;
 }

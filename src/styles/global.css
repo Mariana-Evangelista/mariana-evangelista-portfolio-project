@@ -207,6 +207,74 @@
   }
 
   /*
+   * Footer sheet. Only the top edge is torn: both paper layers run past the
+   * bottom of the element and are clipped by it, so the footer sits flush
+   * against the end of the page while its upper edge stays organic. The
+   * horizontal overshoot is clipped too, keeping the sides straight at the
+   * viewport edges.
+   *
+   * The sheet starts below the element's top edge (`--rasgado-rodape-topo`),
+   * so the navy canvas shows through above the tear and the edge can rise and
+   * fall with the wider `rasgado-rodape` filters without ever reaching the
+   * section above. A slightly larger recuo leaves a visible light fibre fringe
+   * along the whole silhouette.
+   */
+  .rasgado--rodape {
+    --rasgado-fibra: url(#rasgado-rodape-fibra);
+    --rasgado-papel: url(#rasgado-rodape-papel);
+    --rasgado-recuo: 0.55rem;
+    --rasgado-rodape-topo: 1.5rem;
+    overflow: clip;
+  }
+
+  .rasgado--rodape > .rasgado__fundo::before {
+    inset: var(--rasgado-rodape-topo) -2rem -2rem;
+  }
+
+  .rasgado--rodape > .rasgado__fundo::after {
+    inset: calc(var(--rasgado-rodape-topo) + var(--rasgado-recuo)) -2rem -2rem;
+  }
+
+  /*
+   * Phones reuse the tight crinkle of the service cards so the footer sheet
+   * reads as the same torn paper as the cards above it, with a slightly wider
+   * fibre fringe so the torn border stays visible at this size.
+   */
+  @media (max-width: 39.999rem) {
+    .rasgado--rodape {
+      --rasgado-fibra: url(#rasgado-rodape-xs-fibra);
+      --rasgado-papel: url(#rasgado-rodape-xs-papel);
+      --rasgado-recuo: 0.3rem;
+    }
+  }
+
+  /*
+   * Small tablets keep a calmer version of the footer tear: the sheet sits
+   * close to the section above, so it uses a shallower slow wave instead of
+   * the deep desktop one, and a thinner fibre fringe that thins and thickens
+   * along the edge instead of running as a constant band.
+   */
+  @media (min-width: 40rem) and (max-width: 47.999rem) {
+    .rasgado--rodape {
+      --rasgado-fibra: url(#rasgado-rodape-compacto-fibra);
+      --rasgado-papel: url(#rasgado-rodape-compacto-papel);
+      --rasgado-recuo: 0.45rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .rasgado--rodape {
+      --rasgado-rodape-topo: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .rasgado--rodape {
+      --rasgado-rodape-topo: 4.25rem;
+    }
+  }
+
+  /*
    * Standalone card for the one-column phone list. Cards alternate their tilt
    * and use four filter pairs (assigned by position below) so no two pieces
    * share the same torn silhouette.

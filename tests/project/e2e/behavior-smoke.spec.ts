@@ -14,7 +14,7 @@ for (const vp of viewports) {
     });
 
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    await page.goto("http://localhost:4321", { waitUntil: "networkidle" });
+    await page.goto("/", { waitUntil: "networkidle" });
   
     expect(consoleErrors, `Console errors em ${vp.name}: ${consoleErrors.join("; ")}`).toHaveLength(0);
 

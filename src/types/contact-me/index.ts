@@ -2,11 +2,11 @@
  * Types for the `contact-me` section.
  *
  * The slice closes the page: a heading with its sketched emphasis strokes, a
- * support sentence, four contact channels, and the primary "Let's Talk!"
- * action. The copy contract keeps every visible string traceable to
- * `page-spec.json`; the channel types split the raw spec values (what the
- * section renders) from the resolved entry (what the list maps over), so the
- * email and phone can be turned into mailto/tel destinations in one place.
+ * support sentence, and four contact channels. The copy contract keeps every
+ * visible string traceable to `page-spec.json`; the channel types split the raw
+ * spec values (what the section renders) from the resolved entry (what the list
+ * maps over), so the email and phone can be turned into mailto/tel destinations
+ * in one place.
  */
 
 import type { ImageMetadata } from "astro";
@@ -26,8 +26,6 @@ export interface ContactCopy {
   github: string;
   /** LinkedIn profile URL, shown as the link label. */
   linkedin: string;
-  /** Primary action label. */
-  cta: string;
 }
 
 /** Contact channels rendered as a list under the support sentence. */

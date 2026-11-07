@@ -4,14 +4,14 @@
  *
  * The section answers the question the hero raises: who is behind the work.
  * The polaroid stack carries the person; the heading and the proof —
- * education, experience, and the hackathon record — sit in the right column,
- * under a heading the sketched arrow points back from.
+ * education, the hackathon record, experience, and stack — sit in the right
+ * column, under a heading the sketched arrow points back from.
  *
- * Below `md` the layout is vertical and reads "About Me", then the photo, then
+ * Below `lg` the layout is vertical and reads "About Me", then the photo, then
  * the facts: the text wrapper becomes `display: contents`, so its heading and
- * list can be ordered around the photo. On those small screens only the photo
+ * list can be ordered around the photo. On those screens only the photo
  * is centred; the heading and facts stay left-aligned with the content gutter.
- * From `md` the wrapper is a block again and the two sides sit side by side,
+ * From `lg` the wrapper is a block again and the two sides sit side by side,
  * vertically centered on each other, with the photo leading on the left.
  * They share the 1440px content column with the standard gutters, and the
  * section itself stays on the navy canvas, letting the torn-paper seam that
@@ -43,18 +43,18 @@ const portraitAlt = assetAltFromSpec("about-photo") ?? "";
 <section
   id="about-me"
   aria-labelledby="about-me-title"
-  class="relative overflow-hidden bg-surface-canvas md:pt-8 lg:p-0"
+  class="relative overflow-hidden bg-surface-canvas lg:pt-8"
 >
   <div
-    class="mx-auto flex w-full max-w-content flex-col items-stretch gap-3 px-4 py-5 sm:gap-3 sm:px-5 md:flex-row md:items-center md:justify-between md:gap-3 md:px-4 lg:gap-4 lg:px-6 lg:py-16"
+    class="mx-auto flex w-full max-w-content flex-col items-stretch gap-3 px-4 py-8 sm:gap-3 sm:px-5 md:gap-3 md:px-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-6 lg:py-16"
   >
     <div
-      class="order-2 mx-auto w-full max-w-44 shrink-0 sm:max-w-52 md:order-1 md:mx-0 md:w-[42%] md:max-w-none lg:w-[44%] xl:w-66"
+      class="order-2 mx-auto w-full max-w-44 shrink-0 sm:max-w-52 lg:order-1 lg:mx-0 lg:w-[44%] lg:max-w-none xl:w-66"
     >
       <AboutPortrait src={polaroids} alt={portraitAlt} />
     </div>
 
-    <div class="contents w-full md:order-2 md:block lg:w-[52%] xl:w-76">
+    <div class="contents w-full lg:order-2 lg:block lg:w-[52%] xl:w-76">
       <AboutSummary />
       <AboutDetails />
     </div>

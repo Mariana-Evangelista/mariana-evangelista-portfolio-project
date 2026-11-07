@@ -13,8 +13,9 @@ import { copyFromSpec } from "../page-spec";
 const aboutMeKeys = [
   "heading",
   "education",
-  "experience",
   "hackathons",
+  "experience",
+  "stack",
 ] as const satisfies readonly (keyof AboutMeCopy)[];
 
 export const aboutMeCopy = copyFromSpec<AboutMeCopy>("about-me", aboutMeKeys);

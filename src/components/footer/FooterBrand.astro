@@ -1,0 +1,51 @@
+---
+/**
+ * Footer identity: the ME anagram, the full name, the role, and the social
+ * row beneath them.
+ *
+ * The wordmark is decorative here: the full name sits next to it, so repeating
+ * the anagram as an image description would only duplicate the brand for screen
+ * readers and collide with the header logo's accessible name. The name and role
+ * sit in a tight two-line stack set in the mono and body faces; the social row
+ * is indented to line up with that text column instead of the mark, matching
+ * the reference composition.
+ */
+import logo from "../../assets/shared/logo.svg";
+import FooterSocial from "./FooterSocial.astro";
+import type { FooterBrandProps } from "../../types/footer";
+import { footerCopy, localizedText } from "../../i18n";
+
+const { socials, socialLabel } = Astro.props as FooterBrandProps;
+
+const name = localizedText(footerCopy, "name");
+const role = localizedText(footerCopy, "role");
+---
+
+<div data-footer-brand class="flex min-w-0 shrink-0 flex-col items-start">
+  <div class="flex items-center gap-2">
+    <img
+      src={logo.src}
+      alt=""
+      width={logo.width}
+      height={logo.height}
+      class="size-5 shrink-0"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <div class="flex min-w-0 flex-col">
+      <p
+        class="font-body leading-tight tracking-tight whitespace-nowrap text-paper-text text-base"
+      >
+        <span translate="no" {...name.attrs}>{name.text}</span>
+      </p>
+      <p
+        class="font-body leading-tight whitespace-nowrap text-paper-text text-sm"
+      >
+        <span {...role.attrs}>{role.text}</span>
+      </p>
+    </div>
+  </div>
+
+  <FooterSocial links={socials} label={socialLabel} />
+</div>
