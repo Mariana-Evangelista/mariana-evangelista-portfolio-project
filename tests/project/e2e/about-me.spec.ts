@@ -11,9 +11,9 @@ import { aboutMeCopy } from "../../utils/copy";
  * viewport: the photo belongs on the left, the arrow above and slightly left
  * of the heading, and the facts in the right column.
  *
- * Below `md` the layout is vertical and reads heading → photo → facts: the copy
+ * Below `lg` the layout is vertical and reads heading → photo → facts: the copy
  * comes first, the photo sits under the heading, and the arrow is hidden
- * because it has no heading to point at. From `md` the row is horizontal again
+ * because it has no heading to point at. From `lg` the row is horizontal again
  * in every project viewport.
  *
  * The portrait column is capped at 22rem on phones and 26rem from `sm`; at
@@ -48,9 +48,9 @@ const sketch = (page: Page, assetId: string): Locator =>
 
 const detailKeys = [
   "education",
+  "hackathons",
   "experience",
   "stack",
-  "hackathons",
 ] as const;
 
 const boxOf = async (locator: Locator) => {
@@ -105,7 +105,7 @@ test.describe("about me", () => {
     );
 
     // The arrow only has a heading to point at while the row is horizontal.
-    if ((page.viewportSize()?.width ?? 0) >= 768) {
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
       await expect(arrow).toBeVisible();
     } else {
       await expect(arrow).toBeHidden();
@@ -182,7 +182,7 @@ test.describe("about me", () => {
     }
   });
 
-  test("orders heading, photo, and facts below md and keeps the row from md", async ({
+  test("orders heading, photo, and facts below lg and keeps the row from lg", async ({
     page,
   }, testInfo) => {
     test.skip(
@@ -190,7 +190,7 @@ test.describe("about me", () => {
       "The viewport matrix only needs to run once.",
     );
 
-    for (const width of [320, 375, 639, 640, 767, 768, 1024, 1440]) {
+    for (const width of [320, 375, 639, 640, 767, 768, 1023, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
@@ -201,7 +201,7 @@ test.describe("about me", () => {
       const facts = await boxOf(page.locator("#about-me ul"));
       const arrow = sketch(page, "about-arrow-illustration");
 
-      if (width < 768) {
+      if (width < 1024) {
         // Vertical: the heading, then the photo, then the facts.
         expect(heading.y + heading.height, label).toBeLessThanOrEqual(
           photo.y + 1,

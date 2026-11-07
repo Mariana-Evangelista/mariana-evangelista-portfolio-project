@@ -4,8 +4,8 @@
  *
  * The arrow is drawn to point back at the name the visitor just read, so it is
  * placed above the heading and shifted left into the gap between the columns.
- * Below `md` the layout is vertical and the arrow would point at the photo
- * instead of the heading, so it is hidden. From `md` it is anchored to the
+ * Below `lg` the layout is vertical and the arrow would point at the photo
+ * instead of the heading, so it is hidden. From `lg` it is anchored to the
  * heading block and lifted above it with `bottom-full`, which lets the
  * transparent part of its canvas overlap the heading line box and keeps the
  * drawn arrow at the reference distance from the text without adding to the
@@ -29,13 +29,13 @@ const arrowAlt = assetAltFromSpec("about-arrow-illustration") ?? "";
 ---
 
 <div
-  class="relative order-1 w-full max-w-44 sm:max-w-52 md:order-0 md:max-w-none"
+  class="relative order-1 w-full max-w-44 sm:max-w-52 md:max-w-none lg:order-0"
 >
   <AboutSketch
     src={arrow}
     name="arrow"
     alt={arrowAlt}
-    width="hidden w-[5rem] -translate-x-1 md:absolute md:bottom-full md:left-0 md:mb-0 md:block md:w-[8rem] md:-translate-x-6 md:translate-y-2 lg:w-[11rem] lg:-translate-x-8 xl:w-[13.5rem] xl:-translate-x-[7.5rem]"
+    width="hidden w-[5rem] -translate-x-1 lg:absolute lg:bottom-full lg:left-0 lg:mb-0 lg:block lg:w-[11rem] lg:-translate-x-8 lg:translate-y-2 xl:w-[13.5rem] xl:-translate-x-[7.5rem]"
     loading="eager"
   />
 

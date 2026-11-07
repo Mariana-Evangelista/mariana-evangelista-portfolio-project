@@ -112,7 +112,7 @@
             "name": "Mariana Evangelista",
             "role": "Software Developer | UI/UX Designer",
             "subtitle": "Soluções únicas que convertem com muita criatividade.",
-            "supportText": "Eu te ajudo a dar vida às suas ideias.",
+            "supportText": "Transformo sua presença digital em resultados.",
             "cta": "Fale Comigo!",
             "seeMyWork": "Veja meu trabalho"
           },
@@ -120,7 +120,7 @@
             "name": "Mariana Evangelista",
             "role": "Software Developer | UI/UX Designer",
             "subtitle": "Building unique solutions that convert with creativity.",
-            "supportText": "I'll help you bring your ideas to life.",
+            "supportText": "I will turn your digital presence into results.",
             "cta": "Let's Talk!",
             "seeMyWork": "See my work"
           }
@@ -140,16 +140,16 @@
           "pt-BR": {
             "heading": "Sobre mim",
             "education": "Bacharel em Ciência da Computação (2026).",
-            "experience": "Comecei em 2023 como estagiária e fazendo voluntariado até me tornar desenvolvedora. Hoje, 3 anos depois, atuo em projetos complexos de forma autônoma, com entregas bem-sucedidas e foco em resultados.",
-            "stack": "Minha stack inclui React, Next.js, TypeScript, Node.js, TailwindCSS e Astro, além de Figma para design de UI/UX.",
-            "hackathons": "2x campeã do Hack Barão (2023 e 2025), transformando problemas em produtos funcionais em poucas horas."
+            "hackathons": "2x campeã de Hackathon em projetos de impacto social nos temas Sustentabilidade e Saúde Mental.",
+            "experience": "Comecei em 2023 como estagiária e voluntária. Hoje, três anos depois, sou desenvolvedora e atuo de forma autônoma em projetos complexos, criando experiências que equilibram identidade visual e usabilidade.",
+            "stack": "Crio interfaces com intenção: composição, tipografia, cor e interação pensadas para cada marca. O design chama atenção, mas a navegação intuitiva, acessibilidade e desempenho convertem de verdade."
           },
           "en": {
             "heading": "About Me",
             "education": "B.S. in Computer Science (2026).",
-            "experience": "I started in 2023 as an intern and volunteer before becoming a software developer. Today, 3 years later, I work autonomously on complex projects, delivering successful results with a focus on impact.",
-            "stack": "My stack includes React, Next.js, TypeScript, Node.js, TailwindCSS, and Astro. I also have experience with Figma for UI/UX design.",
-            "hackathons": "2x Hack Barão champion (2023 & 2025), turning complex problems into functional products in just a few hours."
+            "hackathons": "2x Hackathon champion in social impact projects on Sustainability and Mental Health.",
+            "experience": "I started in 2023 as an intern and volunteer. Today, three years later, I am a developer and work independently on complex projects, creating experiences that balance visual identity and usability.",
+            "stack": "I create interfaces with intention: composition, typography, color, and interaction designed for each brand. The design draws attention, but intuitive navigation, accessibility, and performance truly convert."
           }
         }
       },
@@ -172,7 +172,7 @@
             "item2Description": "Crio interfaces customizadas e intuitivas que se adaptam à sua marca. Seja criando uma nova experiência ou atualizando seu site atual, cada detalhe conecta design e usabilidade.",
             "item3Title": "Manutenção e otimização",
             "item3Description": "Seu site está lento, desatualizado ou com problemas no mobile? Encontro e corrijo os problemas, otimizo desempenho e mantenho a segurança em dia, para seus visitantes terem a melhor experiência.",
-            "item4Title": "SASS",
+            "item4Title": "Sistemas Personalizados",
             "item4Description": "Tiro sua ideia do papel e construo soluções que resolvem problemas reais. Do cadastro ao pagamento, crio uma experiência intuitiva com foco em segurança, performance e escalabilidade.",
             "numbers": ["1", "2", "3", "4"]
           },
@@ -184,7 +184,7 @@
             "item2Description": "I create custom, intuitive interfaces that fit your brand. Whether you're building a new experience or refreshing your current site, every detail connects design and usability.",
             "item3Title": "Maintenance and optimization",
             "item3Description": "Is your site slow, outdated or broken on mobile? I find and fix the problems, optimize performance and keep security up to date, so your visitors get a better experience.",
-            "item4Title": "SASS",
+            "item4Title": "Custom Systems",
             "item4Description": "I take your idea off the paper and build solutions that solve real problems. From signup to payment, I create an intuitive experience with a focus on security, performance and scalability.",
             "numbers": ["1", "2", "3", "4"]
           }
@@ -280,21 +280,19 @@
         "copy": {
           "pt-BR": {
             "heading": "Contato",
-            "supportText": "Precisa de um projeto customizado para o seu negócio? Entre em contato hoje e solicite um orçamento gratuito e sem compromisso.",
+            "supportText": "Tem uma ideia, uma marca ou um site que merece um novo olhar? Vamos conversar sobre o que você quer comunicar e criar uma experiência digital única.",
             "email": "marianadonascimentoevangelista@gmail.com",
             "phone": "+55 (16) 98833-0890",
             "github": "https://github.com/Mariana-Evangelista",
-            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/",
-            "cta": "Saiba mais!"
+            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/"
           },
           "en": {
             "heading": "Contact Me",
-            "supportText": "Need a custom project for your business? Get in touch today and request a free quote and no obligation.",
+            "supportText": "Have an idea, a brand, or a website that deserves a fresh perspective? Let's talk about what you want to communicate and create a unique digital experience.",
             "email": "marianadonascimentoevangelista@gmail.com",
             "phone": "+55 (16) 98833-0890",
             "github": "https://github.com/Mariana-Evangelista",
-            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/",
-            "cta": "Let's Talk!"
+            "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/"
           }
         }
       },
@@ -495,11 +493,19 @@
   ],
   "seo": {
     "title": "Mariana Evangelista - Software Developer | UI/UX Designer",
-    "description": "Software Developer and designer building web apps with React, Next.js, TypeScript and Node.js. Explore my projects and get in touch.",
+    "description": "Software Developer and designer building websites and landing pages for brands, with original design, intuitive UX, performance and technical SEO. Explore my projects and get in touch.",
     "canonical": "https://mevangelista.com",
     "keywords": [
       "Software Developer",
+      "Frontend Developer",
+      "Full-Stack Developer",
+      "Freelance Web Developer",
+      "Web Developer",
       "UI/UX Designer",
+      "Web Development",
+      "Website Design",
+      "Landing Page Development",
+      "Custom Website Development",
       "React",
       "Next.js",
       "TypeScript",
