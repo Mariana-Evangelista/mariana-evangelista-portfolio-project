@@ -6,7 +6,11 @@
  * text: each anchor takes its accessible name from the contact value it
  * points at (email address, phone number, or profile URL). Glyphs are
  * decorative and use the navy `surface-canvas` ink, which reads as one tone
- * with the paper text instead of a separate chip on the sheet.
+ * with the paper text instead of a separate chip on the sheet. Hover swaps
+ * that relative weight: the glyph gains a navy chip and pale fiber ink, so the
+ * interactive state is more prominent than the resting one. The padding is
+ * offset by a matching negative margin so the enlarged target does not move
+ * the glyph inside the row.
  *
  * The links reuse the destinations resolved for the Contact Me slice, so the
  * footer never keeps a second copy of an address or profile URL.
@@ -17,7 +21,7 @@ import { footerSocialIcon } from "./utils/social-links";
 const { links, label } = Astro.props as FooterSocialProps;
 
 const linkClass =
-  "inline-flex items-center justify-center text-surface-canvas transition-colors duration-200 hover:text-surface-canvas/70 focus-visible:outline-surface-canvas";
+  "inline-flex items-center justify-center rounded-full p-1 -m-1 text-surface-canvas transition-colors duration-200 hover:bg-surface-canvas hover:text-paper-fiber focus-visible:outline-surface-canvas";
 ---
 
 <nav

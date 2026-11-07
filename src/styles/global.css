@@ -355,6 +355,14 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /*
+     * The page is a dark surface end to end: tell the browser so native
+     * scrollbars, form controls, and the canvas behind the page match the navy
+     * canvas instead of flashing white.
+     */
+    color-scheme: dark;
+    /* Tap highlights are intentional brand states, not the UA grey flash. */
+    -webkit-tap-highlight-color: transparent;
     /* Prevent a white flash on overscroll before the canvas paints */
     background-color: var(--color-surface-canvas);
   }
@@ -377,6 +385,18 @@
   ::selection {
     background-color: var(--color-action-primary);
     color: var(--color-surface-canvas);
+  }
+
+  /*
+   * Interactive elements opt out of the 300ms double-tap zoom delay. The
+   * property is inherited for the descendants of links and buttons, so one
+   * rule covers the whole page without per-component classes.
+   */
+  a,
+  button,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
   }
 
   /* 2px ring with a 3px offset, per the interaction spec */
