@@ -7,6 +7,11 @@
 export interface SeoProps {
   title?: string;
   description?: string;
+  /**
+   * Canonical URL authored in `page-spec.json`. The home route uses it
+   * verbatim; any other route resolves its own path against it.
+   */
+  canonical?: string;
   robots?: string;
   image?: string;
   imageAlt?: string;

@@ -7,16 +7,29 @@
  * fixed header is provided by `layouts/Default.astro` and the footer is passed
  * to its named `footer` slot, keeping the page landmark free of site-wide
  * chrome.
+ *
+ * The sequence is declared as data and checked against `PageSection`, so adding
+ * a section without a matching id in `page-spec.json` fails the build instead
+ * of drifting from the reference.
  */
+import type { PageSection } from "../../types/global";
 import AboutMe from "../about-me/index.astro";
 import ContactMe from "../contact-me/index.astro";
 import Hero from "../hero/index.astro";
 import Projects from "../projects/index.astro";
 import Services from "../services/index.astro";
+
+const sections = [
+  { id: "hero", Component: Hero },
+  { id: "about-me", Component: AboutMe },
+  { id: "services", Component: Services },
+  { id: "projects", Component: Projects },
+  { id: "contact-me", Component: ContactMe },
+] as const satisfies readonly PageSection[];
 ---
 
-<Hero />
-<AboutMe />
-<Services />
-<Projects />
-<ContactMe />
+{
+  sections.map(({ Component }) => (
+    <Component />
+  ))
+}

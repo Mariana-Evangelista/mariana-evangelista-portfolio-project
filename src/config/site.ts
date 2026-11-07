@@ -21,6 +21,11 @@ export const site = {
    */
   canonical: pageSpec.seo.canonical,
   locale: "en_US",
+  /**
+   * The page ships Portuguese copy behind the client-side language switch, so
+   * social crawlers are told about the alternate locale of the same URL.
+   */
+  alternateLocale: "pt_BR",
   language: pageSpec.project.language,
   robots: pageSpec.seo.robots,
   keywords: pageSpec.seo.keywords,

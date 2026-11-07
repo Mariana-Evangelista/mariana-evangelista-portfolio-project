@@ -15,6 +15,13 @@ import SkipLink from "../components/ui/SkipLink.astro";
 import Footer from "../components/footer/index.astro";
 import Default from "../layouts/Default.astro";
 import { site } from "../config/site";
+import pageSpec from "../../page-spec.json";
+
+/**
+ * Page-level metadata, wired explicitly from `page-spec.json` so the route
+ * states what the document advertises instead of inheriting it implicitly.
+ */
+const { seo } = pageSpec;
 
 /** Self-hosted latin subsets in /public/fonts; preloaded to avoid a swap flash. */
 const fontPreloads = [
@@ -45,7 +52,13 @@ const fontPreloads = [
       ))
     }
 
-    <SeoHead />
+    <SeoHead
+      title={seo.title}
+      description={seo.description}
+      canonical={seo.canonical}
+      keywords={seo.keywords}
+      robots={seo.robots}
+    />
   </head>
   <body
     id="global"
