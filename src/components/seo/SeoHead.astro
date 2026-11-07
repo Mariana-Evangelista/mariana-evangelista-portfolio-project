@@ -23,10 +23,15 @@ const {
   type = "website",
 } = Astro.props;
 
+/**
+ * The home page uses the canonical URL exactly as authored in `page-spec.json`.
+ * Any other route keeps that origin but resolves its own path, so a future
+ * page never self-canonicalises to the home page.
+ */
 const canonicalUrl =
   Astro.url.pathname === "/"
-    ? site.url
-    : new URL(Astro.url.pathname, site.url).href;
+    ? site.canonical
+    : new URL(Astro.url.pathname, site.canonical).href;
 const imageUrl = absoluteUrl(image);
 const jsonLd = toJsonLd(structuredData);
 ---

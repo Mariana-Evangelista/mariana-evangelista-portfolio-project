@@ -1,0 +1,22 @@
+---
+/**
+ * Landing-page sections in document order.
+ *
+ * The route (`src/pages/index.astro`) owns the document and its `<head>`; this
+ * module owns the visible body sequence so the order lives in one place. The
+ * fixed header is provided by `layouts/Default.astro` and the footer is passed
+ * to its named `footer` slot, keeping the page landmark free of site-wide
+ * chrome.
+ */
+import AboutMe from "../about-me/index.astro";
+import ContactMe from "../contact-me/index.astro";
+import Hero from "../hero/index.astro";
+import Projects from "../projects/index.astro";
+import Services from "../services/index.astro";
+---
+
+<Hero />
+<AboutMe />
+<Services />
+<Projects />
+<ContactMe />

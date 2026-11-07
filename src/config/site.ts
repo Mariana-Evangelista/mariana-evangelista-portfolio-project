@@ -11,10 +11,15 @@
 import pageSpec from "../../page-spec.json";
 
 export const site = {
-  name: "Mariana Evangelista",
+  name: pageSpec.project.name,
   title: pageSpec.seo.title,
   description: pageSpec.seo.description,
   url: pageSpec.project.baseUrl,
+  /**
+   * The canonical URL is authored in the spec, not derived from the base URL,
+   * so a trailing slash or a route alias can never leak into the <head>.
+   */
+  canonical: pageSpec.seo.canonical,
   locale: "en_US",
   language: pageSpec.project.language,
   robots: pageSpec.seo.robots,

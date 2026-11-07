@@ -2,19 +2,17 @@
 /**
  * Landing page.
  *
- * Owns the document itself: <html>, the <head> metadata (SEO, fonts, icons),
- * and the <body> defaults. The visible chrome — fixed header, main landmark,
- * top-level heading — lives in `layouts/Default.astro`, imported here.
+ * Owns the document itself: `<html>`, the `<head>` metadata (SEO, fonts,
+ * icons), and the `<body>` defaults. The visible sections are assembled in
+ * order by `components/global/index.astro`; the fixed header and the page
+ * landmarks live in `layouts/Default.astro`, which also receives the footer
+ * through its named slot.
  */
 import "../styles/global.css";
 import SeoHead from "../components/seo/SeoHead.astro";
+import PageSections from "../components/global/index.astro";
 import SkipLink from "../components/ui/SkipLink.astro";
-import AboutMe from "../components/about-me/index.astro";
-import ContactMe from "../components/contact-me/index.astro";
 import Footer from "../components/footer/index.astro";
-import Hero from "../components/hero/index.astro";
-import Projects from "../components/projects/index.astro";
-import Services from "../components/services/index.astro";
 import Default from "../layouts/Default.astro";
 import { site } from "../config/site";
 
@@ -56,12 +54,8 @@ const fontPreloads = [
     <SkipLink />
 
     <Default>
-      <Hero />
-      <AboutMe />
-      <Services />
-      <Projects />
-      <ContactMe />
-      <Footer />
+      <PageSections />
+      <Footer slot="footer" />
     </Default>
   </body>
 </html>
