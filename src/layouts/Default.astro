@@ -12,9 +12,9 @@
  * `main` takes `tabindex="-1"` so activating the skip link moves keyboard focus
  * into the landmark instead of leaving it on `<body>` (a fragment link alone
  * only scrolls to a non-focusable target). It is programmatically focusable but
- * never enters the Tab order. The container itself is not an interactive
- * control, so it suppresses the outline that would otherwise frame the whole
- * page; the skip link keeps its own focus ring.
+ * never enters the Tab order. The landmark keeps the shared `:focus-visible`
+ * ring: after the skip link moves focus here, the outline is the confirmation
+ * that the jump happened, so it must not be suppressed.
  *
  * The torn-paper SVG filters ship once here and are referenced by id from the
  * shared `.rasgado` classes, so every paper surface reuses the same sprite.
@@ -27,7 +27,7 @@ import TornPaperFilters from "../components/ui/TornPaperFilters.astro";
   <TornPaperFilters />
   <Header />
 
-  <main id="main" tabindex="-1" class="flex-1 pt-7 focus:outline-none">
+  <main id="main" tabindex="-1" class="flex-1 pt-7">
     <slot />
   </main>
 

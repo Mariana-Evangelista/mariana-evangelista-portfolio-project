@@ -365,6 +365,12 @@
     -webkit-tap-highlight-color: transparent;
     /* Prevent a white flash on overscroll before the canvas paints */
     background-color: var(--color-surface-canvas);
+    /*
+     * Smooth in-page navigation. Kept in the base layer — rather than a
+     * `scroll-smooth` utility on <html> — so the reduced-motion override below
+     * can actually win the cascade instead of being outranked by a utility.
+     */
+    scroll-behavior: smooth;
   }
 
   body {
@@ -380,6 +386,12 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
+    /*
+     * Avoid a lone word on the last line (widows) when a heading wraps. The
+     * browser falls back to normal wrapping automatically when the text is too
+     * long for balancing, so this is safe for every viewport.
+     */
+    text-wrap: balance;
   }
 
   ::selection {
