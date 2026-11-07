@@ -12,16 +12,15 @@ import pageSpec from "../../../page-spec.json" with { type: "json" };
 
 const { seo } = pageSpec;
 
-/** Body sections in the order the reference reads top to bottom. */
-const SECTION_ORDER = [
-  "header",
-  "hero",
-  "about-me",
-  "services",
-  "projects",
-  "contact-me",
-  "footer",
-] as const;
+/**
+ * Body sections in the order the reference reads top to bottom. The order is
+ * authored in `page-spec.json` (`order` on every section), so editing the spec
+ * updates the route and this expectation together instead of leaving a second
+ * hand-maintained list behind.
+ */
+const SECTION_ORDER = [...pageSpec.content.sections]
+  .sort((left, right) => left.order - right.order)
+  .map((section) => section.id);
 
 test.describe("page metadata", () => {
   test.beforeEach(async ({ page }) => {

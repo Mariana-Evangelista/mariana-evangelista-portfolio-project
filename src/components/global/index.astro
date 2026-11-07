@@ -8,24 +8,33 @@
  * to its named `footer` slot, keeping the page landmark free of site-wide
  * chrome.
  *
- * The sequence is declared as data and checked against `PageSection`, so adding
- * a section without a matching id in `page-spec.json` fails the build instead
- * of drifting from the reference.
+ * The sequence is authored in `page-spec.json`, where every section carries its
+ * reference reading order. `section-order.ts` reads and validates that order,
+ * and the registry below maps each id to its component, so adding a section
+ * without a matching spec entry fails the build instead of drifting from the
+ * reference.
  */
-import type { PageSection } from "../../types/global";
+import type { PageSection, PageSectionId } from "../../types/global";
 import AboutMe from "../about-me/index.astro";
 import ContactMe from "../contact-me/index.astro";
 import Hero from "../hero/index.astro";
 import Projects from "../projects/index.astro";
 import Services from "../services/index.astro";
+import { pageSectionOrder } from "./utils/section-order";
 
-const sections = [
-  { id: "hero", Component: Hero },
-  { id: "about-me", Component: AboutMe },
-  { id: "services", Component: Services },
-  { id: "projects", Component: Projects },
-  { id: "contact-me", Component: ContactMe },
-] as const satisfies readonly PageSection[];
+/** Component for each content section id declared by the spec. */
+const sectionComponents = {
+  hero: Hero,
+  "about-me": AboutMe,
+  services: Services,
+  projects: Projects,
+  "contact-me": ContactMe,
+} as const satisfies Record<PageSectionId, unknown>;
+
+const sections = pageSectionOrder.map((id) => ({
+  id,
+  Component: sectionComponents[id],
+})) satisfies readonly PageSection<unknown>[];
 ---
 
 {
