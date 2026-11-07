@@ -111,7 +111,7 @@
           "pt-BR": {
             "name": "Mariana Evangelista",
             "role": "Software Developer | UI/UX Designer",
-            "subtitle": "Soluções únicas que convertem com muita criatividade.",
+            "subtitle": "Projetos sob medida que te destacam da concorrência.",
             "supportText": "Transformo sua presença digital em resultados.",
             "cta": "Fale Comigo!",
             "seeMyWork": "Veja meu trabalho"
@@ -119,7 +119,7 @@
           "en": {
             "name": "Mariana Evangelista",
             "role": "Software Developer | UI/UX Designer",
-            "subtitle": "Building unique solutions that convert with creativity.",
+            "subtitle": "Custom projects that set you apart from competitors.",
             "supportText": "I will turn your digital presence into results.",
             "cta": "Let's Talk!",
             "seeMyWork": "See my work"
@@ -141,14 +141,14 @@
             "heading": "Sobre mim",
             "education": "Bacharel em Ciência da Computação (2026).",
             "hackathons": "2x campeã de Hackathon em projetos de impacto social nos temas Sustentabilidade e Saúde Mental.",
-            "experience": "Comecei em 2023 como estagiária e voluntária. Hoje, três anos depois, sou desenvolvedora e atuo de forma autônoma em projetos complexos, criando experiências que equilibram identidade visual e usabilidade.",
+            "experience": "Comecei com estágio e voluntariado e, em menos de um ano, já atuava profissionalmente como desenvolvedora. Hoje trabalho de forma autônoma em projetos complexos, criando experiências que equilibram identidade visual e usabilidade.",
             "stack": "Crio interfaces com intenção: composição, tipografia, cor e interação pensadas para cada marca. O design chama atenção, mas a navegação intuitiva, acessibilidade e desempenho convertem de verdade."
           },
           "en": {
             "heading": "About Me",
             "education": "B.S. in Computer Science (2026).",
             "hackathons": "2x Hackathon champion in social impact projects on Sustainability and Mental Health.",
-            "experience": "I started in 2023 as an intern and volunteer. Today, three years later, I am a developer and work independently on complex projects, creating experiences that balance visual identity and usability.",
+            "experience": "I started with an internship and volunteer work and, in less than a year, was working professionally as a developer. Today I work independently on complex projects, creating experiences that balance visual identity and usability.",
             "stack": "I create interfaces with intention: composition, typography, color, and interaction designed for each brand. The design draws attention, but intuitive navigation, accessibility, and performance truly convert."
           }
         }
@@ -171,7 +171,7 @@
             "item2Title": "Design e Redesenho",
             "item2Description": "Crio interfaces customizadas e intuitivas que se adaptam à sua marca. Seja criando uma nova experiência ou atualizando seu site atual, cada detalhe conecta design e usabilidade.",
             "item3Title": "Manutenção e otimização",
-            "item3Description": "Seu site está lento, desatualizado ou com problemas no mobile? Encontro e corrijo os problemas, otimizo desempenho e mantenho a segurança em dia, para seus visitantes terem a melhor experiência.",
+            "item3Description": "Seu site está lento, desatualizado ou com problemas no mobile? Encontro e corrijo cada falha, otimizando desempenho e mantendo a segurança em dia para seus visitantes terem a melhor experiência.",
             "item4Title": "Sistemas Personalizados",
             "item4Description": "Tiro sua ideia do papel e construo soluções que resolvem problemas reais. Do cadastro ao pagamento, crio uma experiência intuitiva com foco em segurança, performance e escalabilidade.",
             "numbers": ["1", "2", "3", "4"]
