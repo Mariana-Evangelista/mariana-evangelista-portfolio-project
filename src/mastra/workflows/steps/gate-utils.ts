@@ -186,16 +186,20 @@ export async function scanSeo(worktreePath: string, pageSpec: PageSpec): Promise
     });
   }
 
+  // An empty `alt` is the correct markup for a decorative image, so only a
+  // missing attribute is a violation. Informative images (logos, meaningful
+  // illustrations) still need a name, and the asset `alt` in `page-spec.json`
+  // supplies it.
   $("img").each((_, el) => {
     const alt = $(el).attr("alt");
     const src = $(el).attr("src") || "unknown";
 
-    if (alt === undefined || alt.trim() === "") {
+    if (alt === undefined) {
       violations.push({
         file: "dist/index.html",
         rule: "seo-img-alt-missing",
         line: 0,
-        snippet: `Image "${src}" is missing an alt attribute`,
+        snippet: `Image "${src}" has no alt attribute (use alt="" for decorative images)`,
       });
     }
   });

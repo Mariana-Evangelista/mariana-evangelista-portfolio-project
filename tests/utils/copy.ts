@@ -16,8 +16,14 @@ interface SpecSection {
   copy?: SectionCopy;
 }
 
+interface SpecAsset {
+  id: string;
+  alt?: string;
+}
+
 const sections = pageSpec.content
   .sections as unknown as readonly SpecSection[];
+const assets = pageSpec.assets as unknown as readonly SpecAsset[];
 
 export const sectionCopy = (sectionId: string): SectionCopy => {
   const section = sections.find((entry) => entry.id === sectionId);
@@ -28,6 +34,24 @@ export const sectionCopy = (sectionId: string): SectionCopy => {
 
   return section.copy;
 };
+
+/**
+ * Accessible name declared for an asset in `page-spec.json`.
+ *
+ * Tests that look a logo or illustration up by role read its name from here
+ * instead of repeating the string, so editing the spec updates the contract.
+ */
+export const assetAlt = (assetId: string): string => {
+  const asset = assets.find((entry) => entry.id === assetId);
+
+  if (!asset?.alt) {
+    throw new Error(`page-spec.json has no alt for asset "${assetId}".`);
+  }
+
+  return asset.alt;
+};
+
+export const logoAlt = assetAlt("header-footer-logo");
 
 export const heroCopy = sectionCopy("hero");
 export const headerCopy = sectionCopy("header");

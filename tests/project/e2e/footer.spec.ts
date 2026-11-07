@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { footerCopy } from "../../utils/copy";
+import { footerCopy, logoAlt } from "../../utils/copy";
 
 /**
  * Footer contract (task 9.1).
@@ -137,6 +137,7 @@ test.describe("footer", () => {
 
     expect(images).toHaveLength(1);
     expect(images[0]).toContain("logo");
+    await expect(footer.locator("img")).toHaveAttribute("alt", logoAlt);
 
     const socialColor = await footer
       .locator("[data-footer-social] a")
