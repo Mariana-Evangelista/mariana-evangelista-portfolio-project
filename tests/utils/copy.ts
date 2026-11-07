@@ -1,5 +1,8 @@
 import pageSpec from "../../page-spec.json" with { type: "json" };
 
+/** Short codes rendered inside the language switcher. */
+export { localeCodes } from "../../src/i18n/locale";
+
 /**
  * Copy expectations for the project e2e specs.
  *

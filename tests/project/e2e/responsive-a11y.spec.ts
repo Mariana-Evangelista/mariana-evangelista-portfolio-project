@@ -156,4 +156,25 @@ test.describe("responsive and accessibility pass", () => {
     expect(geometry.onTop).toBe(true);
     expect(geometry.top).toBeGreaterThanOrEqual(0);
   });
+
+  test("moves keyboard focus into main when the skip link is used", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "The focus order is viewport-independent and only needs to run once.",
+    );
+
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    await page.keyboard.press("Tab");
+    await expect(page.locator('a[href="#main"]')).toBeFocused();
+
+    // A fragment link only scrolls when the target is not focusable, which
+    // would leave the next Tab back at the top of the document. `main` is a
+    // tabindex="-1" target, so Enter has to move focus into the landmark.
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main")).toBeFocused();
+  });
 });

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { headerCopy } from "../../utils/copy";
+import { headerCopy, localeCodes } from "../../utils/copy";
 
 /**
  * Language switcher contract (task 2.2).
@@ -18,7 +18,7 @@ test.describe("language toggle", () => {
 
     await expect(toggle).toHaveAttribute(
       "aria-label",
-      `${headerCopy.en.languageLabel}: Switch to Portuguese`,
+      `${localeCodes.en} — ${headerCopy.en.languageLabel}: Switch to Portuguese`,
     );
 
     // A value stored on the window survives only if the page is not reloaded.
@@ -33,7 +33,7 @@ test.describe("language toggle", () => {
     await expect(toggle).toContainText("PT");
     await expect(toggle).toHaveAttribute(
       "aria-label",
-      `${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
+      `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
     );
 
     const localizedNodes = page.locator("[data-i18n-pt-br]");
