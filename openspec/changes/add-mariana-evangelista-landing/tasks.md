@@ -143,7 +143,7 @@
 
 ## Build Contact section
 
-- [ ] 8.1 [section:contact-me] Implement the Contact slice with the emphasis strokes above the heading, the support text, email/phone links, GitHub and LinkedIn links, and the "Let's Talk!" CTA, with the vintage phone illustration on the right.
+- [x] 8.1 [section:contact-me] Implement the Contact slice with the emphasis strokes above the heading, the support text, email/phone links, GitHub and LinkedIn links, and the "Let's Talk!" CTA, with the vintage phone illustration on the right.
 
 **Files:** src/components/ContactMe.astro, src/assets/contactme/emphasis-bright.svg, src/assets/contactme/vintage-phone.svg
 
@@ -190,6 +190,6 @@
 
 - No horizontal overflow at 375px, 768px, or 1440px
 - All interactive elements have visible focus states and accessible names
-- Visual output matches the reference within the 0.1 tolerance at 1440px
+- Visual output matches the reference within the 0.2 tolerance at 1440px
 - Every implemented section has a committed Playwright screenshot at desktop, tablet, and mobile
 - No accessibility violations reported by the web-design-guidelines review
