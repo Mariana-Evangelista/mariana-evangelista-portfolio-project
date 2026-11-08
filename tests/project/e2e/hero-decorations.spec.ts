@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { heroCopy } from "../../utils/copy";
 
@@ -47,9 +48,7 @@ const boxOf = async (locator: Locator) => {
 
 test.describe("hero decorations", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the greeting, the text sketches, and the torn-paper seam", async ({
     page,

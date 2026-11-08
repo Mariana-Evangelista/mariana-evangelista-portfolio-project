@@ -1,8 +1,17 @@
 import type { Page } from "@playwright/test";
 
+export async function waitForFonts(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]),
+  );
+}
+
 export async function waitForVisualStability(page: Page): Promise<void> {
 
-  await page.evaluate(() => document.fonts.ready);
+  await waitForFonts(page);
 
   await page.waitForFunction(() => {
     return Array.from(document.images)

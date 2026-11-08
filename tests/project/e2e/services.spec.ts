@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { servicesCopy } from "../../utils/copy";
 
@@ -83,9 +84,7 @@ const boxOf = async (locator: Locator) => {
 
 test.describe("services", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the heading and the four numbered services", async ({
     page,
@@ -174,7 +173,7 @@ test.describe("services", () => {
   }) => {
     for (const width of [640, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await gotoPage(page);
 
       const band = await boxOf(page.locator("#services .torn-paper--band"));
       const label = `${width}px`;
@@ -185,7 +184,7 @@ test.describe("services", () => {
     }
 
     await page.setViewportSize({ width: 1920, height: 900 });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await gotoPage(page);
 
     const band = await boxOf(page.locator("#services .torn-paper--band"));
     const list = await boxOf(page.locator("#services ul"));
@@ -207,9 +206,7 @@ test.describe("services", () => {
 
     for (const expected of expectations) {
       await page.setViewportSize({ width: expected.width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const entry = item(page, 1);
       const sizes = await entry.evaluate((element) => {
         const badge = element.querySelector("[data-service-number]")
@@ -243,9 +240,7 @@ test.describe("services", () => {
   }) => {
     for (const width of [375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const boxes = [];
 
       for (const position of positions) {
@@ -283,9 +278,7 @@ test.describe("services", () => {
   test("keeps every entry inside the torn-paper band", async ({ page }) => {
     for (const width of [640, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const band = await boxOf(page.locator("#services .torn-paper--band"));
 
       for (const position of positions) {
@@ -304,9 +297,7 @@ test.describe("services", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     await expect(
       page.locator('#services img[src*="realistic-paper"]'),
       "paper images should be gone",
@@ -371,7 +362,7 @@ test.describe("services", () => {
   });
 
   test("renders the section copy in the selected locale", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#services-title")).toHaveText(

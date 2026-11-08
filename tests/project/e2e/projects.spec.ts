@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import projectsData from "../../../src/static-data/projects.json" with {
   type: "json",
 };
@@ -29,9 +30,7 @@ const imageStem = (image: string): string =>
 
 test.describe("projects", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders one card per project from the data file", async ({ page }) => {
     await expect(
@@ -99,7 +98,7 @@ test.describe("projects", () => {
   });
 
   test("renders project content in the selected locale", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#projects-title")).toHaveText(
@@ -129,7 +128,7 @@ test.describe("projects", () => {
   }) => {
     for (const width of [375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await gotoPage(page);
 
       const list = page.locator("[data-projects-list]");
       const box = await list.boundingBox();

@@ -51,7 +51,6 @@ export const footerCopy = sectionCopy("footer");
 
 export interface NotFoundCopy {
   title: string;
-  heading: string;
   message: string;
   cta: string;
 }

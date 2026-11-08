@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 
 const viewports = [
   { width: 280, height: 800 },
@@ -26,9 +27,7 @@ test.describe("hero responsiveness", () => {
       await page.setViewportSize({ width, height });
 
       for (const locale of ["en", "pt-BR"]) {
-        await page.goto(locale === "en" ? "/" : "/pt-br/");
-        await page.evaluate(() => document.fonts.ready);
-        await expect(page.locator("html")).toHaveAttribute("lang", locale);
+        await gotoPage(page, locale === "en" ? "/" : "/pt-br/");        await expect(page.locator("html")).toHaveAttribute("lang", locale);
 
         const geometry = await page.evaluate(() => {
           const viewportWidth = window.innerWidth;
@@ -90,9 +89,7 @@ test.describe("hero responsiveness", () => {
 
     for (const width of [375, 639, 640, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const secondary = page.locator("#hero-cta + a");
       const arrow = secondary.locator("svg");
       const direction = await page

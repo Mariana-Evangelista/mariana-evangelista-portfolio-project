@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 
 const viewports = [
   { name: "mobile", width: 375, height: 812 },
@@ -17,9 +18,7 @@ test.describe("responsive and accessibility pass", () => {
 
     for (const { name, width, height } of viewports) {
       await page.setViewportSize({ width, height });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const metrics = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
@@ -46,9 +45,7 @@ test.describe("responsive and accessibility pass", () => {
 
     for (const { name, width, height } of viewports) {
       await page.setViewportSize({ width, height });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const unnamed = await page.evaluate(() => {
         const nameOf = (el: Element): string => {
           const aria = el.getAttribute("aria-label")?.trim();
@@ -114,9 +111,7 @@ test.describe("responsive and accessibility pass", () => {
       "The focus order is viewport-independent and only needs to run once.",
     );
 
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     await page.keyboard.press("Tab");
 
     const skip = page.locator('a[href="#main"]');
@@ -152,9 +147,7 @@ test.describe("responsive and accessibility pass", () => {
       "The focus order is viewport-independent and only needs to run once.",
     );
 
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     await page.keyboard.press("Tab");
     await expect(page.locator('a[href="#main"]')).toBeFocused();
 

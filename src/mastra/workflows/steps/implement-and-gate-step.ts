@@ -4,6 +4,12 @@ import { promisify } from "node:util";
 import { z } from "zod";
 import { visualTreeSchema } from "../../agents/visual-analyzer";
 import { createAstroBuilder } from "../../agents/astro-builder";
+import {
+  CLEAN_CODE_RULES,
+  COPY_I18N_RULES,
+  PRODUCTION_RULES,
+  STYLING_RULES,
+} from "../../agents/requirements";
 import { scanCode, scanSeo } from "./gate-utils";
 import type { PageSpec } from "../../../engine/schemas";
 
@@ -118,39 +124,27 @@ export const implementAndGateStep = createStep({
       - The main entry point MUST be 'index.astro'.
       - Sub-components (e.g., MobileMenu.astro, HeaderRow.astro) must be in the same folder and imported into index.astro.
     - Scripts: If the component needs client-side behavior, create 'src/components/${sectionId}/scripts/${sectionId}-behavior.ts' and import it in index.astro.
-    - Utils: Reusable utilities go in 'src/utils/'. Non-reusable utilities go in 'src/components/${sectionId}/utils/'.
+    - Utils: Shared utilities go in 'src/config', 'src/i18n', or 'src/components/ui'. Non-reusable utilities go in 'src/components/${sectionId}/utils/'.
     - Types: All TypeScript interfaces and types must go in 'src/types/${sectionId}/index.ts'.
     - Copy: Visible copy is never authored in components. Section copy modules live in 'src/i18n/sections/${sectionId}.ts' and read 'page-spec.json' through 'copyFromSpec' from 'src/i18n/page-spec.ts'.
-    - HTML/SEO: The <head>, metatags, and SEO configuration MUST be in 'src/pages/index.astro', importing the layout from 'src/layouts/'.
-    - Clean Code: Write readable, well-structured code following clean code principles.
+    - HTML/SEO: The <head>, metatags, and SEO configuration MUST be in the base layout under 'src/layouts/', importing the shared SEO component from 'src/components/seo/'.
 
-    === 📚 COPY & I18N (CRITICAL) ===
-    - page-spec.json is the ONLY source of visible copy. NEVER hardcode, duplicate, or re-type a user-facing string in components, layouts, section modules, or tests/project/.
-    - Section copy modules: 'src/i18n/sections/<sectionId>.ts'. Declare only the keys the section renders and read them with copyFromSpec("<sectionId>", keys).
-    - Shared i18n infrastructure stays at the root of 'src/i18n/': 'index.ts', 'locale.ts', 'store.ts', 'localized.ts', 'page-spec.ts'. Do NOT create per-locale files (en.ts, pt.ts) or another copy registry.
-    - If the filtered PageSpec does not contain a needed visible string, STOP and report the missing key in your final message. Do not invent copy.
-    - Tests in 'tests/project/' must derive expected copy from 'tests/utils/copy.ts' or page-spec.json; never repeat literal copy in assertions.
-    - Changing a text is a page-spec.json-only change. Production code and tests must pick it up automatically.
+${COPY_I18N_RULES}
 
-    === 📏 STYLING & LAYOUT RULES (CRITICAL) ===
-    - RELATIVE UNITS ONLY: NEVER use 'px'. Always use 'rem', 'em', '%', 'vw', 'vh', or Tailwind spacing classes (p-4, m-8, gap-2, etc.).
-    - TYPOGRAPHY: Use Tailwind's native text scale ('text-sm', 'text-base', 'text-lg', 'text-xl', etc.). NEVER use custom font-size.
-    - BREAKPOINTS: Use ONLY Tailwind's native breakpoints ('sm:', 'md:', 'lg:', 'xl:', '2xl:').
-    - MOBILE MENU: Must ONLY be visible on screens smaller than or equal to 'sm'. Use classes like 'sm:hidden' for the menu button and 'hidden sm:flex' for the desktop nav.
-    - HEADER/NAVBAR/TOPBAR SPECIFIC RULE:
-      - Do NOT use 'max-width' containers for the header.
-      - Apply only horizontal padding (e.g., 'px-4 sm:px-8').
-      - The layout MUST use Flexbox with 'justify-between' (e.g., 'flex items-center justify-between').
-    - FLEX vs GRID: Use 'flex' for 1D layouts (rows/columns like navbars, button groups). Use 'grid' ONLY for 2D layouts (galleries, card grids).
-    - IMAGES/ICONS: Use relative sizing (e.g., 'w-full', 'h-auto', 'w-6', 'h-6') instead of fixed pixel dimensions.
+${CLEAN_CODE_RULES}
+
+${PRODUCTION_RULES}
+
+${STYLING_RULES}
 
     === 🚫 PROHIBITIONS ===
     - NEVER use style blocks (style tags) or inline style attributes.
-    - NEVER hardcode 'px' values.
+    - Do not use 'px' unless technically necessary and justified; prefer canonical Tailwind utilities, then relative units.
     - Do NOT use 'grid' for simple row/column layouts.
     - Do NOT put types inside component files; use 'src/types/'.
     - If you create or update tests, place them ONLY in 'tests/project/'.
     - Do NOT touch files in 'tests/engine/'. Those are engine infrastructure tests.
+    - Do NOT change the UI to make a test pass. Fix the test or the implementation instead.
 
     === 🎯 ROOT ELEMENT ID ===
     - CRITICAL: The root element of this component MUST have id="${sectionId}" (only if sectionId is different from "global").

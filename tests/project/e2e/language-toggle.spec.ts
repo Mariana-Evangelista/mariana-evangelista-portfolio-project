@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 
 import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
 import { headerCopy, localeCodes } from "../../utils/copy";
@@ -7,7 +8,7 @@ test.describe("language toggle", () => {
   test("navigates to the pt-BR route and remembers the choice", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     const toggle = page.locator("#language-toggle");
 
@@ -33,13 +34,13 @@ test.describe("language toggle", () => {
   test("redirects the root route to pt-BR when the preference is saved", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
     await Promise.all([
       page.waitForURL("**/pt-br/"),
       page.locator("#language-toggle").click(),
     ]);
 
-    await page.goto("/");
+    await gotoPage(page);
 
     await expect(page).toHaveURL(/\/pt-br\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -49,7 +50,7 @@ test.describe("language toggle", () => {
   });
 
   test("returns to English from the pt-BR route", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
 
     await Promise.all([
       page.waitForURL((url) => url.pathname === "/"),

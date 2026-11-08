@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { PNG } from "pngjs";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { contactMeCopy } from "../../utils/copy";
@@ -11,7 +12,7 @@ const SECTION_ORDER = [...pageSpec.content.sections]
 
 test.describe("page metadata", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    await gotoPage(page);
   });
 
   test("title, description, canonical, keywords, and robots match the spec", async ({
@@ -68,7 +69,7 @@ test.describe("page metadata", () => {
 
 test.describe("page assembly", () => {
   test("sections render in the reference order", async ({ page }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     const sectionIds = await page
       .locator(SECTION_ORDER.map((id) => `#${id}`).join(", "))
@@ -80,7 +81,7 @@ test.describe("page assembly", () => {
   test("the outline has one h1 and never skips a heading level", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     const levels = await page
       .locator("h1, h2, h3, h4, h5, h6")
@@ -106,7 +107,7 @@ test.describe("localized metadata", () => {
   test("exposes canonical and hreflang alternates for the English route", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
@@ -130,7 +131,7 @@ test.describe("localized metadata", () => {
   test("exposes the pt-BR canonical and copy on the localized route", async ({
     page,
   }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
@@ -146,7 +147,7 @@ test.describe("localized metadata", () => {
   test("publishes an absolute Open Graph image with stable dimensions", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
@@ -164,7 +165,7 @@ test.describe("localized metadata", () => {
   test("publishes Person, WebSite, and ProfilePage structured data", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     const entries = await page
       .locator('script[type="application/ld+json"]')

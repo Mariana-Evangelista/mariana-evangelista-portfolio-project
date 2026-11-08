@@ -1,13 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { headerCopy, logoAlt } from "../../utils/copy";
 
 test.describe("header — mobile menu", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("opens a full-screen overlay below the visible header", async ({
     page,

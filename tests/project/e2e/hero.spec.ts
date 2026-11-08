@@ -1,11 +1,10 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { heroCopy } from "../../utils/copy";
 
 test.describe("hero", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the greeting, headline, role, and support copy", async ({
     page,
@@ -84,7 +83,7 @@ test.describe("hero", () => {
   test("renders every hero string in the selected locale", async ({ page }) => {
     const hero = page.locator("#hero");
 
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(

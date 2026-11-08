@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { headerCopy, localeCodes, logoAlt } from "../../utils/copy";
 
 test.describe("header — desktop", () => {
@@ -7,9 +8,7 @@ test.describe("header — desktop", () => {
       testInfo.project.name !== "desktop",
       "Desktop navigation is only rendered at the lg breakpoint.",
     );
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("anchors logo left, nav between, and actions right", async ({ page }) => {
     const header = page.locator("#header");
@@ -82,7 +81,7 @@ test.describe("header — desktop", () => {
   test("renders all header copy in the selected locale", async ({ page }) => {
     const nav = page.locator("#header nav").first();
 
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(nav.getByRole("link").nth(1)).toHaveText(
@@ -96,7 +95,7 @@ test.describe("header — desktop", () => {
       `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
     );
 
-    await page.goto("/");
+    await gotoPage(page);
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(nav.getByRole("link").nth(1)).toHaveText(
@@ -112,7 +111,7 @@ test.describe("header — mobile", () => {
   test("opens a full-screen menu below the header and closes on Escape", async ({
     page,
   }) => {
-    await page.goto("/");
+    await gotoPage(page);
 
     const menuButton = page.locator("#mobile-menu-button");
     const menu = page.locator("#mobile-menu");

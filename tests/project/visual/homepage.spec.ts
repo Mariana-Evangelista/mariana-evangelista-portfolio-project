@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { waitForVisualStability } from "../../utils/stability";
 
 test.describe.configure({ timeout: 120_000 });
 
 test("homepage — visual @visual", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
   await waitForVisualStability(page);
 
   await expect(page).toHaveScreenshot("homepage.png", {

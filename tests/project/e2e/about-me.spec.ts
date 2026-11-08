@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { aboutMeCopy, contactMeCopy } from "../../utils/copy";
 
@@ -45,9 +46,7 @@ const boxOf = async (locator: Locator) => {
 
 test.describe("about me", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the heading, the facts, and both illustrations", async ({
     page,
@@ -127,9 +126,7 @@ test.describe("about me", () => {
 
     for (const expected of cases) {
       await page.setViewportSize({ width: expected.width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const label = `${expected.width}px`;
       const columns = page.locator("#about-me > div > div");
       const photo = await boxOf(columns.first());
@@ -166,9 +163,7 @@ test.describe("about me", () => {
 
     for (const width of [320, 375, 639, 640, 767, 768, 1023, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       const label = `${width}px`;
       const photo = await boxOf(sketch(page, "about-photo"));
       const heading = await boxOf(page.locator("#about-me-title"));
@@ -213,7 +208,7 @@ test.describe("about me", () => {
   });
 
   test("renders the section copy in the selected locale", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#about-me-title")).toHaveText(
@@ -231,6 +226,10 @@ test.describe("about me", () => {
     page,
   }) => {
     const social = page.locator('#about-me [data-social-variant="about"]');
+
+    await expect(page.locator("#about-me p")).toHaveText(
+      aboutMeCopy.en.learnMore,
+    );
 
     await expect(social).toHaveAttribute(
       "aria-label",

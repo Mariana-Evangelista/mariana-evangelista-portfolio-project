@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { contactMeCopy } from "../../utils/copy";
 
@@ -45,9 +46,7 @@ const boxOf = async (locator: Locator) => {
 
 test.describe("contact me", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the heading, support text, and channels", async ({
     page,
@@ -158,9 +157,7 @@ test.describe("contact me", () => {
 
     for (const width of [375, 640]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-
+      await gotoPage(page);
       await expect(phone, `${width}px`).toBeHidden();
       await expect(
         page.locator("#contact-me address"),
@@ -169,14 +166,12 @@ test.describe("contact me", () => {
     }
 
     await page.setViewportSize({ width: 768, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     await expect(phone, "768px").toBeVisible();
   });
 
   test("renders the section copy in the selected locale", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#contact-me-title")).toHaveText(

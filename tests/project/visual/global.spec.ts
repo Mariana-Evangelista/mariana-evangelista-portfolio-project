@@ -1,12 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { waitForVisualStability } from "../../utils/stability";
 
 test.describe.configure({ timeout: 180_000 });
 
 test("global page — visual @visual", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-
+  await gotoPage(page);
   await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = "auto";
 

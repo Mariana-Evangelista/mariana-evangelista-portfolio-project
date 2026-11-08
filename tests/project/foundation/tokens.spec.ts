@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import fg from "fast-glob";
 import { readFileSync } from "node:fs";
 
@@ -19,7 +20,7 @@ const normalize = (value: string): string =>
 const remToPx = (value: string): string => `${Number.parseFloat(value) * 16}px`;
 
 test("brand palette tokens map to Tailwind utilities", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
 
   const result = await page.evaluate((colors) => {
     const probe = (className: string) => {
@@ -87,7 +88,7 @@ test("brand palette tokens map to Tailwind utilities", async ({ page }) => {
 });
 
 test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
 
   const result = await page.evaluate((steps) => {
     const root = getComputedStyle(document.documentElement);
@@ -126,7 +127,7 @@ test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
 });
 
 test("asset shadow and layout width tokens are exposed", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
 
   const result = await page.evaluate(() => {
     const read = (className: string, property: "boxShadow" | "maxWidth") => {
@@ -169,7 +170,7 @@ test("asset shadow and layout width tokens are exposed", async ({ page }) => {
 });
 
 test("all five brand typefaces are available", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
 
   const families = pageSpec.brand.fonts;
 

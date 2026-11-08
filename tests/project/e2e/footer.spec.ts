@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { footerCopy, logoAlt } from "../../utils/copy";
 
 const NAV_KEYS = ["home", "aboutMe", "services", "projects", "contactMe"] as const;
@@ -20,9 +21,7 @@ const boxOf = async (locator: Locator) => {
 
 test.describe("footer", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-  });
+    await gotoPage(page);  });
 
   test("renders the name, role, nav links, and CTA from the footer copy", async ({
     page,
@@ -68,9 +67,7 @@ test.describe("footer", () => {
     );
 
     await page.setViewportSize({ width: 640, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     const brand = await boxOf(page.locator("#footer [data-footer-brand]"));
     const cta = await boxOf(footerCta(page));
     const links = await boxOf(page.locator("#footer [data-footer-nav]"));
@@ -87,9 +84,7 @@ test.describe("footer", () => {
     );
 
     await page.setViewportSize({ width: 639, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     const stackedLinks = await boxOf(page.locator("#footer [data-footer-nav]"));
     const stackedCta = await boxOf(footerCta(page));
 
@@ -156,13 +151,13 @@ test.describe("footer", () => {
     await social.locator("a").first().focus();
     await expect(social.locator("a").first()).toBeFocused();
 
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(social).not.toHaveAttribute("aria-label", socialLabel ?? "");
   });
 
   test("renders the footer copy in the selected locale", async ({ page }) => {
-    await page.goto("/pt-br/");
+    await gotoPage(page, "/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     const brand = page.locator("#footer [data-footer-brand]");

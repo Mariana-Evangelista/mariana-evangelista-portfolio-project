@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { waitForVisualStability } from "../../utils/stability";
 import { prepareVisualPage } from "../../utils/visual";
 
 test.describe.configure({ timeout: 60_000 });
 
 test("about me — visual @visual", async ({ page }) => {
-  await page.goto("/");
+  await gotoPage(page);
   await prepareVisualPage(page);
 
   await page.locator("#about-me").scrollIntoViewIfNeeded();

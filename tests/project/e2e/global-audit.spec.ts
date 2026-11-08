@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { gotoPage } from "../../utils/navigation";
 import { waitForVisualStability } from "../../utils/stability";
 
 const viewports = [
@@ -18,7 +19,7 @@ test.describe("global verification pass", () => {
 
     for (const { name, width, height } of viewports) {
       await page.setViewportSize({ width, height });
-      await page.goto("/");
+      await gotoPage(page);
       await waitForVisualStability(page);
 
       const metrics = await page.evaluate(() => ({
@@ -67,9 +68,7 @@ test.describe("global verification pass", () => {
       "Contrast tokens do not change with the viewport.",
     );
 
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     const failures = await page.evaluate(() => {
       interface Color {
         red: number;
@@ -239,7 +238,7 @@ test.describe("global verification pass", () => {
     );
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await gotoPage(page);
 
     const scrollBehavior = await page.evaluate(
       () => getComputedStyle(document.documentElement).scrollBehavior,
@@ -256,9 +255,7 @@ test.describe("global verification pass", () => {
       "Focus order is viewport-independent and only needs to run once.",
     );
 
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
+    await gotoPage(page);
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
 
