@@ -62,7 +62,10 @@ export const createChangeStep = createStep({
   }),
   retries: 2,
   execute: async ({ inputData }) => {
-    const changeId = `add-${inputData.projectId}-landing`;
+    const siteType =
+      (inputData.pageSpec as { project?: { siteType?: string } })?.project
+        ?.siteType ?? "landing";
+    const changeId = `add-${inputData.projectId}-${siteType}`;
     const changeDir = join(process.cwd(), "openspec", "changes", changeId);
     const tasksPath = join(changeDir, "tasks.md");
     const archiveDir = join(process.cwd(), "openspec", "changes", "archive");
@@ -158,8 +161,11 @@ ${PLANNING_REQUIREMENTS}
     CORRECT FORMAT EXAMPLE:
     ## 1. Theme Foundation
     - [ ] 1.1 [section:global] Configure Tailwind theme and design tokens
-    ## 2. Header Section
-    - [ ] 2.1 [section:header] Implement Header component with MobileMenu and HeaderRow
+    ## 2. Home Page
+    - [ ] 2.1 [page:home] [section:hero] Implement Home Hero
+    - [ ] 2.2 [page:home] [section:services] Implement Home Services
+    ## 3. About Page
+    - [ ] 3.1 [page:about] [section:hero] Implement About Hero
 
     INCORRECT FORMAT (DO NOT DO THIS):
     ## 1.1 — - [ ] 1.1 Set up design tokens
@@ -191,7 +197,7 @@ ${PLANNING_REQUIREMENTS}
 
           `## ${t.title}`,
           "",
-          `- [ ] ${t.id} [section:${t.sectionId || "global"}] ${t.description}`,
+          `- [ ] ${t.id} ${t.pageId ? `[page:${t.pageId}] ` : ""}[section:${t.sectionId || "global"}] ${t.description}`,
           "",
           `**Files:** ${t.files.join(", ")}`,
           "",

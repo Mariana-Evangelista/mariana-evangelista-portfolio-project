@@ -105,6 +105,8 @@ acceptance_gates:
       - "Assets exist and SHA-256 hashes verified"
       - "Libraries and skills resolved"
       - "Viewports and routes defined"
+      - "content.sections for landing pages or content.pages for institutional sites"
+      - "Every content.pages path listed in acceptance.routes, with a '/' page"
       - "Minimum SEO completed"
       - "No paths outside the workspace allowed"
 
@@ -195,6 +197,40 @@ acceptance_gates:
 
 production:
 
+  content_model:
+    landing:
+      site_type: "landing"
+      source: "content.sections"
+    institutional:
+      site_type: "institutional"
+      source: "content.pages"
+      page_fields: ["id", "path", "name", "type", "sections", "seo"]
+      rules:
+        - "Unique page id and path"
+        - "Every page path listed in acceptance.routes"
+        - "At least one page with path '/'"
+        - "One task per page section, tagged [page:<pageId>] [section:<sectionId>]"
+        - "Every acceptance.routes path covered by a Playwright e2e test"
+    copy_modules: "Page-scoped copy modules live under src/i18n/sections/<pageId>/<sectionId>.ts for multi-page sites."
+
+  integrations:
+    sanity:
+      enabled_when: "integrations.sanity is present in the PageSpec"
+      dependency: "@sanity/client must be listed in libraries.allowed"
+      env:
+        - "SANITY_PROJECT_ID"
+        - "SANITY_DATASET"
+        - "SANITY_API_VERSION"
+        - "SANITY_READ_TOKEN"
+        - "SANITY_WRITE_TOKEN"
+        - "SANITY_STUDIO_URL"
+        - "SANITY_PREVIEW_SECRET"
+      rules:
+        - "When absent, no Sanity dependency, import, environment variable, schema, or query may be added."
+        - "Install @sanity/client in the worktree when integrations.sanity is present."
+        - "Fetch content server-side; never expose tokens to the client."
+        - "Environment values override PageSpec projectId/dataset per deployment."
+
   i18n:
     routes:
       en: "/"
@@ -211,6 +247,7 @@ production:
   seo:
     canonical: "Absolute URL, trailing slash, from the PageSpec policy."
     hreflang: ["en", "pt-BR", "x-default"]
+    multi_page: "Page-level seo in content.pages[].seo overrides the site-level seo."
     open_graph:
       image: "/og.png"
       dimensions: "1200x630"

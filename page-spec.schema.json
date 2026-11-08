@@ -20,6 +20,14 @@
         "baseUrl": {
           "type": "string",
           "format": "uri"
+        },
+        "siteType": {
+          "default": "landing",
+          "type": "string",
+          "enum": [
+            "landing",
+            "institutional"
+          ]
         }
       },
       "required": [
@@ -142,7 +150,7 @@
       "type": "object",
       "properties": {
         "sections": {
-          "minItems": 1,
+          "default": [],
           "type": "array",
           "items": {
             "type": "object",
@@ -214,11 +222,144 @@
               "copy"
             ]
           }
+        },
+        "pages": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^\\/"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "default": "institutional",
+                "type": "string",
+                "enum": [
+                  "landing",
+                  "institutional",
+                  "content"
+                ]
+              },
+              "sections": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "order": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "copy": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    },
+                    "responsive": {
+                      "default": {},
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    },
+                    "boundingBox": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "y": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "order",
+                    "copy"
+                  ]
+                }
+              },
+              "seo": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "canonical": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "robots": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "path",
+              "name",
+              "sections"
+            ]
+          }
         }
-      },
-      "required": [
-        "sections"
-      ]
+      }
     },
     "behaviors": {
       "default": [],
@@ -462,6 +603,49 @@
       "required": [
         "copy"
       ]
+    },
+    "integrations": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "sanity": {
+          "type": "object",
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dataset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "apiVersion": {
+              "default": "2026-01-01",
+              "type": "string",
+              "minLength": 1
+            },
+            "studioUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "readTokenEnv": {
+              "default": "SANITY_READ_TOKEN",
+              "type": "string",
+              "minLength": 1
+            },
+            "writeTokenEnv": {
+              "default": "SANITY_WRITE_TOKEN",
+              "type": "string",
+              "minLength": 1
+            },
+            "previewSecretEnv": {
+              "default": "SANITY_PREVIEW_SECRET",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
     },
     "acceptance": {
       "type": "object",

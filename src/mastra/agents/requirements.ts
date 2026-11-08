@@ -1,7 +1,10 @@
 export const PLANNING_REQUIREMENTS = `
 === 🚀 PRODUCTION & QUALITY PLANNING ===
+- Multi-page sites: when project.siteType is "institutional", content.pages defines each page with id, path, name, sections, and optional seo. Plan one task per page section and tag it as [page:<pageId>] [section:<sectionId>]. Keep acceptance.routes in sync with every page path.
+- Landing pages: when project.siteType is "landing" (or omitted), keep content.sections and plan tasks with [section:<sectionId>].
+- Sanity: integrate only when integrations.sanity is present in the PageSpec. If it is absent, do not plan Sanity dependencies, imports, environment variables, schemas, or queries. When present, add "@sanity/client" to libraries.allowed, install it in the worktree, and plan server-side fetching with environment variables.
 - Plan production work explicitly when the PageSpec requires it: locale routes and server negotiation, canonical/hreflang, Open Graph/Twitter, JSON-LD, sitemap/robots, localized 404, manifest/icons, security headers/CSP, and cache policy.
-- page-spec.json is the source of truth for copy, SEO, assets, routes, and 404 content. Never plan copy or SEO literals outside the spec.
+- page-spec.json is the source of truth for copy, SEO, assets, routes, pages, integrations, and 404 content. Never plan copy or SEO literals outside the spec.
 - Every task must preserve modularization, separation of concerns, and readability. Extract shared behavior instead of duplicating it.
 - Styling priority: canonical Tailwind utilities and theme tokens first; relative units (rem, em, %, vw, vh, clamp) second; px only when technically necessary and justified.
 - Tests must derive expected copy from page-spec.json and must never change the UI to satisfy an assertion.`;
@@ -10,6 +13,7 @@ export const COPY_I18N_RULES = `
 === 📚 COPY & I18N (CRITICAL) ===
 - page-spec.json is the ONLY source of visible copy. NEVER hardcode, duplicate, or re-type a user-facing string in components, layouts, section modules, or tests/project/.
 - Section copy modules: 'src/i18n/sections/<sectionId>.ts'. Declare only the keys the section renders and read them with copyFromSpec("<sectionId>", keys).
+- Multi-page sites: scope copy modules per page, e.g. 'src/i18n/sections/<pageId>/<sectionId>.ts', so identical section IDs on different pages never collide.
 - Shared i18n infrastructure stays at the root of 'src/i18n/': 'index.ts', 'locale.ts', 'routing.ts', 'preference.ts', 'localized.ts', 'page-spec.ts'. Do NOT create per-locale files (en.ts, pt.ts) or another copy registry.
 - Locales are URL-based: '/' is English and '/pt-br/' is Portuguese. The server resolves the request locale before rendering (cookie > Accept-Language > default). The cookie only stores the user's explicit preference. Do not reintroduce client-side copy swapping.
 - If the filtered PageSpec does not contain a needed visible string, STOP and report the missing key in your final message. Do not invent copy.
@@ -18,13 +22,17 @@ export const COPY_I18N_RULES = `
 
 export const PRODUCTION_RULES = `
 === 🚀 PRODUCTION REQUIREMENTS ===
+- Content model: landing pages use content.sections; institutional sites use project.siteType = "institutional" plus content.pages, and every page path must be present in acceptance.routes.
+- Sanity: only when integrations.sanity is present. Add "@sanity/client" to libraries.allowed, install it in the worktree, read credentials from environment variables, and never hardcode tokens. When absent, no Sanity dependency, import, env var, schema, or query may be added.
+- Sanity configuration: use SANITY_PROJECT_ID, SANITY_DATASET, and SANITY_API_VERSION with the PageSpec values as fallback; read SANITY_READ_TOKEN/SANITY_WRITE_TOKEN only from the environment.
 - Routing/i18n: keep '/' (en) and '/pt-br/' (pt-BR), '/pt-br' -> '/pt-br/' redirect, middleware locale resolution, Content-Language, and Vary behavior.
-- SEO: title, description, canonical (trailing slash), hreflang (en, pt-BR, x-default), Open Graph/Twitter image (1200x630), and JSON-LD (Person, WebSite, ProfilePage) must stay consistent with page-spec.json.
-- Crawlers: sitemap must include every indexable locale URL with reciprocal alternates; robots.txt must point to the sitemap.
+- SEO: title, description, canonical (trailing slash), hreflang (en, pt-BR, x-default), Open Graph/Twitter image (1200x630), and JSON-LD (Person, WebSite, ProfilePage) must stay consistent with page-spec.json. For multi-page sites, prefer page-level seo from content.pages[].seo and fall back to the site-level seo.
+- Crawlers: sitemap must include every indexable locale URL and every page path with reciprocal alternates; robots.txt must point to the sitemap.
 - 404: localized, noindex,follow, no canonical and no hreflang.
 - Assets: keep favicon.ico, favicon.svg, apple-touch-icon, 192/512 icons, site.webmanifest, and the 1200x630 Open Graph image. Regenerate them with the package scripts when branding changes.
 - Security: preserve HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and X-Frame-Options. CSP is generated by Astro security.csp with hashes; never add 'unsafe-inline' to script-src.
 - Cache: HTML no-cache, hashed assets immutable, fonts cached for one week.
+- Tests: cover every acceptance.routes path with Playwright; for institutional sites, do not rely on the home page only.
 - Deployment: DNS, host, HTTPS, and the www redirect are manual. Do not hardcode host-specific assumptions; if the output becomes static, move redirects and headers to the host configuration.`;
 
 export const CLEAN_CODE_RULES = `

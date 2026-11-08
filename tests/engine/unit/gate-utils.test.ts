@@ -64,4 +64,32 @@ describe("scanSeo image alt rule", () => {
 
     await expect(scanSeo(worktree, spec)).resolves.toEqual([]);
   });
+
+  it("checks every page declared in content.pages", async () => {
+    await mkdir(join(worktree, "dist", "about"), { recursive: true });
+    await render('<img src="/logo.svg" alt="">');
+    await writeFile(
+      join(worktree, "dist", "about", "index.html"),
+      page('<img src="/logo.svg" alt="">'),
+    );
+
+    const multiPageSpec = {
+      seo: { title: "Test page", description: "Test description" },
+      content: {
+        sections: [],
+        pages: [
+          {
+            path: "/",
+            seo: { title: "Test page", description: "Test description" },
+          },
+          {
+            path: "/about/",
+            seo: { title: "Test page", description: "Test description" },
+          },
+        ],
+      },
+    } as unknown as PageSpec;
+
+    await expect(scanSeo(worktree, multiPageSpec)).resolves.toEqual([]);
+  });
 });

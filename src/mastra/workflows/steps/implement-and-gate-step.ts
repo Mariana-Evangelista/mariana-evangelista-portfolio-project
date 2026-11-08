@@ -25,6 +25,7 @@ export const implementAndGateStep = createStep({
     taskId: z.string(),
     taskTitle: z.string(),
     taskDescription: z.string(),
+    pageId: z.string().optional(),
     sectionId: z.string(),
     worktreePath: z.string(),
     branch: z.string(),
@@ -41,6 +42,7 @@ export const implementAndGateStep = createStep({
     taskId: z.string(),
     taskTitle: z.string(),
     taskDescription: z.string(),
+    pageId: z.string().optional(),
     sectionId: z.string(),
     worktreePath: z.string(),
     branch: z.string(),
@@ -59,29 +61,73 @@ export const implementAndGateStep = createStep({
       ? `\n\n⚠️ WARNING: Your previous attempt failed. Fix the following issues:\n${inputData.gateError}`
       : "";
 
-    const { taskId, taskDescription, sectionId } = inputData;
+    const { taskId, taskDescription, pageId, sectionId } = inputData;
     const pageSpec = inputData.pageSpec as PageSpec;
     const visualTree = inputData.visualTree;
+
+    const targetPage = pageId
+      ? (pageSpec.content.pages ?? []).find((page) => page.id === pageId)
+      : undefined;
+
+    if (pageId && !targetPage) {
+      throw new Error(`Page "${pageId}" was not found in content.pages.`);
+    }
+
+    const targetSections = targetPage
+      ? targetPage.sections
+      : (pageSpec.content.sections ?? []);
+
+    const componentDir = pageId
+      ? `src/components/${pageId}/${sectionId}`
+      : `src/components/${sectionId}`;
+    const copyModule = pageId
+      ? `src/i18n/sections/${pageId}/${sectionId}.ts`
+      : `src/i18n/sections/${sectionId}.ts`;
+    const typeModule = pageId
+      ? `src/types/${pageId}/${sectionId}.ts`
+      : `src/types/${sectionId}/index.ts`;
+    const visualSectionId = pageId ? `${pageId}.${sectionId}` : sectionId;
 
     let filteredPageSpec: PageSpec;
     let filteredVisualTree: typeof visualTree;
 
-    if (inputData.sectionId && inputData.sectionId !== "global") {
-      filteredPageSpec = {
-        ...pageSpec,
-        content: {
-          ...pageSpec.content,
-          sections: pageSpec.content.sections.filter(
-            (s) => s.id === inputData.sectionId
-          )
-        }
-      };
+    if (sectionId && sectionId !== "global") {
+      const filteredSections = targetSections.filter(
+        (section) => section.id === sectionId
+      );
+
+      filteredPageSpec = targetPage
+        ? {
+            ...pageSpec,
+            content: {
+              ...pageSpec.content,
+              sections: [],
+              pages: [{ ...targetPage, sections: filteredSections }]
+            }
+          }
+        : {
+            ...pageSpec,
+            content: {
+              ...pageSpec.content,
+              sections: filteredSections
+            }
+          };
 
       filteredVisualTree = {
         ...visualTree,
         sections: visualTree.sections.filter(
-          (s) => s.id === inputData.sectionId
+          (section) =>
+            section.id === visualSectionId || section.id === sectionId
         )
+      };
+    } else if (targetPage) {
+      filteredPageSpec = {
+        ...pageSpec,
+        content: { ...pageSpec.content, sections: [], pages: [targetPage] }
+      };
+      filteredVisualTree = {
+        ...visualTree,
+        sections: []
       };
     } else {
       filteredPageSpec = {
@@ -99,12 +145,15 @@ export const implementAndGateStep = createStep({
     CRITICAL: Use file system tools to create/modify files on disk.
 
     TASK ID: ${taskId}
+    TARGET PAGE: ${pageId ?? "single-page"}
+    TARGET PAGE PATH: ${targetPage?.path ?? "/"}
     TARGET SECTION: ${sectionId}
     TASK DESCRIPTION: ${taskDescription}
 
-    You are strictly forbidden from implementing any other section.
-    If TARGET SECTION is "global", only create global configurations (like CSS variables, Tailwind config, or base layout).
-    If TARGET SECTION is a specific ID, only implement the component for that section.
+    You are strictly forbidden from implementing any other page or section.
+    If TARGET PAGE is "single-page", this is a landing page with content.sections.
+    If TARGET PAGE is set, this is an institutional page from content.pages; implement only that page's target section.
+    If TARGET SECTION is "global", only create global configurations (like CSS variables, Tailwind config, base layout, metadata, or shared navigation).
 
     PageSpec (filtered to your task):
     ${JSON.stringify(filteredPageSpec, null, 2)}
@@ -120,13 +169,13 @@ export const implementAndGateStep = createStep({
     4. "git-commit": To format your commit message at the end.
 
     === 📐 ARCHITECTURE & FILE STRUCTURE ===
-    - Componentization: Create a folder for this section in 'src/components/${sectionId}/'.
+    - Componentization: Create a folder for this section in '${componentDir}/'.
       - The main entry point MUST be 'index.astro'.
       - Sub-components (e.g., MobileMenu.astro, HeaderRow.astro) must be in the same folder and imported into index.astro.
-    - Scripts: If the component needs client-side behavior, create 'src/components/${sectionId}/scripts/${sectionId}-behavior.ts' and import it in index.astro.
-    - Utils: Shared utilities go in 'src/config', 'src/i18n', or 'src/components/ui'. Non-reusable utilities go in 'src/components/${sectionId}/utils/'.
-    - Types: All TypeScript interfaces and types must go in 'src/types/${sectionId}/index.ts'.
-    - Copy: Visible copy is never authored in components. Section copy modules live in 'src/i18n/sections/${sectionId}.ts' and read 'page-spec.json' through 'copyFromSpec' from 'src/i18n/page-spec.ts'.
+    - Scripts: If the component needs client-side behavior, create '${componentDir}/scripts/${sectionId}-behavior.ts' and import it in index.astro.
+    - Utils: Shared utilities go in 'src/config', 'src/i18n', or 'src/components/ui'. Non-reusable utilities go in '${componentDir}/utils/'.
+    - Types: All TypeScript interfaces and types must go in '${typeModule}'.
+    - Copy: Visible copy is never authored in components. Section copy modules live in '${copyModule}' and read 'page-spec.json' through 'copyFromSpec' from 'src/i18n/page-spec.ts'. For multi-page sites, scope copy modules per page so identical section IDs do not collide.
     - HTML/SEO: The <head>, metatags, and SEO configuration MUST be in the base layout under 'src/layouts/', importing the shared SEO component from 'src/components/seo/'.
 
 ${COPY_I18N_RULES}

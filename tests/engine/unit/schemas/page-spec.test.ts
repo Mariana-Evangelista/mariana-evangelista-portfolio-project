@@ -9,6 +9,35 @@ describe("PageSpecSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts institutional pages and integrations", () => {
+    const result = PageSpecSchema.safeParse({
+      ...validFixture,
+      project: { ...validFixture.project, siteType: "institutional" },
+      content: {
+        sections: [],
+        pages: [
+          {
+            id: "home",
+            path: "/",
+            name: "Home",
+            type: "institutional",
+            sections: validFixture.content.sections,
+          },
+        ],
+      },
+      acceptance: { ...validFixture.acceptance, routes: ["/"] },
+      libraries: {
+        ...validFixture.libraries,
+        allowed: [...validFixture.libraries.allowed, "@sanity/client"],
+      },
+      integrations: {
+        sanity: { projectId: "project", dataset: "production" },
+      },
+    });
+
+    expect(result.success).toBe(true);
+  });
+
   it("rejects missing project.id", () => {
     const result = PageSpecSchema.safeParse(missingId);
     expect(result.success).toBe(false);

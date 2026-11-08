@@ -23,6 +23,8 @@ export const openPrStep = createStep({
     body: z.string(),
     pageSpec: z.any(),
     gateError: z.string().optional(),
+    pageId: z.string().optional(),
+    sectionId: z.string().optional(),
     changeId: z.string(),
     taskId: z.string(),
   }),

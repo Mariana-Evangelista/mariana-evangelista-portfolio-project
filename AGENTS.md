@@ -41,6 +41,16 @@
 - Tests in `tests/project/` derive expected copy from `tests/utils/copy.ts` or `page-spec.json`, never from literal strings.
 - If a needed string is missing from the spec, report it instead of inventing copy. Changing a text is a `page-spec.json`-only edit.
 
+## Multi-page and integrations
+
+- Landing pages use `content.sections`. Institutional sites set `project.siteType` to `"institutional"` and define `content.pages`.
+- Each page has a unique `id`, a `path`, a `name`, its own `sections`, and optional page-level `seo`. Every page path must appear in `acceptance.routes`, and the set must include a page with path `/`.
+- Multi-page tasks are tagged `[page:<pageId>] [section:<sectionId>]`. Page-scoped components and copy modules live under the page id (for example `src/components/about/hero/` and `src/i18n/sections/about/hero.ts`).
+- Sanity is opt-in: integration is allowed only when `integrations.sanity` is present in the PageSpec. Without it, do not add Sanity dependencies, imports, environment variables, schemas, or queries.
+- With Sanity enabled, add `@sanity/client` to `libraries.allowed`, install it in the worktree, fetch content server-side, and read credentials from environment variables only. Never commit tokens or expose them to the client.
+- Sections without `boundingBox` are skipped by the visual gate. The behavior gate runs the e2e suite so every route can be covered.
+- Every path listed in `acceptance.routes` must have a Playwright e2e test; institutional sites cannot rely on the home route only.
+
 ## Task planning
 
 - Group tasks by vertical slice (hero, social proof, FAQ, form), not by layer.

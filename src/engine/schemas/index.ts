@@ -1,6 +1,8 @@
 export * from "./project";
 export * from "./visual-reference";
 export * from "./brand";
+export * from "./section";
+export * from "./page";
 export * from "./content";
 export * from "./behaviors";
 export * from "./assets";
@@ -8,5 +10,6 @@ export * from "./libraries";
 export * from "./skills";
 export * from "./seo";
 export * from "./not-found";
+export * from "./integrations";
 export * from "./acceptance";
 export * from "./page-spec";

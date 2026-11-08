@@ -21,6 +21,7 @@ export const analyzeVisualStep = createStep({
     taskId: z.string(),
     taskTitle: z.string(),
     taskDescription: z.string(),
+    pageId: z.string().optional(),
     sectionId: z.string(),
     worktreePath: z.string(),
     branch: z.string(),
@@ -34,6 +35,7 @@ export const analyzeVisualStep = createStep({
     taskId: z.string(),
     taskTitle: z.string(),
     taskDescription: z.string(),
+    pageId: z.string().optional(),
     sectionId: z.string(),
     worktreePath: z.string(),
     branch: z.string(),
@@ -44,10 +46,23 @@ export const analyzeVisualStep = createStep({
   execute: async ({ inputData }) => {
     const pageSpec = inputData.pageSpec as PageSpec
 
-    const userSections = pageSpec.content.sections.map((s) => s.id);
+    const targetPage = inputData.pageId
+      ? (pageSpec.content.pages ?? []).find((page) => page.id === inputData.pageId)
+      : undefined;
+
+    const userSections = [
+      ...new Set([
+        ...pageSpec.content.sections.map((section) => section.id),
+        ...(pageSpec.content.pages ?? []).flatMap((page) =>
+          page.sections.map((section) => `${page.id}.${section.id}`),
+        ),
+      ]),
+    ];
 
     const PROMPT_TEXT = `
     You are a visual analyst. Analyze the attached landing page screenshot using vision tool.
+
+    Target page: ${inputData.pageId ?? "single-page"} (${targetPage?.path ?? "/"}).
 
     CRITICAL: The user has defined these exact section IDs: ${JSON.stringify(userSections)}.
     You MUST use these exact IDs in your "sections" array. Map what you see to these IDs.
