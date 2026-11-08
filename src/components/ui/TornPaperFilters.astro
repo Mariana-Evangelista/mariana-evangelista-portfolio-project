@@ -13,87 +13,87 @@ const thinBroad = { freq: "0.012 0.04", seed: 31 };
 const edges = [
 
   {
-    id: "rasgado-fibra",
+    id: "torn-paper-fiber",
     region: band,
     broad: { ...bandBroad, scale: 11 },
     fuzz: { freq: "0.35 0.5", seed: 312, scale: 2.6 },
   },
   {
-    id: "rasgado-papel",
+    id: "torn-paper-surface",
     region: band,
     broad: { ...bandBroad, scale: 10 },
     fuzz: { freq: "0.4 0.55", seed: 327, scale: 1.6 },
   },
 
   {
-    id: "rasgado-fibra-fina",
+    id: "torn-paper-fiber-thin",
     region: thin,
     broad: { ...thinBroad, scale: 6 },
     fuzz: { freq: "0.35 0.5", seed: 331, scale: 1.8 },
   },
   {
-    id: "rasgado-papel-fina",
+    id: "torn-paper-surface-thin",
     region: thin,
     broad: { ...thinBroad, scale: 5.5 },
     fuzz: { freq: "0.4 0.55", seed: 344, scale: 1.2 },
   },
 
   {
-    id: "rasgado-rodape-fibra",
+    id: "torn-paper-footer-fiber",
     region: footer,
     broad: { freq: "0.0013 0.009", seed: 61, scale: 54 },
     fuzz: { freq: "0.14 0.22", seed: 407, scale: 1.6 },
   },
   {
-    id: "rasgado-rodape-papel",
+    id: "torn-paper-footer-surface",
     region: footer,
     broad: { freq: "0.0013 0.009", seed: 61, scale: 50 },
     fuzz: { freq: "0.16 0.24", seed: 419, scale: 1.2 },
   },
 
   {
-    id: "rasgado-rodape-compacto-fibra",
+    id: "torn-paper-footer-compact-fiber",
     region: footer,
     broad: { freq: "0.0035 0.016", seed: 71, scale: 26 },
     fuzz: { freq: "0.14 0.22", seed: 461, scale: 2 },
   },
   {
-    id: "rasgado-rodape-compacto-papel",
+    id: "torn-paper-footer-compact-surface",
     region: footer,
     broad: { freq: "0.0035 0.016", seed: 71, scale: 17 },
     fuzz: { freq: "0.16 0.24", seed: 473, scale: 1.4 },
   },
 
   {
-    id: "rasgado-rodape-xs-fibra",
+    id: "torn-paper-footer-xs-fiber",
     region: footer,
     broad: { freq: "0.014 0.04", seed: 101, scale: 8 },
     fuzz: { freq: "0.35 0.5", seed: 501, scale: 2.4 },
   },
   {
-    id: "rasgado-rodape-xs-papel",
+    id: "torn-paper-footer-xs-surface",
     region: footer,
     broad: { freq: "0.014 0.04", seed: 101, scale: 7 },
     fuzz: { freq: "0.4 0.55", seed: 513, scale: 1.5 },
   },
 
   ...[
-    { freq: "0.014 0.04", seed: 101, fibraFuzz: 201, papelFuzz: 213 },
-    { freq: "0.012 0.036", seed: 127, fibraFuzz: 227, papelFuzz: 239 },
-    { freq: "0.016 0.044", seed: 151, fibraFuzz: 251, papelFuzz: 263 },
-    { freq: "0.013 0.038", seed: 179, fibraFuzz: 279, papelFuzz: 291 },
-  ].flatMap(({ freq, seed, fibraFuzz, papelFuzz }, index) => [
+    { freq: "0.014 0.04", seed: 101, fiberFuzz: 201, surfaceFuzz: 213 },
+    { freq: "0.012 0.036", seed: 127, fiberFuzz: 227, surfaceFuzz: 239 },
+    { freq: "0.016 0.044", seed: 151, fiberFuzz: 251, surfaceFuzz: 263 },
+    { freq: "0.013 0.038", seed: 179, fiberFuzz: 279, surfaceFuzz: 291 },
+  ].flatMap(({ freq, seed, fiberFuzz, surfaceFuzz }, index) => [
     {
-      id: `rasgado-fibra-${index + 1}`,
+      id: `torn-paper-fiber-${index + 1}`,
       region: card,
       broad: { freq, seed, scale: 7.5 },
-      fuzz: { freq: "0.35 0.5", seed: fibraFuzz, scale: 2.4 },
+      fuzz: { freq: "0.35 0.5", seed: fiberFuzz, scale: 2.4 },
     },
     {
-      id: `rasgado-papel-${index + 1}`,
+      id: `torn-paper-surface-${index + 1}`,
       region: card,
       broad: { freq, seed, scale: 7 },
-      fuzz: { freq: "0.4 0.55", seed: papelFuzz, scale: 1.5 },
+      fuzz: { freq: "0.4 0.55", seed: surfaceFuzz, scale: 1.5 },
     },
   ]),
 ];
@@ -122,38 +122,38 @@ const edges = [
             baseFrequency={broad.freq}
             numOctaves="5"
             seed={broad.seed}
-            result="ruidoBruto"
+            result="noiseRaw"
           />
           <feColorMatrix
-            in="ruidoBruto"
+            in="noiseRaw"
             type="matrix"
             values={boost}
-            result="ruido"
+            result="noise"
           />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="ruido"
+            in2="noise"
             scale={broad.scale}
             xChannelSelector="R"
             yChannelSelector="G"
-            result="ondulado"
+            result="wavy"
           />
           <feTurbulence
             type="fractalNoise"
             baseFrequency={fuzz.freq}
             numOctaves="4"
             seed={fuzz.seed}
-            result="fiapoBruto"
+            result="frayedRaw"
           />
           <feColorMatrix
-            in="fiapoBruto"
+            in="frayedRaw"
             type="matrix"
             values={boost}
-            result="fiapo"
+            result="frayed"
           />
           <feDisplacementMap
-            in="ondulado"
-            in2="fiapo"
+            in="wavy"
+            in2="frayed"
             scale={fuzz.scale}
             xChannelSelector="R"
             yChannelSelector="G"
@@ -163,7 +163,7 @@ const edges = [
     }
 
     <filter
-      id="rasgado-ruido"
+      id="torn-paper-noise"
       x="-10%"
       y="-25%"
       width="120%"
@@ -175,10 +175,10 @@ const edges = [
         baseFrequency="0.65"
         numOctaves="3"
         seed="97"
-        result="grao"></feTurbulence>
-      <feColorMatrix in="grao" type="saturate" values="0" result="graoCinza"
+        result="grain"></feTurbulence>
+      <feColorMatrix in="grain" type="saturate" values="0" result="grainGray"
       ></feColorMatrix>
-      <feComponentTransfer in="graoCinza" result="graoFino">
+      <feComponentTransfer in="grainGray" result="grainFine">
         <feFuncA type="linear" slope="0.09" intercept="0"></feFuncA>
       </feComponentTransfer>
 
@@ -187,23 +187,23 @@ const edges = [
         baseFrequency="0.012 0.02"
         numOctaves="3"
         seed="5"
-        result="mancha"></feTurbulence>
-      <feColorMatrix in="mancha" type="saturate" values="0" result="manchaCinza"
+        result="mottle"></feTurbulence>
+      <feColorMatrix in="mottle" type="saturate" values="0" result="mottleGray"
       ></feColorMatrix>
-      <feComponentTransfer in="manchaCinza" result="manchaSuave">
+      <feComponentTransfer in="mottleGray" result="mottleSoft">
         <feFuncA type="linear" slope="0.1" intercept="0"></feFuncA>
       </feComponentTransfer>
 
-      <feMerge result="textura">
-        <feMergeNode in="graoFino"></feMergeNode>
-        <feMergeNode in="manchaSuave"></feMergeNode>
+      <feMerge result="texture">
+        <feMergeNode in="grainFine"></feMergeNode>
+        <feMergeNode in="mottleSoft"></feMergeNode>
       </feMerge>
       <feComposite
-        in="textura"
+        in="texture"
         in2="SourceGraphic"
         operator="in"
-        result="texturaRecortada"></feComposite>
-      <feBlend in="SourceGraphic" in2="texturaRecortada" mode="multiply"
+        result="textureClipped"></feComposite>
+      <feBlend in="SourceGraphic" in2="textureClipped" mode="multiply"
       ></feBlend>
     </filter>
   </defs>

@@ -70,9 +70,9 @@ test.describe("projects decorations", () => {
 
     await expect(seam).toHaveCount(1);
     await expect(seam).toHaveAttribute("aria-hidden", "true");
-    await expect(seam).toHaveClass(/rasgado--separador/);
+    await expect(seam).toHaveClass(/torn-paper--divider/);
 
-    const paper = seam.locator(":scope > .rasgado__fundo");
+    const paper = seam.locator(":scope > .torn-paper__background");
     await expect(paper).toHaveCount(1);
   });
 

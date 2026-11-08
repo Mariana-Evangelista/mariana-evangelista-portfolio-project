@@ -83,22 +83,22 @@
 }
 
 :root {
-  --papel-cor: var(--color-paper-surface);
-  --papel-borda: var(--color-paper-fiber);
-  --papel-texto: var(--color-paper-text);
+  --paper-color: var(--color-paper-surface);
+  --paper-edge: var(--color-paper-fiber);
+  --paper-text: var(--color-paper-text);
 }
 
 @layer components {
-  .rasgado {
+  .torn-paper {
     position: relative;
     isolation: isolate;
-    color: var(--papel-texto);
-    --rasgado-fibra: url(#rasgado-fibra);
-    --rasgado-papel: url(#rasgado-papel);
-    --rasgado-recuo: clamp(0.14rem, 0.35vw, 0.28rem);
+    color: var(--paper-text);
+    --torn-paper-fiber: url(#torn-paper-fiber);
+    --torn-paper-surface: url(#torn-paper-surface);
+    --torn-paper-inset: clamp(0.14rem, 0.35vw, 0.28rem);
   }
 
-  .rasgado__fundo {
+  .torn-paper__background {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -109,140 +109,140 @@
     );
   }
 
-  .rasgado__fundo::before,
-  .rasgado__fundo::after {
+  .torn-paper__background::before,
+  .torn-paper__background::after {
     content: "";
     position: absolute;
     pointer-events: none;
   }
 
-  .rasgado__fundo::before {
+  .torn-paper__background::before {
     inset: 0;
-    background-color: var(--papel-borda);
-    filter: var(--rasgado-fibra);
+    background-color: var(--paper-edge);
+    filter: var(--torn-paper-fiber);
   }
 
-  .rasgado__fundo::after {
-    inset: var(--rasgado-recuo);
-    background-color: var(--papel-cor);
+  .torn-paper__background::after {
+    inset: var(--torn-paper-inset);
+    background-color: var(--paper-color);
 
-    filter: var(--rasgado-papel) url(#rasgado-ruido);
+    filter: var(--torn-paper-surface) url(#torn-paper-noise);
   }
 
-  .rasgado--faixa {
+  .torn-paper--band {
     overflow-x: clip;
     padding-block: clamp(4rem, 4vw, 4rem);
     margin-inline: auto;
   }
 
-  .rasgado--separador {
+  .torn-paper--divider {
     height: clamp(2.5rem, 4vw, 5rem);
     overflow-x: clip;
-    background-color: var(--rasgado-seguinte, transparent);
-    --rasgado-fibra: url(#rasgado-fibra-fina);
+    background-color: var(--torn-paper-next, transparent);
+    --torn-paper-fiber: url(#torn-paper-fiber-thin);
   }
 
-  .rasgado--separador .rasgado__fundo::before {
+  .torn-paper--divider .torn-paper__background::before {
     inset: 50% -2rem 36% -2rem;
-    background-color: var(--papel-borda);
-    filter: var(--rasgado-fibra);
+    background-color: var(--paper-edge);
+    filter: var(--torn-paper-fiber);
   }
 
-  .rasgado--separador .rasgado__fundo::after {
+  .torn-paper--divider .torn-paper__background::after {
     display: none;
   }
 
-  .rasgado--rodape {
-    --rasgado-fibra: url(#rasgado-rodape-fibra);
-    --rasgado-papel: url(#rasgado-rodape-papel);
-    --rasgado-recuo: 0.55rem;
-    --rasgado-rodape-topo: 1.5rem;
+  .torn-paper--footer {
+    --torn-paper-fiber: url(#torn-paper-footer-fiber);
+    --torn-paper-surface: url(#torn-paper-footer-surface);
+    --torn-paper-inset: 0.55rem;
+    --torn-paper-footer-top: 1.5rem;
     overflow: clip;
   }
 
-  .rasgado--rodape > .rasgado__fundo::before {
-    inset: var(--rasgado-rodape-topo) -2rem -2rem;
+  .torn-paper--footer > .torn-paper__background::before {
+    inset: var(--torn-paper-footer-top) -2rem -2rem;
   }
 
-  .rasgado--rodape > .rasgado__fundo::after {
-    inset: calc(var(--rasgado-rodape-topo) + var(--rasgado-recuo)) -2rem -2rem;
+  .torn-paper--footer > .torn-paper__background::after {
+    inset: calc(var(--torn-paper-footer-top) + var(--torn-paper-inset)) -2rem -2rem;
   }
 
   @media (max-width: 39.999rem) {
-    .rasgado--rodape {
-      --rasgado-fibra: url(#rasgado-rodape-xs-fibra);
-      --rasgado-papel: url(#rasgado-rodape-xs-papel);
-      --rasgado-recuo: 0.3rem;
+    .torn-paper--footer {
+      --torn-paper-fiber: url(#torn-paper-footer-xs-fiber);
+      --torn-paper-surface: url(#torn-paper-footer-xs-surface);
+      --torn-paper-inset: 0.3rem;
     }
   }
 
   @media (min-width: 40rem) and (max-width: 47.999rem) {
-    .rasgado--rodape {
-      --rasgado-fibra: url(#rasgado-rodape-compacto-fibra);
-      --rasgado-papel: url(#rasgado-rodape-compacto-papel);
-      --rasgado-recuo: 0.45rem;
+    .torn-paper--footer {
+      --torn-paper-fiber: url(#torn-paper-footer-compact-fiber);
+      --torn-paper-surface: url(#torn-paper-footer-compact-surface);
+      --torn-paper-inset: 0.45rem;
     }
   }
 
   @media (min-width: 48rem) {
-    .rasgado--rodape {
-      --rasgado-rodape-topo: 2.5rem;
+    .torn-paper--footer {
+      --torn-paper-footer-top: 2.5rem;
     }
   }
 
   @media (min-width: 64rem) {
-    .rasgado--rodape {
-      --rasgado-rodape-topo: 4.25rem;
+    .torn-paper--footer {
+      --torn-paper-footer-top: 4.25rem;
     }
   }
 
-  .rasgado--card {
-    --rasgado-fibra: url(#rasgado-fibra-1);
-    --rasgado-papel: url(#rasgado-papel-1);
-    --rasgado-rotacao: -0.6deg;
+  .torn-paper--card {
+    --torn-paper-fiber: url(#torn-paper-fiber-1);
+    --torn-paper-surface: url(#torn-paper-surface-1);
+    --torn-paper-rotation: -0.6deg;
     width: min(calc(100% - 2rem), 520px);
     margin-inline: auto;
     padding: clamp(3rem, 3vw, 2rem);
-    transform: rotate(var(--rasgado-rotacao));
+    transform: rotate(var(--torn-paper-rotation));
   }
 
-  .rasgado--card:nth-child(4n + 2) {
-    --rasgado-fibra: url(#rasgado-fibra-2);
-    --rasgado-papel: url(#rasgado-papel-2);
-    --rasgado-rotacao: 0.5deg;
+  .torn-paper--card:nth-child(4n + 2) {
+    --torn-paper-fiber: url(#torn-paper-fiber-2);
+    --torn-paper-surface: url(#torn-paper-surface-2);
+    --torn-paper-rotation: 0.5deg;
   }
 
-  .rasgado--card:nth-child(4n + 3) {
-    --rasgado-fibra: url(#rasgado-fibra-3);
-    --rasgado-papel: url(#rasgado-papel-3);
-    --rasgado-rotacao: -0.4deg;
+  .torn-paper--card:nth-child(4n + 3) {
+    --torn-paper-fiber: url(#torn-paper-fiber-3);
+    --torn-paper-surface: url(#torn-paper-surface-3);
+    --torn-paper-rotation: -0.4deg;
   }
 
-  .rasgado--card:nth-child(4n + 4) {
-    --rasgado-fibra: url(#rasgado-fibra-4);
-    --rasgado-papel: url(#rasgado-papel-4);
-    --rasgado-rotacao: 0.6deg;
+  .torn-paper--card:nth-child(4n + 4) {
+    --torn-paper-fiber: url(#torn-paper-fiber-4);
+    --torn-paper-surface: url(#torn-paper-surface-4);
+    --torn-paper-rotation: 0.6deg;
   }
 
   @media (max-width: 39.999rem) {
-    .rasgado--faixa {
+    .torn-paper--band {
       padding-block: 0;
     }
 
-    .rasgado--faixa > .rasgado__fundo {
+    .torn-paper--band > .torn-paper__background {
       display: none;
     }
   }
 
   @media (min-width: 40rem) {
-    .rasgado--card {
+    .torn-paper--card {
       width: auto;
       margin-inline: 0;
       padding: 0;
       transform: none;
     }
 
-    .rasgado--card .rasgado__fundo {
+    .torn-paper--card .torn-paper__background {
       display: none;
     }
   }

@@ -116,10 +116,10 @@ test.describe("services", () => {
   test("renders the CSS torn-paper band and the sketched arrow", async ({
     page,
   }) => {
-    const band = page.locator("#services .rasgado--faixa");
+    const band = page.locator("#services .torn-paper--band");
     await expect(band, "the paper band should render once").toHaveCount(1);
 
-    const paper = band.locator(":scope > .rasgado__fundo");
+    const paper = band.locator(":scope > .torn-paper__background");
     await expect(paper).toHaveCount(1);
 
     const width = page.viewportSize()?.width ?? 0;
@@ -177,7 +177,7 @@ test.describe("services", () => {
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
 
-      const band = await boxOf(page.locator("#services .rasgado--faixa"));
+      const band = await boxOf(page.locator("#services .torn-paper--band"));
       const label = `${width}px`;
 
       expect(band.x, label).toBeCloseTo(24, 0);
@@ -189,7 +189,7 @@ test.describe("services", () => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
 
-    const band = await boxOf(page.locator("#services .rasgado--faixa"));
+    const band = await boxOf(page.locator("#services .torn-paper--band"));
     const list = await boxOf(page.locator("#services ul"));
 
     expect(band.width).toBeCloseTo(1536, 0);
@@ -288,7 +288,7 @@ test.describe("services", () => {
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
 
-      const band = await boxOf(page.locator("#services .rasgado--faixa"));
+      const band = await boxOf(page.locator("#services .torn-paper--band"));
 
       for (const position of positions) {
         const entry = await boxOf(item(page, position));
@@ -324,16 +324,16 @@ test.describe("services", () => {
     for (const position of positions) {
       const card = item(page, position);
 
-      await expect(card).toHaveClass(/rasgado--card/);
+      await expect(card).toHaveClass(/torn-paper--card/);
       await expect(
-        card.locator(":scope > .rasgado__fundo"),
+        card.locator(":scope > .torn-paper__background"),
         `service ${position} should print its own paper`,
       ).toBeVisible();
 
       const styles = await card.evaluate((element) => {
         const computed = window.getComputedStyle(element);
         const paper = element.querySelector(
-          ":scope > .rasgado__fundo",
+          ":scope > .torn-paper__background",
         ) as HTMLElement;
         const fiber = window.getComputedStyle(paper, "::before");
         const sheet = window.getComputedStyle(paper, "::after");

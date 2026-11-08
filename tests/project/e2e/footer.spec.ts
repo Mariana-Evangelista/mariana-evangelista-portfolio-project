@@ -103,16 +103,16 @@ test.describe("footer", () => {
   }) => {
     const footer = page.locator("#footer");
 
-    await expect(footer).toHaveClass(/rasgado--rodape/);
-    await expect(footer.locator(".rasgado__fundo")).toHaveCount(1);
+    await expect(footer).toHaveClass(/torn-paper--footer/);
+    await expect(footer.locator(".torn-paper__background")).toHaveCount(1);
 
-    const paper = await footer.locator(".rasgado__fundo").evaluate((layer) => {
+    const paper = await footer.locator(".torn-paper__background").evaluate((layer) => {
       const style = getComputedStyle(layer, "::before");
 
       return { filter: style.filter, top: style.top };
     });
 
-    expect(paper.filter).toContain("rasgado-");
+    expect(paper.filter).toContain("torn-paper-");
     expect(Number.parseFloat(paper.top)).toBeGreaterThan(0);
 
     const images = await footer.locator("img").evaluateAll((nodes) =>

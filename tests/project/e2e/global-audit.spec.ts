@@ -158,7 +158,7 @@ test.describe("global verification pass", () => {
 
         while (node) {
 
-          if (node.classList.contains("rasgado")) {
+          if (node.classList.contains("torn-paper")) {
             return blend(paper, accumulated);
           }
 

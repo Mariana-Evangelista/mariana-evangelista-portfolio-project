@@ -79,9 +79,9 @@ test.describe("hero decorations", () => {
     const seam = page.locator("#hero [data-section-divider]");
     await expect(seam).toHaveCount(1);
     await expect(seam).toHaveAttribute("aria-hidden", "true");
-    await expect(seam).toHaveClass(/rasgado--separador/);
+    await expect(seam).toHaveClass(/torn-paper--divider/);
 
-    const seamPaper = seam.locator(":scope > .rasgado__fundo");
+    const seamPaper = seam.locator(":scope > .torn-paper__background");
     await expect(seamPaper).toHaveCount(1);
 
     const surface = await seamPaper.evaluate((element) => {
