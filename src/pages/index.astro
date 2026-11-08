@@ -14,27 +14,29 @@ import PageSections from "../components/global/index.astro";
 import SkipLink from "../components/ui/SkipLink.astro";
 import Footer from "../components/footer/index.astro";
 import Default from "../layouts/Default.astro";
-import { site } from "../config/site";
-import pageSpec from "../../page-spec.json";
+import { defaultLocale } from "../i18n/locale";
 
 /**
- * Page-level metadata, wired explicitly from `page-spec.json` so the route
- * states what the document advertises instead of inheriting it implicitly.
+ * The middleware resolves the locale from the saved choice and the browser
+ * language before this route renders, so `<html lang>` and every section paint
+ * in the visitor's language on the first byte.
  */
-const { seo } = pageSpec;
+const locale = Astro.locals.locale ?? defaultLocale;
 
-/** Self-hosted latin subsets in /public/fonts; preloaded to avoid a swap flash. */
+/**
+ * Only the faces used by the first paint are preloaded. The handwritten face
+ * belongs to the service numbers below the fold and Roboto Mono is not used
+ * by the page at all, so preloading them would compete with the hero.
+ */
 const fontPreloads = [
   "josefin-sans.woff2",
   "bbh-bartle-400.woff2",
-  "delicious-handrawn-400.woff2",
   "roboto.woff2",
-  "roboto-mono.woff2",
 ];
 ---
 
 <!doctype html>
-<html lang={site.language} class="scroll-pt-7">
+<html lang={locale} data-locale={locale} class="scroll-pt-7">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,13 +54,7 @@ const fontPreloads = [
       ))
     }
 
-    <SeoHead
-      title={seo.title}
-      description={seo.description}
-      canonical={seo.canonical}
-      keywords={seo.keywords}
-      robots={seo.robots}
-    />
+    <SeoHead locale={locale} />
   </head>
   <body
     id="global"

@@ -84,7 +84,8 @@
             "projects": "Projetos",
             "contactMe": "Contato",
             "languageLabel": "Idioma",
-            "cta": "Fale Comigo!"
+            "cta": "Fale Comigo!",
+            "skipLink": "Ir para o conteúdo"
           },
           "en": {
             "home": "Home",
@@ -93,7 +94,8 @@
             "projects": "Projects",
             "contactMe": "Contact Me",
             "languageLabel": "Language",
-            "cta": "Let's Talk!"
+            "cta": "Let's Talk!",
+            "skipLink": "Skip to content"
           }
         }
       },
@@ -367,84 +369,84 @@
     },
     {
       "id": "hero-thought-bubble",
-      "path": "src/assets/hero/thought-bubble.svg",
+      "path": "src/assets/hero/thought-bubble.webp",
       "type": "image",
       "usage": "A sketch-style Illustration of a thought bubble with the text 'Hello World! I'm'",
       "alt": "A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
     },
     {
       "id": "hero-lamp-illustration",
-      "path": "src/assets/hero/lamp.svg",
+      "path": "src/assets/hero/lamp.webp",
       "type": "image",
       "usage": "A sketch-style illustration of a light bulb, to be aligned to the right of the text 'I'll help you bring your ideas to life.'",
       "alt": "A sketch-style illustration of a light bulb"
     },
     {
       "id": "hero-text-underline",
-      "path": "src/assets/shared/underline.svg",
+      "path": "src/assets/shared/underline.webp",
       "type": "image",
       "usage": "A sketch-style illustration of an underline, designed to be positioned beneath the text 'I'll help you bring your ideas to life.'",
       "alt": "A sketch-style illustration of an underline"
     },
     {
       "id": "hero-coffee-illustration",
-      "path": "src/assets/hero/coffee.svg",
+      "path": "src/assets/hero/coffee.webp",
       "type": "image",
       "usage": "A sketch-style illustration of a coffee cup, which should be aligned to the left of the 'Let's Talk!' CTA button.",
       "alt": "A sketch-style illustration of a coffee cup"
     },
     {
       "id": "about-photo",
-      "path": "src/assets/aboutme/polaroids-section.svg",
+      "path": "src/assets/aboutme/polaroids-section.webp",
       "type": "image",
       "usage": "A sketch-style illustration featuring Polaroids—including a photo of me—designed to be placed on the left side of the 'About Me' section.",
-      "alt": "A sketch-style illustration using Polaroids and a photo of me."
+      "alt": "A sketch-style illustration of my Polaroid stack."
     },
     {
       "id": "about-arrow-illustration",
-      "path": "src/assets/aboutme/left-arrow.svg",
+      "path": "src/assets/aboutme/left-arrow.webp",
       "type": "image",
       "usage": "A sketch-style illustration of an arrow pointing to the left, intended to be positioned to the top-left of the 'About Me' title.",
       "alt": "A sketch-style illustration of an arrow pointing to the left."
     },
     {
       "id": "services-arrow-illustration",
-      "path": "src/assets/services/right-arrow.svg",
+      "path": "src/assets/services/right-arrow.webp",
       "type": "image",
       "usage": "Sketch-style illustration of an arrow pointing to the right, to be positioned to the right of the 'Services' heading",
       "alt": "A sketch-style illustration of an arrow pointing to the right."
     },
     {
       "id": "projects-left-mockup-illustration",
-      "path": "src/assets/projects/mockup-frame-left.svg",
+      "path": "src/assets/projects/mockup-frame-left.png",
       "type": "image",
       "usage": "Illustration of a mobile mockup in a sketch style, to be placed in the left corner of the Projects section",
       "alt": "A sketch-style illustration of a mobile mockup"
     },
     {
       "id": "projects-left-assets-illustration",
-      "path": "src/assets/projects/assets-frame-right.svg",
+      "path": "src/assets/projects/assets-frame-right.webp",
       "type": "image",
       "usage": "Sketch-style illustrations of icons and buttons for a mockup, to be placed in the right-hand corner of the Projects section.",
       "alt": "Sketch-style illustrations of icons and buttons for a mockup"
     },
     {
       "id": "projects-title-underline",
-      "path": "src/assets/shared/underline.svg",
+      "path": "src/assets/shared/underline.webp",
       "type": "image",
       "usage": "A sketch-style illustration of an underline, designed to be positioned beneath the title 'Projects'",
       "alt": "A sketch-style illustration of an underline"
     },
     {
       "id": "contact-emphasis",
-      "path": "src/assets/contactme/emphasis-bright.svg",
+      "path": "src/assets/contactme/emphasis-bright.webp",
       "type": "image",
       "usage": "A sketch-style illustration consisting of two strokes, intended to add emphasis to text, should be positioned to the top left of the title 'Contact Me'.",
       "alt": "A sketch-style illustration consisting of two strokes, intended to add emphasis to text"
     },
     {
       "id": "contact-phone-illustration",
-      "path": "src/assets/contactme/vintage-phone.svg",
+      "path": "src/assets/contactme/vintage-phone.webp",
       "type": "image",
       "usage": "A sketch-style illustration of a vintage telephone ringing; it should be positioned to the right of the contact information.",
       "alt": "A sketch-style illustration of a vintage telephone ringing"
@@ -511,6 +513,28 @@
       "TypeScript",
       "Portfolio"
     ],
+    "translations": {
+      "pt-BR": {
+        "title": "Mariana Evangelista - Desenvolvedora de Software | Designer UI/UX",
+        "description": "Desenvolvedora de software e designer criando sites e landing pages para marcas, com design original, UX intuitiva, performance e SEO técnico. Explore meus projetos e entre em contato.",
+        "keywords": [
+          "Desenvolvedora de Software",
+          "Desenvolvedora Frontend",
+          "Desenvolvedora Full-Stack",
+          "Desenvolvedora Web Freelance",
+          "Desenvolvedora Web",
+          "Designer UI/UX",
+          "Desenvolvimento Web",
+          "Design de Sites",
+          "Desenvolvimento de Landing Pages",
+          "Desenvolvimento de Sites Personalizados",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Portfólio"
+        ]
+      }
+    },
     "robots": "index,follow"
   },
   "acceptance": {

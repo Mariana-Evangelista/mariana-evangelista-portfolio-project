@@ -12,11 +12,12 @@
  * `page-spec.json`. The underline is decorative and takes its accessible name
  * from the PageSpec asset list.
  */
-import underline from "../../assets/shared/underline.svg";
+import underline from "../../assets/shared/underline.webp";
 import ProjectsSketch from "./ProjectsSketch.astro";
 import { assetAltFromSpec, localizedText, projectsCopy } from "../../i18n";
 
-const heading = localizedText(projectsCopy, "heading");
+const locale = Astro.locals.locale;
+const heading = localizedText(projectsCopy, "heading", locale);
 const underlineAlt = assetAltFromSpec("projects-title-underline");
 ---
 
@@ -33,5 +34,6 @@ const underlineAlt = assetAltFromSpec("projects-title-underline");
     name="underline"
     alt={underlineAlt}
     width="mx-auto mt-1 block w-[14rem] sm:w-[18rem] lg:w-[22.5rem]"
+    sizes="(min-width: 1024px) 360px, (min-width: 640px) 288px, 224px"
   />
 </div>

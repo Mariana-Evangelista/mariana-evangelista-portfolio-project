@@ -26,7 +26,7 @@ import { buildProjectEntries } from "./utils/entries";
 import projectsData from "../../static-data/projects.json";
 import SectionDivider from "../ui/SectionDivider.astro";
 
-const projects = buildProjectEntries(projectsData);
+const projects = buildProjectEntries(projectsData, Astro.locals.locale);
 ---
 
 <div id="projects" class="relative overflow-x-clip bg-surface-canvas">

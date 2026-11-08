@@ -25,7 +25,7 @@
  * The vertical rhythm steps down with the type so the section never opens with
  * a wall of navy on a phone.
  */
-import polaroids from "../../assets/aboutme/polaroids-section.svg";
+import polaroids from "../../assets/aboutme/polaroids-section.webp";
 import AboutDetails from "./AboutDetails.astro";
 import AboutPortrait from "./AboutPortrait.astro";
 import AboutSummary from "./AboutSummary.astro";
@@ -51,7 +51,11 @@ const portraitAlt = assetAltFromSpec("about-photo") ?? "";
     <div
       class="order-2 mx-auto w-full max-w-44 shrink-0 sm:max-w-52 lg:order-1 lg:mx-0 lg:w-[44%] lg:max-w-none xl:w-66"
     >
-      <AboutPortrait src={polaroids} alt={portraitAlt} />
+      <AboutPortrait
+        src={polaroids}
+        alt={portraitAlt}
+        sizes="(min-width: 1280px) 528px, (min-width: 1024px) 44vw, (min-width: 640px) 416px, 296px"
+      />
     </div>
 
     <div class="contents w-full lg:order-2 lg:block lg:w-[52%] xl:w-76">

@@ -15,11 +15,12 @@
  * strokes are decorative and take their accessible name from the PageSpec
  * asset list.
  */
-import emphasis from "../../assets/contactme/emphasis-bright.svg";
+import emphasis from "../../assets/contactme/emphasis-bright.webp";
 import ContactSketch from "./ContactSketch.astro";
 import { assetAltFromSpec, contactCopy, localizedText } from "../../i18n";
 
-const heading = localizedText(contactCopy, "heading");
+const locale = Astro.locals.locale;
+const heading = localizedText(contactCopy, "heading", locale);
 const emphasisAlt = assetAltFromSpec("contact-emphasis") ?? "";
 ---
 
@@ -29,6 +30,7 @@ const emphasisAlt = assetAltFromSpec("contact-emphasis") ?? "";
     name="emphasis"
     alt={emphasisAlt}
     width="absolute -left-2 hidden sm:block -top-10 w-10 sm:-left-8 sm:-top-9 md:w-10 lg:-left-8 lg:-top-10 lg:w-10 xl:-top-12 xl:w-12 xl:-left-10"
+    sizes="(min-width: 1280px) 96px, 80px"
   />
 
   <h2

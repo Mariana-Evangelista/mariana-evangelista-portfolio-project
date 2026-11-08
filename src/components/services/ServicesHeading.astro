@@ -18,10 +18,11 @@
  * `aria-labelledby`; the arrow alt text comes from the PageSpec asset list.
  */
 import { Image } from "astro:assets";
-import arrow from "../../assets/services/right-arrow.svg";
+import arrow from "../../assets/services/right-arrow.webp";
 import { assetAltFromSpec, localizedText, servicesCopy } from "../../i18n";
 
-const heading = localizedText(servicesCopy, "heading");
+const locale = Astro.locals.locale;
+const heading = localizedText(servicesCopy, "heading", locale);
 const arrowAlt = assetAltFromSpec("services-arrow-illustration") ?? "";
 ---
 
@@ -37,7 +38,10 @@ const arrowAlt = assetAltFromSpec("services-arrow-illustration") ?? "";
     src={arrow}
     alt={arrowAlt}
     class="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 select-none w-14 lg:w-26"
-    loading="eager"
+    layout="constrained"
+    width={208}
+    sizes="(min-width: 1024px) 208px, 112px"
+    loading="lazy"
     decoding="async"
   />
 </div>

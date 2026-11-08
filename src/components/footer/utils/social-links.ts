@@ -22,6 +22,7 @@ import {
 
 import type { ContactChannelId } from "../../../types/contact-me";
 import type { FooterSocialLink } from "../../../types/footer";
+import type { Locale } from "../../../types/i18n";
 import { localizedAria } from "../../../i18n";
 import { buildContactChannels } from "../../contact-me/utils/channels";
 
@@ -45,8 +46,8 @@ export const footerSocialIcon = (id: ContactChannelId): IconType =>
   SOCIAL_ICONS[id];
 
 /** Resolves the footer social links from the contact-me channels. */
-export const buildFooterSocialLinks = (): FooterSocialLink[] => {
-  const channels = buildContactChannels();
+export const buildFooterSocialLinks = (locale: Locale): FooterSocialLink[] => {
+  const channels = buildContactChannels(locale);
 
   return SOCIAL_ORDER.flatMap((id) => {
     const channel = channels.find((entry) => entry.id === id);
@@ -61,6 +62,7 @@ export const buildFooterSocialLinks = (): FooterSocialLink[] => {
         label: localizedAria(
           channel.label.attrs["data-i18n-en"],
           channel.label.attrs["data-i18n-pt-br"],
+          locale,
         ),
       },
     ];

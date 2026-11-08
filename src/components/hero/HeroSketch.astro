@@ -30,6 +30,7 @@ const {
   class: className,
   loading = "eager",
   fetchpriority,
+  sizes,
 }: HeroSketchProps = Astro.props as HeroSketchProps;
 
 /** No alt text means the PageSpec treats the sketch as decorative. */
@@ -38,6 +39,19 @@ const decorative = alt === undefined;
 const classes = ["pointer-events-none h-auto select-none", width, className]
   .filter(Boolean)
   .join(" ");
+
+/**
+ * The source is rendered at twice the largest display width. Declaring the
+ * layout lets Astro emit a srcset; the caller supplies the width per
+ * breakpoint so a 1x screen does not download the 2x file.
+ */
+const responsive = sizes
+  ? {
+      layout: "constrained" as const,
+      width: Math.round(src.width / 2),
+      sizes,
+    }
+  : {};
 ---
 
 <Image
@@ -49,4 +63,5 @@ const classes = ["pointer-events-none h-auto select-none", width, className]
   loading={loading}
   fetchpriority={fetchpriority}
   decoding="async"
+  {...responsive}
 />

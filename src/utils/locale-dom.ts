@@ -46,6 +46,11 @@ const ATTRIBUTE_BINDINGS = [
     prefix: "data-i18n-placeholder",
     attribute: "placeholder",
   },
+  {
+    selector: "[data-i18n-content-en]",
+    prefix: "data-i18n-content",
+    attribute: "content",
+  },
 ] as const;
 
 /**

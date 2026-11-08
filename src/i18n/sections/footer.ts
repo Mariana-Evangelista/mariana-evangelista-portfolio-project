@@ -8,8 +8,7 @@
  */
 
 import type { FooterCopy, FooterNavItem } from "../../types/footer";
-import type { LocaleCopy } from "../../types/i18n";
-import { alternateLocale, defaultLocale } from "../locale";
+import type { Locale, LocaleCopy } from "../../types/i18n";
 import { localizedText } from "../localized";
 import { copyFromSpec } from "../page-spec";
 
@@ -55,14 +54,9 @@ export const footerNav: readonly FooterNavItem[] = [
   { key: "contactMe", href: "#contact-me" },
 ];
 
-/** Footer copy in the locale rendered by the server. */
-export const footerText = footerCopy[defaultLocale];
-
-/** Footer copy in the locale the switcher moves to. */
-export const footerTextAlt = footerCopy[alternateLocale];
-
-/** Nav entries resolved to href + localized text, ready to render. */
-export const footerLinks = footerNav.map((item) => ({
-  href: item.href,
-  ...localizedText(footerCopy, item.key),
-}));
+/** Nav entries resolved to href + localized text for the rendered locale. */
+export const footerLinks = (locale: Locale) =>
+  footerNav.map((item) => ({
+    href: item.href,
+    ...localizedText(footerCopy, item.key, locale),
+  }));

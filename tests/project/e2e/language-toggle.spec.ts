@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import pageSpec from "../../../page-spec.json" with { type: "json" };
+import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
 import { headerCopy, localeCodes } from "../../utils/copy";
 
 /**
@@ -36,6 +38,24 @@ test.describe("language toggle", () => {
       `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
     );
 
+    const seoPt = pageSpec.seo.translations["pt-BR"];
+    await expect(page).toHaveTitle(seoPt.title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      seoPt.description,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      seoPt.title,
+    );
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      "content",
+      "pt_BR",
+    );
+    await expect(
+      page.locator('meta[property="og:locale:alternate"]'),
+    ).toHaveAttribute("content", "en_US");
+
     const localizedNodes = page.locator("[data-i18n-pt-br]");
     expect(await localizedNodes.count()).toBeGreaterThan(0);
 
@@ -63,5 +83,10 @@ test.describe("language toggle", () => {
     await expect(
       page.locator('#mobile-menu a[href="#about-me"]'),
     ).toHaveText(headerCopy["pt-BR"].aboutMe);
+
+    const stored = (await page.context().cookies()).find(
+      (cookie) => cookie.name === LOCALE_COOKIE_NAME,
+    );
+    expect(stored?.value).toBe("pt-BR");
   });
 });

@@ -5,24 +5,62 @@
  * Keeps title, description, robots, canonical, social cards, and JSON-LD in
  * one place so the base layout stays focused on document structure. Every
  * value can be overridden per page; the site config supplies the defaults.
+ *
+ * `locale` is the language resolved by the server for this request. The title,
+ * description, keywords, Open Graph locale, and social-card copy all follow it.
+ * The same values are also carried in `data-i18n-*` attributes so an in-place
+ * language switch updates the metadata along with the page body.
  */
-import { absoluteUrl, site } from "../../config/site";
+import { absoluteUrl, ogLocale, seoFor, site } from "../../config/site";
+import type { Locale } from "../../types/i18n";
+import { localizedContent, localizedPair, otherLocale } from "../../i18n";
 import { toJsonLd } from "./utils/json-ld";
 import type { SeoProps } from "../../types/seo";
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  /** Language the document is rendered in. */
+  locale: Locale;
+};
+
+const props = Astro.props as Props;
+const current = seoFor(props.locale);
+const en = seoFor("en");
+const ptBR = seoFor("pt-BR");
 
 const {
-  title = site.title,
-  description = site.description,
   canonical = site.canonical,
   robots = site.robots,
   image = site.ogImage.path,
-  imageAlt = site.ogImage.alt,
-  keywords = site.keywords,
+  keywords = current.keywords,
   structuredData = [],
   type = "website",
-} = Astro.props;
+  locale,
+} = props;
+
+/**
+ * Overrides apply to both languages; spec-driven values use the translated pair
+ * so the metadata can follow the switcher.
+ */
+const titleText = localizedPair(
+  props.title ?? en.title,
+  props.title ?? ptBR.title,
+  locale,
+);
+const descriptionText = localizedContent(
+  props.description ?? en.description,
+  props.description ?? ptBR.description,
+  locale,
+);
+const keywordsText = localizedContent(
+  (props.keywords ?? en.keywords).join(", "),
+  (props.keywords ?? ptBR.keywords).join(", "),
+  locale,
+);
+const imageAltText = localizedContent(
+  props.imageAlt ?? en.title,
+  props.imageAlt ?? ptBR.title,
+  locale,
+);
 
 /**
  * The home page uses the canonical URL exactly as authored in `page-spec.json`.
@@ -37,13 +75,24 @@ const imageUrl = image ? absoluteUrl(image) : undefined;
 const jsonLd = toJsonLd(structuredData);
 ---
 
-<title>{title}</title>
-<meta name="description" content={description} />
-{keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
+<title {...titleText.attrs}>{titleText.text}</title>
+<meta
+  name="description"
+  content={descriptionText.content}
+  {...descriptionText.attrs}
+/>
+{
+  keywords.length > 0 && (
+    <meta
+      name="keywords"
+      content={keywordsText.content}
+      {...keywordsText.attrs}
+    />
+  )
+}
 <meta name="robots" content={robots} />
 <link rel="canonical" href={canonicalUrl} />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 
 <!-- Brand typefaces are self-hosted and declared in src/styles/global.css -->
@@ -58,10 +107,29 @@ const jsonLd = toJsonLd(structuredData);
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content={site.locale} />
-<meta property="og:locale:alternate" content={site.alternateLocale} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta
+  property="og:locale"
+  content={ogLocale[locale]}
+  data-i18n-content-en={ogLocale.en}
+  data-i18n-content-pt-br={ogLocale["pt-BR"]}
+/>
+<meta
+  property="og:locale:alternate"
+  content={ogLocale[otherLocale(locale)]}
+  data-i18n-content-en={ogLocale["pt-BR"]}
+  data-i18n-content-pt-br={ogLocale.en}
+/>
+<meta
+  property="og:title"
+  content={titleText.text}
+  data-i18n-content-en={props.title ?? en.title}
+  data-i18n-content-pt-br={props.title ?? ptBR.title}
+/>
+<meta
+  property="og:description"
+  content={descriptionText.content}
+  {...descriptionText.attrs}
+/>
 <meta property="og:url" content={canonicalUrl} />
 {
   imageUrl && (
@@ -70,19 +138,36 @@ const jsonLd = toJsonLd(structuredData);
       <meta property="og:image:type" content={site.ogImage.type} />
       <meta property="og:image:width" content={String(site.ogImage.width)} />
       <meta property="og:image:height" content={String(site.ogImage.height)} />
-      <meta property="og:image:alt" content={imageAlt} />
+      <meta
+        property="og:image:alt"
+        content={imageAltText.content}
+        {...imageAltText.attrs}
+      />
     </>
   )
 }
 
 <meta name="twitter:card" content={site.twitterCard} />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta
+  name="twitter:title"
+  content={titleText.text}
+  data-i18n-content-en={props.title ?? en.title}
+  data-i18n-content-pt-br={props.title ?? ptBR.title}
+/>
+<meta
+  name="twitter:description"
+  content={descriptionText.content}
+  {...descriptionText.attrs}
+/>
 {
   imageUrl && (
     <>
       <meta name="twitter:image" content={imageUrl} />
-      <meta name="twitter:image:alt" content={imageAlt} />
+      <meta
+        name="twitter:image:alt"
+        content={imageAltText.content}
+        {...imageAltText.attrs}
+      />
     </>
   )
 }

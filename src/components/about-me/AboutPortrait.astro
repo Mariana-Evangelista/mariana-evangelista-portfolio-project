@@ -12,7 +12,7 @@
 import AboutSketch from "./AboutSketch.astro";
 import type { AboutPortraitProps } from "../../types/about-me";
 
-const { src, alt } = Astro.props as AboutPortraitProps;
+const { src, alt, sizes } = Astro.props as AboutPortraitProps;
 ---
 
 <div class="w-full">
@@ -21,5 +21,6 @@ const { src, alt } = Astro.props as AboutPortraitProps;
     name="polaroids"
     alt={alt}
     width="w-full"
+    {sizes}
   />
 </div>

@@ -21,6 +21,8 @@
 import type { AboutMeDetailKey } from "../../types/about-me";
 import { aboutMeCopy, localizedText } from "../../i18n";
 
+const locale = Astro.locals.locale;
+
 const detailKeys = [
   "education",
   "hackathons",
@@ -30,7 +32,7 @@ const detailKeys = [
 
 const details = detailKeys.map((key) => ({
   key,
-  ...localizedText(aboutMeCopy, key),
+  ...localizedText(aboutMeCopy, key, locale),
 }));
 ---
 

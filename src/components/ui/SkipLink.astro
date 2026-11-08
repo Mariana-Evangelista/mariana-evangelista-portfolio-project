@@ -1,14 +1,25 @@
 ---
 /**
  * First focusable element on the page: lets keyboard users jump past the
- * fixed header straight into the `#main` landmark. Hidden until focused.
+ * fixed header straight into the `#main` target. Hidden until focused.
+ *
+ * The chip keeps the brand's navy canvas and gold accent instead of reading as
+ * a second primary CTA, so the only moment it enters the layout is the moment
+ * a keyboard visitor needs it. The label comes from `page-spec.json`, which
+ * means the language switcher updates it along with the rest of the page.
  *
  * The fixed header shares the z-50 band, so the focused link climbs above it
  * with z-60; otherwise the header background would paint over the only focus
  * indicator a keyboard visitor sees before the first Tab.
  */
+import { headerCopy, localizedText } from "../../i18n";
+
+const locale = Astro.locals.locale;
+const skip = localizedText(headerCopy, "skipLink", locale);
 const skipLinkClass =
-  "sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-action-primary focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-surface-canvas";
+  "sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:border focus:border-action-primary/70 focus:bg-surface-canvas/95 focus:px-3 focus:py-1.5 focus:text-xs focus:font-medium focus:text-content-primary focus:shadow-asset focus:backdrop-blur-sm";
 ---
 
-<a href="#main" class={skipLinkClass}>Skip to content</a>
+<a href="#main" class={skipLinkClass}>
+  <span {...skip.attrs}>{skip.text}</span>
+</a>

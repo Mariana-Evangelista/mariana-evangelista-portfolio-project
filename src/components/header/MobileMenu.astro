@@ -22,17 +22,18 @@ import CtaButton from "../ui/CtaButton.astro";
 import {
   headerCopy,
   headerLinks,
-  headerText,
-  headerTextAlt,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
+const locale = Astro.locals.locale;
 const navLabel = localizedAria(
-  headerText.primaryNavLabel,
-  headerTextAlt.primaryNavLabel,
+  headerCopy.en.primaryNavLabel,
+  headerCopy["pt-BR"].primaryNavLabel,
+  locale,
 );
-const cta = localizedText(headerCopy, "cta");
+const cta = localizedText(headerCopy, "cta", locale);
+const links = headerLinks(locale);
 
 const navLinkClass =
   "flex items-center leading-none whitespace-nowrap text-content-primary transition-colors duration-200 hover:text-action-primary";
@@ -53,7 +54,7 @@ const navLinkClass =
       class="flex flex-col border-y border-content-primary/10 sm:border-y-0 gap-5 sm:gap-4 px-4 sm:px-3 py-4"
     >
       {
-        headerLinks.map((link) => (
+        links.map((link) => (
           <li>
             <a href={link.href} {...link.attrs} class={navLinkClass}>
               {link.text}

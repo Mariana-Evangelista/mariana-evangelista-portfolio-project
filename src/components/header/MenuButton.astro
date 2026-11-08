@@ -14,22 +14,25 @@
  */
 import { FiMenu, FiX } from "react-icons/fi";
 
-import { headerText, headerTextAlt } from "../../i18n";
+import { headerCopy } from "../../i18n";
+
+const locale = Astro.locals.locale;
+const text = headerCopy[locale];
 
 // The accessible name depends on both locale and open state, so every
 // combination travels in data attributes.
 const menuLabels = {
-  "data-open-menu-en": headerText.openMenuLabel,
-  "data-open-menu-pt-br": headerTextAlt.openMenuLabel,
-  "data-close-menu-en": headerText.closeMenuLabel,
-  "data-close-menu-pt-br": headerTextAlt.closeMenuLabel,
+  "data-open-menu-en": headerCopy.en.openMenuLabel,
+  "data-open-menu-pt-br": headerCopy["pt-BR"].openMenuLabel,
+  "data-close-menu-en": headerCopy.en.closeMenuLabel,
+  "data-close-menu-pt-br": headerCopy["pt-BR"].closeMenuLabel,
 };
 ---
 
 <button
   id="mobile-menu-button"
   type="button"
-  aria-label={headerText.openMenuLabel}
+  aria-label={text.openMenuLabel}
   aria-expanded="false"
   aria-controls="mobile-menu"
   {...menuLabels}

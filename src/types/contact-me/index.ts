@@ -64,4 +64,6 @@ export interface ContactSketchProps {
   /** Positioning utilities owned by the block the sketch decorates. */
   class?: string;
   loading?: "eager" | "lazy";
+  /** Display width per breakpoint for the browser's `sizes` attribute. */
+  sizes?: string;
 }

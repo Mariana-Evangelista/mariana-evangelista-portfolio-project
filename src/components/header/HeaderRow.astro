@@ -19,18 +19,19 @@ import {
   assetAltFromSpec,
   headerCopy,
   headerLinks,
-  headerText,
-  headerTextAlt,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
+const locale = Astro.locals.locale;
 const logoAlt = assetAltFromSpec("header-footer-logo");
 const navLabel = localizedAria(
-  headerText.primaryNavLabel,
-  headerTextAlt.primaryNavLabel,
+  headerCopy.en.primaryNavLabel,
+  headerCopy["pt-BR"].primaryNavLabel,
+  locale,
 );
-const cta = localizedText(headerCopy, "cta");
+const cta = localizedText(headerCopy, "cta", locale);
+const links = headerLinks(locale);
 
 const navLinkClass =
   "font-body leading-none max-sm:text-sm text-content-muted transition-colors duration-200 hover:text-content-primary";
@@ -59,7 +60,7 @@ const navLinkClass =
     class="hidden items-center gap-4 text-sm whitespace-nowrap md:flex lg:text-base xl:gap-5"
   >
     {
-      headerLinks.map((link) => (
+      links.map((link) => (
         <a href={link.href} {...link.attrs} class={navLinkClass}>
           {link.text}
         </a>

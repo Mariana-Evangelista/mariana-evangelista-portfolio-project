@@ -19,19 +19,21 @@
 import { FiGlobe } from "react-icons/fi";
 
 import {
-  headerText,
-  headerTextAlt,
+  headerCopy,
   localeCodes,
   localizedAria,
   localizedPair,
 } from "../../i18n";
 
+const locale = Astro.locals.locale;
+
 const label = localizedAria(
-  `${localeCodes.en} — ${headerText.languageLabel}: ${headerText.languageToggleLabel}`,
-  `${localeCodes["pt-BR"]} — ${headerTextAlt.languageLabel}: ${headerTextAlt.languageToggleLabel}`,
+  `${localeCodes.en} — ${headerCopy.en.languageLabel}: ${headerCopy.en.languageToggleLabel}`,
+  `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: ${headerCopy["pt-BR"].languageToggleLabel}`,
+  locale,
 );
 
-const code = localizedPair(localeCodes.en, localeCodes["pt-BR"]);
+const code = localizedPair(localeCodes.en, localeCodes["pt-BR"], locale);
 ---
 
 <button

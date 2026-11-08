@@ -1,9 +1,10 @@
 /**
  * Types for the bilingual copy system.
  *
- * Copy is authored for both locales and rendered in the default one while the
- * other travels in data attributes. The shared locale store then rewrites the
- * rendered nodes in place, so no section duplicates its markup per language.
+ * Copy is authored for both locales and rendered in the request locale while
+ * the other travels in data attributes. The shared locale store then rewrites
+ * the rendered nodes in place, so no section duplicates its markup per
+ * language.
  */
 
 /** Locales the landing page ships in. */
@@ -24,6 +25,12 @@ export interface LocalizedAriaAttrs {
   "data-i18n-aria-pt-br": string;
 }
 
+/** Attributes the client switcher rewrites for a `content` attribute. */
+export interface LocalizedContentAttrs {
+  "data-i18n-content-en": string;
+  "data-i18n-content-pt-br": string;
+}
+
 /** Visible copy resolved for the rendered locale plus its translated pair. */
 export interface LocalizedText {
   /** Visible string for the default locale. */
@@ -36,6 +43,12 @@ export interface LocalizedAriaLabel {
   /** Accessible name for the default locale. */
   label: string;
   attrs: LocalizedAriaAttrs;
+}
+
+/** `content` value resolved for the rendered locale plus its translated pair. */
+export interface LocalizedContent {
+  content: string;
+  attrs: LocalizedContentAttrs;
 }
 
 /** Called by the shared locale store whenever the active locale changes. */

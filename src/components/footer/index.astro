@@ -25,22 +25,24 @@ import { buildFooterSocialLinks } from "./utils/social-links";
 import {
   footerCopy,
   footerLinks,
-  footerText,
-  footerTextAlt,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
+const locale = Astro.locals.locale;
 const navLabel = localizedAria(
-  footerText.primaryNavLabel,
-  footerTextAlt.primaryNavLabel,
+  footerCopy.en.primaryNavLabel,
+  footerCopy["pt-BR"].primaryNavLabel,
+  locale,
 );
 const socialLabel = localizedAria(
-  footerText.socialNavLabel,
-  footerTextAlt.socialNavLabel,
+  footerCopy.en.socialNavLabel,
+  footerCopy["pt-BR"].socialNavLabel,
+  locale,
 );
-const cta = localizedText(footerCopy, "cta");
-const socials = buildFooterSocialLinks();
+const cta = localizedText(footerCopy, "cta", locale);
+const links = footerLinks(locale);
+const socials = buildFooterSocialLinks(locale);
 ---
 
 <footer
@@ -55,7 +57,7 @@ const socials = buildFooterSocialLinks();
     <FooterBrand socials={socials} socialLabel={socialLabel} />
 
     <FooterLinks
-      links={footerLinks}
+      links={links}
       label={navLabel}
       class="sm:order-3 sm:w-full md:order-none md:w-auto sm:pl-6 md:pl-0"
     />

@@ -16,9 +16,10 @@ import { assetAltFromSpec, footerCopy, localizedText } from "../../i18n";
 
 const { socials, socialLabel } = Astro.props as FooterBrandProps;
 
+const locale = Astro.locals.locale;
 const logoAlt = assetAltFromSpec("header-footer-logo");
-const name = localizedText(footerCopy, "name");
-const role = localizedText(footerCopy, "role");
+const name = localizedText(footerCopy, "name", locale);
+const role = localizedText(footerCopy, "role", locale);
 ---
 
 <div data-footer-brand class="flex min-w-0 shrink-0 flex-col items-start">

@@ -25,7 +25,11 @@ import ServicesList from "./ServicesList.astro";
 import { buildServiceEntries } from "./utils/entries";
 import { servicesCopy, servicesNumbers } from "../../i18n";
 
-const services = buildServiceEntries(servicesCopy, servicesNumbers);
+const services = buildServiceEntries(
+  servicesCopy,
+  servicesNumbers,
+  Astro.locals.locale,
+);
 ---
 
 <section

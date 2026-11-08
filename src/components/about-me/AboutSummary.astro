@@ -20,11 +20,12 @@
  * The heading is the section's accessible name, referenced by the parent via
  * `aria-labelledby`.
  */
-import arrow from "../../assets/aboutme/left-arrow.svg";
+import arrow from "../../assets/aboutme/left-arrow.webp";
 import AboutSketch from "./AboutSketch.astro";
 import { aboutMeCopy, assetAltFromSpec, localizedText } from "../../i18n";
 
-const heading = localizedText(aboutMeCopy, "heading");
+const locale = Astro.locals.locale;
+const heading = localizedText(aboutMeCopy, "heading", locale);
 const arrowAlt = assetAltFromSpec("about-arrow-illustration") ?? "";
 ---
 
@@ -36,6 +37,7 @@ const arrowAlt = assetAltFromSpec("about-arrow-illustration") ?? "";
     name="arrow"
     alt={arrowAlt}
     width="hidden w-[5rem] -translate-x-1 lg:absolute lg:bottom-full lg:left-0 lg:mb-0 lg:block lg:w-[11rem] lg:-translate-x-8 lg:translate-y-2 xl:w-[13.5rem] xl:-translate-x-[7.5rem]"
+    sizes="(min-width: 1280px) 216px, 176px"
     loading="eager"
   />
 

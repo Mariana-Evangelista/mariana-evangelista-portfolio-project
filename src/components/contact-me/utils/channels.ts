@@ -16,6 +16,7 @@ import type {
   ContactChannelId,
   ContactCopy,
 } from "../../../types/contact-me";
+import type { Locale } from "../../../types/i18n";
 import { contactCopy, localizedText } from "../../../i18n";
 
 interface ChannelDefinition {
@@ -50,11 +51,11 @@ const toHref = ({ prefix = "", key }: ChannelDefinition): string => {
   return `${prefix}${key === "phone" ? toDialable(value) : value}`;
 };
 
-/** Resolves the four channels for both rendered and alternate locales. */
-export const buildContactChannels = (): ContactChannel[] =>
+/** Resolves the four channels for the request locale. */
+export const buildContactChannels = (locale: Locale): ContactChannel[] =>
   CHANNELS.map((channel) => ({
     id: channel.id,
     href: toHref(channel),
-    label: localizedText(contactCopy, channel.key),
+    label: localizedText(contactCopy, channel.key, locale),
     external: channel.external,
   }));

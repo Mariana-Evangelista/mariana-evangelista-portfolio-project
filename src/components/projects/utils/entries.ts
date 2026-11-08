@@ -22,6 +22,7 @@ import type {
   ProjectRecord,
   ProjectsData,
 } from "../../../types/projects";
+import type { Locale } from "../../../types/i18n";
 import { localizedPair } from "../../../i18n";
 import placeholderImage from "../../../assets/projects/project-preview.png";
 
@@ -32,6 +33,7 @@ const imageModules = import.meta.glob<ImageMetadata>(
     // Decorations belong to the section chrome, not to project cards.
     "!../../../assets/projects/mockup-frame-left.png",
     "!../../../assets/projects/assets-frame-right.svg",
+    "!../../../assets/projects/assets-frame-right.webp",
   ],
   { eager: true, import: "default" },
 );
@@ -102,28 +104,35 @@ const toLinks = (links: ProjectRecord["links"]): ProjectLinkEntry[] =>
   }));
 
 /** Builds one rendered entry from a project id present in both locales. */
-const buildEntry = (en: ProjectRecord, ptBR: ProjectRecord): ProjectEntry => {
-  const title = localizedPair(en.title, ptBR.title);
+const buildEntry = (
+  en: ProjectRecord,
+  ptBR: ProjectRecord,
+  locale: Locale,
+): ProjectEntry => {
+  const title = localizedPair(en.title, ptBR.title, locale);
 
   return {
     id: en.id,
     title,
-    description: localizedPair(en.description, ptBR.description),
+    description: localizedPair(en.description, ptBR.description, locale),
     image: resolveImage(en.image || ptBR.image),
-    imageAlt: en.title,
+    imageAlt: title.text,
     imageAltAttrs: {
       "data-i18n-alt-en": en.title,
       "data-i18n-alt-pt-br": ptBR.title,
     },
     tags: en.tags.map((tag, index) =>
-      localizedPair(tag, ptBR.tags[index] ?? tag),
+      localizedPair(tag, ptBR.tags[index] ?? tag, locale),
     ),
     links: toLinks(en.links.length > 0 ? en.links : ptBR.links),
   };
 };
 
 /** Pairs both locale arrays and returns the cards in data-file order. */
-export function buildProjectEntries(data: ProjectsData): ProjectEntry[] {
+export function buildProjectEntries(
+  data: ProjectsData,
+  locale: Locale,
+): ProjectEntry[] {
   if (data.en.length !== data["pt-BR"].length) {
     throw new Error(
       "projects.json: the en and pt-BR project lists must have the same length.",
@@ -143,6 +152,6 @@ export function buildProjectEntries(data: ProjectsData): ProjectEntry[] {
       );
     }
 
-    return buildEntry(project, ptBR);
+    return buildEntry(project, ptBR, locale);
   });
 }

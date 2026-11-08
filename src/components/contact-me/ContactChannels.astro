@@ -42,7 +42,11 @@ const { channels } = Astro.props as ContactChannelsProps;
               >
                 <Icon className="size-2.5" focusable="false" />
               </span>
-              <span class="min-w-0 wrap-break-word" translate="no">
+              <span
+                class="min-w-0 wrap-break-word"
+                translate="no"
+                {...channel.label.attrs}
+              >
                 {channel.label.text}
               </span>
             </a>

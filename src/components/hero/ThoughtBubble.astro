@@ -14,7 +14,7 @@
  * floats directly above the name at every breakpoint. The name follows it with
  * no extra margin, so the drawing hands the eye straight to the display type.
  */
-import thoughtBubble from "../../assets/hero/thought-bubble.svg";
+import thoughtBubble from "../../assets/hero/thought-bubble.webp";
 import { assetAltFromSpec } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
@@ -26,6 +26,7 @@ const alt = assetAltFromSpec("hero-thought-bubble");
   name="thought-bubble"
   {alt}
   width="w-[16rem] sm:w-[18rem] md:w-[21rem] lg:w-[22rem]"
+  sizes="(min-width: 1024px) 352px, (min-width: 768px) 336px, (min-width: 640px) 288px, 256px"
   loading="eager"
   fetchpriority="high"
 />

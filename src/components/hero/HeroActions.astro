@@ -21,13 +21,14 @@
  * through the data attributes rendered by `localizedText`.
  */
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
-import coffee from "../../assets/hero/coffee.svg";
+import coffee from "../../assets/hero/coffee.webp";
 import CtaButton from "../ui/CtaButton.astro";
 import { assetAltFromSpec, heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
-const cta = localizedText(heroCopy, "cta");
-const seeMyWork = localizedText(heroCopy, "seeMyWork");
+const locale = Astro.locals.locale;
+const cta = localizedText(heroCopy, "cta", locale);
+const seeMyWork = localizedText(heroCopy, "seeMyWork", locale);
 const coffeeAlt = assetAltFromSpec("hero-coffee-illustration");
 ---
 
@@ -39,6 +40,7 @@ const coffeeAlt = assetAltFromSpec("hero-coffee-illustration");
     name="coffee"
     alt={coffeeAlt}
     width="w-5 lg:w-6"
+    sizes="(min-width: 1024px) 64px, 48px"
     class="absolute top-0 right-full mr-3 hidden sm:block sm:top-1/2 sm:-translate-y-1/2"
   />
 

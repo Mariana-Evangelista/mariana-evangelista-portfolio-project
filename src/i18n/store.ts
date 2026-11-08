@@ -2,10 +2,11 @@
  * Shared locale store.
  *
  * One framework-agnostic singleton owns the active locale for the whole page.
- * It resolves the initial locale from storage (falling back to the language the
- * server rendered), persists changes, and notifies subscribers. Sections never
- * implement their own switcher: they read copy from `page-spec.json` through
- * `./sections` and a single behavior module binds the DOM to this store.
+ * It resolves the initial locale from the server-rendered document (falling
+ * back to the persisted cookie), persists changes, and notifies subscribers.
+ * Sections never implement their own switcher: they read copy from
+ * `page-spec.json` through `./sections` and a single behavior module binds the
+ * DOM to this store.
  */
 
 import type {
@@ -14,10 +15,18 @@ import type {
   LocaleStore,
   SubscribeLocaleOptions,
 } from "../types/i18n";
-import { isLocale, resolveInitialLocale } from "./locale";
+import {
+  isLocale,
+  LOCALE_COOKIE_MAX_AGE,
+  LOCALE_COOKIE_NAME,
+  resolveInitialLocale,
+} from "./locale";
 
-/** Key used to remember the visitor's choice between visits. */
-export const LOCALE_STORAGE_KEY = "mariana-locale";
+/**
+ * The choice lives in the `LOCALE_COOKIE_NAME` cookie — rather than
+ * `localStorage` — so the server can resolve the language before rendering the
+ * next page.
+ */
 
 /** DOM event mirrored from the store for non-TS consumers. */
 export const LOCALE_CHANGE_EVENT = "localechange";
@@ -29,27 +38,38 @@ const listeners = new Set<LocaleListener>();
 const hasBrowser = (): boolean =>
   typeof window !== "undefined" && typeof document !== "undefined";
 
-/** Persisted choice, if storage is available and holds a supported locale. */
+/** Persisted choice, if the cookie is available and holds a supported locale. */
 export const readStoredLocale = (): Locale | null => {
   if (!hasBrowser()) return null;
 
-  try {
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    return isLocale(stored) ? stored : null;
-  } catch {
-    // Private browsing or a blocked storage partition.
-    return null;
+  const cookies = document.cookie ? document.cookie.split(";") : [];
+
+  for (const part of cookies) {
+    const separator = part.indexOf("=");
+    if (separator === -1) continue;
+
+    const key = part.slice(0, separator).trim();
+    if (key !== LOCALE_COOKIE_NAME) continue;
+
+    const value = part.slice(separator + 1).trim();
+
+    try {
+      const decoded = decodeURIComponent(value);
+      return isLocale(decoded) ? decoded : null;
+    } catch {
+      return null;
+    }
   }
+
+  return null;
 };
 
 const persistLocale = (locale: Locale): void => {
   if (!hasBrowser()) return;
 
-  try {
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-  } catch {
-    // The toggle still works without persistence.
-  }
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+
+  document.cookie = `${LOCALE_COOKIE_NAME}=${encodeURIComponent(locale)}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
 };
 
 /**
@@ -61,8 +81,9 @@ const persistLocale = (locale: Locale): void => {
 export const getLocale = (): Locale => {
   if (activeLocale) return activeLocale;
 
-  // Cache the resolved locale so reads, subscribers, and `setLocale` all agree
-  // on the same value instead of re-deriving it on every call.
+  // `<html lang>` was written by the server, so it is the value the first
+  // paint already shows. The cookie is only a fallback if that attribute is
+  // missing or invalid.
   activeLocale = resolveInitialLocale(
     readStoredLocale(),
     hasBrowser() ? document.documentElement.lang : null,

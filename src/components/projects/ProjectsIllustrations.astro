@@ -17,7 +17,7 @@
  * PageSpec asset list through `assetAltFromSpec`.
  */
 import mockup from "../../assets/projects/mockup-frame-left.png";
-import assetsFrame from "../../assets/projects/assets-frame-right.svg";
+import assetsFrame from "../../assets/projects/assets-frame-right.webp";
 import { assetAltFromSpec } from "../../i18n";
 import ProjectsSketch from "./ProjectsSketch.astro";
 
@@ -39,6 +39,7 @@ const assetsAlt = assetAltFromSpec("projects-left-assets-illustration");
     name="assets-frame"
     alt={assetsAlt}
     width="absolute top-3 -right-1 hidden  sm:block w-14 lg:-right-3 lg:w-16 xl:w-19"
+    sizes="(min-width: 1280px) 152px, (min-width: 1024px) 128px, 112px"
     loading="lazy"
   />
 </>

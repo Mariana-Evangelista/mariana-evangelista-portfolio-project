@@ -9,8 +9,7 @@
  */
 
 import type { HeaderCopy, HeaderNavItem } from "../../types/header";
-import type { LocaleCopy } from "../../types/i18n";
-import { alternateLocale, defaultLocale } from "../locale";
+import type { Locale, LocaleCopy } from "../../types/i18n";
 import { localizedText } from "../localized";
 import { copyFromSpec } from "../page-spec";
 
@@ -22,6 +21,7 @@ const headerSpecKeys = [
   "contactMe",
   "languageLabel",
   "cta",
+  "skipLink",
 ] as const satisfies readonly (keyof HeaderCopy)[];
 
 type HeaderSpecCopy = Pick<HeaderCopy, (typeof headerSpecKeys)[number]>;
@@ -59,14 +59,9 @@ export const headerNav: readonly HeaderNavItem[] = [
   { key: "contactMe", href: "#contact-me" },
 ];
 
-/** Header copy in the locale rendered by the server. */
-export const headerText = headerCopy[defaultLocale];
-
-/** Header copy in the locale the switcher moves to. */
-export const headerTextAlt = headerCopy[alternateLocale];
-
-/** Nav entries resolved to href + localized text, ready to render. */
-export const headerLinks = headerNav.map((item) => ({
-  href: item.href,
-  ...localizedText(headerCopy, item.key),
-}));
+/** Nav entries resolved to href + localized text for the rendered locale. */
+export const headerLinks = (locale: Locale) =>
+  headerNav.map((item) => ({
+    href: item.href,
+    ...localizedText(headerCopy, item.key, locale),
+  }));

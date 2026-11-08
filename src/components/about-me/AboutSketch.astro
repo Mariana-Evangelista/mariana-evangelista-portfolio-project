@@ -26,12 +26,22 @@ const {
   width,
   alt,
   class: className,
-  loading = "eager",
+  loading = "lazy",
+  sizes,
 }: AboutSketchProps = Astro.props as AboutSketchProps;
 
 const classes = ["pointer-events-none h-auto select-none", width, className]
   .filter(Boolean)
   .join(" ");
+
+/** Let the browser choose a 1x or 2x variant from the caller's sizes. */
+const responsive = sizes
+  ? {
+      layout: "constrained" as const,
+      width: Math.round(src.width / 2),
+      sizes,
+    }
+  : {};
 ---
 
 <Image
@@ -41,4 +51,5 @@ const classes = ["pointer-events-none h-auto select-none", width, className]
   class={classes}
   loading={loading}
   decoding="async"
+  {...responsive}
 />

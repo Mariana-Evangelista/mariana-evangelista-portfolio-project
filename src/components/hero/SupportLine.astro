@@ -23,12 +23,13 @@
  * overflow guard, so the geometry test at 1440px sees them to the right of and
  * below the sentence without overlapping it.
  */
-import lamp from "../../assets/hero/lamp.svg";
-import underline from "../../assets/shared/underline.svg";
+import lamp from "../../assets/hero/lamp.webp";
+import underline from "../../assets/shared/underline.webp";
 import { assetAltFromSpec, heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
-const supportText = localizedText(heroCopy, "supportText");
+const locale = Astro.locals.locale;
+const supportText = localizedText(heroCopy, "supportText", locale);
 const underlineAlt = assetAltFromSpec("hero-text-underline");
 const lampAlt = assetAltFromSpec("hero-lamp-illustration");
 ---
@@ -46,6 +47,7 @@ const lampAlt = assetAltFromSpec("hero-lamp-illustration");
       name="underline"
       alt={underlineAlt}
       width="w-[16rem] max-w-[85vw] sm:w-[20rem] xl:w-[25rem]"
+      sizes="(min-width: 1280px) 400px, (min-width: 640px) 320px, 256px"
       class="absolute top-full left-1/2 mt-1 -translate-x-1/2"
     />
 
@@ -54,6 +56,7 @@ const lampAlt = assetAltFromSpec("hero-lamp-illustration");
       name="lamp"
       alt={lampAlt}
       width="w-5 lg:w-6"
+      sizes="(min-width: 1024px) 64px, 48px"
       class="absolute bottom-0 left-full ml-2 hidden sm:block"
     />
   </div>

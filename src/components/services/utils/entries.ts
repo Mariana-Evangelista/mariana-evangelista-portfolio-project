@@ -12,7 +12,7 @@
  * declares, instead of rendering an empty circle.
  */
 
-import type { LocaleCopy } from "../../../types/i18n";
+import type { Locale, LocaleCopy } from "../../../types/i18n";
 import type {
   ServiceEntry,
   ServicePosition,
@@ -32,6 +32,7 @@ export const servicePositions = [
 export function buildServiceEntries(
   copy: LocaleCopy<ServicesCopy>,
   numbers: LocaleCopy<string[]>,
+  locale: Locale,
 ): ServiceEntry[] {
   return servicePositions.map((position) => {
     const index = position - 1;
@@ -39,9 +40,9 @@ export function buildServiceEntries(
 
     return {
       position,
-      number: localizedPair(number.en, number["pt-BR"]),
-      title: localizedText(copy, `item${position}Title`),
-      description: localizedText(copy, `item${position}Description`),
+      number: localizedPair(number.en, number["pt-BR"], locale),
+      title: localizedText(copy, `item${position}Title`, locale),
+      description: localizedText(copy, `item${position}Description`, locale),
     };
   });
 }

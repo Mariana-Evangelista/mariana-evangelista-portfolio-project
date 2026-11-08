@@ -53,4 +53,10 @@ export interface HeroSketchProps {
   class?: string;
   loading?: "eager" | "lazy";
   fetchpriority?: "high" | "low" | "auto";
+  /**
+   * Display width per breakpoint, passed to the browser's `sizes` attribute.
+   * The source is rendered at twice its largest display width, so the browser
+   * can pick a 1x or 2x variant instead of always downloading the 2x file.
+   */
+  sizes?: string;
 }

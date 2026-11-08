@@ -19,6 +19,7 @@ export interface HeaderCopy {
   contactMe: string;
   languageLabel: string;
   cta: string;
+  skipLink: string;
   /** Accessible names for controls that have no visible text label. */
   languageToggleLabel: string;
   primaryNavLabel: string;
