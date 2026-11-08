@@ -5,6 +5,8 @@ import react from "@eslint-react/eslint-plugin";
 import jsxA11yX from "eslint-plugin-jsx-a11y-x";
 import globals from "globals";
 
+const tsconfigRootDir = import.meta.dirname;
+
 export default [
   {
     ignores: [
@@ -13,6 +15,7 @@ export default [
       ".astro/**",
       ".mastra/**",
       ".agents/**",
+      ".comment-preview/**",
       ".opencode/**",
       ".vscode/**",
       "data/**",
@@ -38,6 +41,9 @@ export default [
         ...globals.browser,
         ...globals.node,
         ...globals.es2021,
+      },
+      parserOptions: {
+        tsconfigRootDir,
       },
     },
   },

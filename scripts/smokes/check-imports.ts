@@ -4,11 +4,7 @@ import { extname, join, relative } from "node:path";
 import { PageSpecSchema } from "../../src/engine/schemas";
 import validFixture from "../../tests/engine/fixtures/valid/landing-page-example.json" with { type: "json" };
 
-const AGENT_WRITABLE_DIRS = [
-  "src/components",
-  "src/pages",
-  "src/layouts",
-];
+const AGENT_WRITABLE_DIRS = ["src/components", "src/pages", "src/layouts"];
 
 const ALLOWED_EXTENSIONS = new Set([".astro", ".ts", ".tsx", ".js", ".jsx"]);
 
@@ -27,6 +23,8 @@ function isNodeBuiltin(specifier: string): boolean {
 
 function getPackageName(specifier: string): string | null {
   if (isRelativeOrAlias(specifier) || isNodeBuiltin(specifier)) return null;
+
+  if (specifier.startsWith("astro:")) return "astro";
   const parts = specifier.split("/");
   return specifier.startsWith("@") ? `${parts[0]}/${parts[1]}` : parts[0];
 }
