@@ -11,11 +11,8 @@ import placeholderImage from "../../../assets/projects/project-preview.png";
 
 const imageModules = import.meta.glob<ImageMetadata>(
   [
-
     "../../../assets/projects/**/*.{png,jpg,jpeg,webp,svg}",
-
     "!../../../assets/projects/mockup-frame-left.png",
-    "!../../../assets/projects/assets-frame-right.svg",
     "!../../../assets/projects/assets-frame-right.webp",
   ],
   { eager: true, import: "default" },
