@@ -1,5 +1,4 @@
 ---
-
 import CtaButton from "../ui/CtaButton.astro";
 import FooterBrand from "./FooterBrand.astro";
 import FooterLinks from "./FooterLinks.astro";
@@ -41,13 +40,13 @@ const socials = buildFooterSocialLinks(locale);
     <FooterLinks
       links={links}
       label={navLabel}
-      class="sm:order-3 sm:w-full md:order-none md:w-auto sm:pl-6 md:pl-0"
+      class="sm:order-3 sm:w-full md:order-0 md:w-auto sm:pl-6 md:pl-0"
     />
 
     <CtaButton
       href="#contact-me"
       id="footer-cta"
-      class="focus-visible:outline-surface-canvas sm:order-2 md:order-none max-sm:w-40"
+      class="focus-visible:outline-surface-canvas sm:order-2 md:order-0 max-sm:w-40"
       {...cta.attrs}
     >
       <span {...cta.attrs}>{cta.text}</span>
