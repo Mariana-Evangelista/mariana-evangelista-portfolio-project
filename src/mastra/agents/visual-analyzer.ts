@@ -21,10 +21,10 @@ export function createVisualAnalyzer(): AcpAgent {
     id: "visual-analyzer",
     name: "Visual Analyzer",
     description: "Analyzes a landing page screenshot and returns a VisualTree JSON.",
-    command: "cmd.exe", 
+    command: "cmd.exe",
     args: ["/c", "opencode", "acp"],
     cwd: process.cwd(),
     persistSession: false,
   });
-  
+
 }

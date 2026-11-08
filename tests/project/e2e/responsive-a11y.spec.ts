@@ -1,16 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-/**
- * Global responsive and accessibility contract (task 10.2).
- *
- * The slice tests prove each section in isolation; this spec covers the seams
- * the visitor actually experiences: the page at phone, tablet, and desktop
- * widths, the focus order that starts every keyboard session, and the skip
- * link that has to stay above the fixed header.
- *
- * Layout geometry, focus, and paint order are viewport-driven and identical
- * across the three Playwright projects, so the matrix runs once on desktop.
- */
 const viewports = [
   { name: "mobile", width: 375, height: 812 },
   { name: "tablet", width: 768, height: 1024 },
@@ -40,7 +29,6 @@ test.describe("responsive and accessibility pass", () => {
         metrics.clientWidth,
       );
 
-      // The canvas stays dark end to end: no white flash behind the page.
       await expect(page.locator("html"), name).toHaveCSS(
         "color-scheme",
         "dark",
@@ -82,7 +70,6 @@ test.describe("responsive and accessibility pass", () => {
 
       expect(unnamed, `unnamed controls at ${name}`).toEqual([]);
 
-      // Walk the visible focus order and require the shared focus ring.
       const focused: string[] = [];
 
       for (let index = 0; index < 10; index += 1) {
@@ -171,9 +158,6 @@ test.describe("responsive and accessibility pass", () => {
     await page.keyboard.press("Tab");
     await expect(page.locator('a[href="#main"]')).toBeFocused();
 
-    // A fragment link only scrolls when the target is not focusable, which
-    // would leave the next Tab back at the top of the document. `main` is a
-    // tabindex="-1" target, so Enter has to move focus into the landmark.
     await page.keyboard.press("Enter");
     await expect(page.locator("#main")).toBeFocused();
   });

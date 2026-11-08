@@ -1,25 +1,5 @@
 ---
-/**
- * Services slice.
- *
- * The section answers "what can I hire her for": the gold heading with its
- * sketched arrow sits on the navy canvas, then the four services print on a
- * torn-paper band that runs edge to edge under it. The heading is inset inside
- * the 1440px content column while the paper band is full-bleed, which is what
- * makes the band read as a sheet laid over the page rather than a card inside
- * it.
- *
- * The heading block keeps the arrow's overhang in mind: the paper list starts
- * far enough below the heading that the sketch never touches it, and the
- * section's top padding keeps the arrow's transparent canvas from being clipped
- * by the slice above. The desktop gap is tuned to the reference (5rem between
- * the heading box and the torn edge) instead of the generic section rhythm
- * step, so the heading and the sheet read as one drawn composition.
- *
- * Visible copy comes from the `services` section of `page-spec.json` through
- * `servicesCopy`/`servicesNumbers`; the entry builder pairs the numbers with
- * the four title/description pairs so the markup never repeats a string.
- */
+
 import ServicesHeading from "./ServicesHeading.astro";
 import ServicesList from "./ServicesList.astro";
 import { buildServiceEntries } from "./utils/entries";

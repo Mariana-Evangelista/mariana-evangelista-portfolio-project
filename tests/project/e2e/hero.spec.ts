@@ -1,14 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { heroCopy } from "../../utils/copy";
 
-/**
- * Hero slice contract (task 4.1).
- *
- * Covers the composition the slice owns: the sketched greeting, the single
- * top-level heading, the role/subtitle/support copy, and the primary/secondary
- * action pair — all wired to the shared locale store and styled from the
- * brand action tokens.
- */
 test.describe("hero", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -28,7 +20,6 @@ test.describe("hero", () => {
       "A sketch-style Illustration thought bubble with the text 'Hello World! I'm'",
     );
 
-    // The hero owns the document's only top-level heading.
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
       heroCopy.en.name,
@@ -56,7 +47,6 @@ test.describe("hero", () => {
     await expect(secondary).toHaveAttribute("href", "#projects");
     await expect(secondary).toContainText(heroCopy.en.seeMyWork);
 
-    // The CTA is above the fold on the reference desktop viewport.
     const box = await cta.boundingBox();
     const viewport = page.viewportSize();
     expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(
@@ -67,8 +57,7 @@ test.describe("hero", () => {
   test("hover and focus follow the action tokens", async ({
     page,
   }, testInfo) => {
-    // Touch (mobile/tablet) profiles have no hover state and no sequential
-    // keyboard focus, so this contract runs on the desktop profile.
+
     test.skip(
       testInfo.project.name !== "desktop",
       "Pointer hover and Tab focus are desktop interactions.",
@@ -76,11 +65,9 @@ test.describe("hero", () => {
 
     const cta = page.locator("#hero-cta");
 
-    // Tailwind emits the hover variant behind `@media (hover: hover)`.
     await cta.hover();
     await expect(cta).toHaveCSS("background-color", "rgb(212, 168, 74)");
 
-    // Reach the pill with the keyboard so `:focus-visible` applies.
     for (let i = 0; i < 20; i += 1) {
       await page.keyboard.press("Tab");
       const activeId = await page.evaluate(

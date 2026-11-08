@@ -1,19 +1,5 @@
 ---
-/**
- * The sketched thought bubble that opens the hero.
- *
- * It carries the greeting "Hello World! I'm" and hands the eye down to the
- * headline. The artwork is meaningful on its own, so it takes its alt text from
- * the PageSpec asset instead of repeating the sentence in the component. It is
- * sized from the spacing scale rather than stretched to the column width: at
- * the reference desktop width it sits below the column's natural width, which
- * keeps the drawn bubble at the same visual scale as the headline below. It
- * loads eagerly because it is part of the first paint.
- *
- * Placement: it is the first block inside the centered hero column, so it
- * floats directly above the name at every breakpoint. The name follows it with
- * no extra margin, so the drawing hands the eye straight to the display type.
- */
+
 import thoughtBubble from "../../assets/hero/thought-bubble.webp";
 import { assetAltFromSpec } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";

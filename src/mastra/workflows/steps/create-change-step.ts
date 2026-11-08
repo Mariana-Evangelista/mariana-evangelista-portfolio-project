@@ -45,7 +45,6 @@ function normalizeSpecTasks(rawJson: unknown): unknown {
   return { ...rawJson, tasks: normalizedTasks };
 }
 
-
 export const createChangeStep = createStep({
   id: "create-change",
   inputSchema: z.object({
@@ -186,7 +185,7 @@ export const createChangeStep = createStep({
       "",
       ...tasks.map((t) =>
         [
-         
+
           `## ${t.title}`,
           "",
           `- [ ] ${t.id} [section:${t.sectionId || "global"}] ${t.description}`,

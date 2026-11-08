@@ -6,7 +6,6 @@ import type { PageSpec } from "../../../engine/schemas";
 
 type ScanViolation = { file: string; rule: string; line: number; snippet: string };
 
-// Compiled from raw strings so this scanner never matches its own source.
 const STYLE_TAG_PATTERN = new RegExp(String.raw`<\s*style\b`, "i");
 const INLINE_STYLE_PATTERN = new RegExp(String.raw`\sstyle\s*=\s*["']`, "i");
 
@@ -78,8 +77,7 @@ export async function scanSeo(worktreePath: string, pageSpec: PageSpec): Promise
   try {
     html = await readFile(htmlPath, "utf-8");
   } catch {
-    // Adapter-based builds (e.g. @astrojs/node) emit prerendered routes under
-    // dist/client, so fall back to that location before reporting a failure.
+
     try {
       html = await readFile(join(worktreePath, "dist", "client", "index.html"), "utf-8");
     } catch {
@@ -186,10 +184,6 @@ export async function scanSeo(worktreePath: string, pageSpec: PageSpec): Promise
     });
   }
 
-  // An empty `alt` is the correct markup for a decorative image, so only a
-  // missing attribute is a violation. Informative images (logos, meaningful
-  // illustrations) still need a name, and the asset `alt` in `page-spec.json`
-  // supplies it.
   $("img").each((_, el) => {
     const alt = $(el).attr("alt");
     const src = $(el).attr("src") || "unknown";

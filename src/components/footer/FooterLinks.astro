@@ -1,15 +1,5 @@
 ---
-/**
- * Footer navigation, mirroring the header.
- *
- * Five entries fill a two-row grid that flows by column: the first column
- * carries Home / About Me, the second Services / Projects, and the third
- * Contact Me — the same horizontal arrangement as the reference. The `<a>`
- * elements share the header's anchors and the same localized copy contract,
- * so a language switch updates them through the shared locale store. Focus
- * uses the dark paper ink instead of the global gold ring, which keeps the
- * indicator visible on the grey sheet.
- */
+
 import type { FooterLinksProps } from "../../types/footer";
 
 const { links, label, class: className } = Astro.props as FooterLinksProps;

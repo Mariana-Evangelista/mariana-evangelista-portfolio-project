@@ -8,9 +8,9 @@ interface TaskRunRow {
   project_id: string;
   change_id: string;
   task_id: string;
-  task_title: string,             
-  task_description: string, 
-  section_id: string,   
+  task_title: string,
+  task_description: string,
+  section_id: string,
   branch: string;
   worktree_path: string;
   base_ref: string;
@@ -37,8 +37,8 @@ export class TaskRunRepository {
         project_id TEXT NOT NULL,
         change_id TEXT NOT NULL,
         task_id TEXT NOT NULL,
-        task_title TEXT NOT NULL,            
-        task_description TEXT NOT NULL, 
+        task_title TEXT NOT NULL,
+        task_description TEXT NOT NULL,
         section_id TEXT NOT NULL,
         branch TEXT NOT NULL,
         worktree_path TEXT NOT NULL,
@@ -58,8 +58,8 @@ export class TaskRunRepository {
   create(run: TaskRun): void {
     this.db.prepare(`
       INSERT OR REPLACE INTO task_runs (
-        run_id, project_id, change_id, task_id,task_title,            
-        task_description, 
+        run_id, project_id, change_id, task_id,task_title,
+        task_description,
         section_id, branch, worktree_path,
         base_ref, commit_sha, pr_number, pr_url, status, attempts,
         created_at, updated_at, last_error
@@ -118,9 +118,9 @@ export class TaskRunRepository {
       projectId: row.project_id,
       changeId: row.change_id,
       taskId: row.task_id,
-      taskTitle: row.task_title,             
-      taskDescription: row.task_description, 
-      sectionId: row.section_id,  
+      taskTitle: row.task_title,
+      taskDescription: row.task_description,
+      sectionId: row.section_id,
       branch: row.branch,
       worktreePath: row.worktree_path,
       baseRef: row.base_ref,

@@ -51,11 +51,9 @@ export const FinalGateSchema = z.object({
   body: z.string(),
   pageSpec: z.any(),
   gateError: z.string().optional(),
-  changeId: z.string(), 
-  taskId: z.string(), 
+  changeId: z.string(),
+  taskId: z.string(),
 });
-
-
 
 export const finalCheckStep = createStep({
   id: "final-check",
@@ -86,7 +84,6 @@ export const finalCheckStep = createStep({
     body += `\n\n### 🚨 Errors detected in Quality Gates:\n\`\`\`\n${inputData.gateError}\n\`\`\`\n\n*The code has been committed to the worktree. Please review the errors above and perform a merge or a manual commit.*`;
     }
 
-
     return {
       runId: inputData.runId,
       worktreePath: inputData.worktreePath,
@@ -98,7 +95,7 @@ export const finalCheckStep = createStep({
       gateError: inputData.gateError,
       sectionId: inputData.sectionId,
       changeId: inputData.changeId,
-      taskId: inputData.taskId, 
+      taskId: inputData.taskId,
     };
   },
 });

@@ -32,7 +32,7 @@ export class GitHeadlessAdapter implements WorktreeAdapter {
         console.warn(`⚠️  Branch ${input.branch} already exists. Cleaning up and trying again...`);
         await execFileAsync("git", ["worktree", "prune"], { cwd: this.repoRoot });
         await execFileAsync("git", ["branch", "-D", input.branch], { cwd: this.repoRoot }).catch(() => {});
-        await createCmd(); 
+        await createCmd();
       } else {
         throw err;
       }

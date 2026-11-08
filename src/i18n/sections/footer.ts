@@ -1,12 +1,3 @@
-/**
- * Footer copy, sourced from the `footer` section of `page-spec.json`.
- *
- * The visible strings (name, role, the five nav labels, and the CTA) are read
- * through `copyFromSpec`, so editing the spec is enough to change the footer.
- * Only the accessible names for the two landmarks — chrome the spec does not
- * describe — are authored here, following the same contract as the header.
- */
-
 import type { FooterCopy, FooterNavItem } from "../../types/footer";
 import type { Locale, LocaleCopy } from "../../types/i18n";
 import { localizedText } from "../localized";
@@ -28,7 +19,6 @@ type FooterChromeCopy = Omit<FooterCopy, keyof FooterSpecCopy>;
 
 const specCopy = copyFromSpec<FooterSpecCopy>("footer", footerSpecKeys);
 
-/** Accessible names for landmarks that have no visible spec copy. */
 const chromeCopy: LocaleCopy<FooterChromeCopy> = {
   en: {
     primaryNavLabel: "Footer",
@@ -45,7 +35,6 @@ export const footerCopy: LocaleCopy<FooterCopy> = {
   "pt-BR": { ...specCopy["pt-BR"], ...chromeCopy["pt-BR"] },
 };
 
-/** Section anchors the footer nav points at, in header order. */
 export const footerNav: readonly FooterNavItem[] = [
   { key: "home", href: "#hero" },
   { key: "aboutMe", href: "#about-me" },
@@ -54,7 +43,6 @@ export const footerNav: readonly FooterNavItem[] = [
   { key: "contactMe", href: "#contact-me" },
 ];
 
-/** Nav entries resolved to href + localized text for the rendered locale. */
 export const footerLinks = (locale: Locale) =>
   footerNav.map((item) => ({
     href: item.href,

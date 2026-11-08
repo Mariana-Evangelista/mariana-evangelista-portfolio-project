@@ -2,26 +2,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { servicesCopy } from "../../utils/copy";
 
-// The SVG turbulence filters are expensive to rasterise across many viewport
-// reloads; keep headroom for the parallel local runs without hiding failures.
 test.describe.configure({ timeout: 60_000 });
-
-/**
- * Services contract (task 6.1).
- *
- * The slice is a heading plus four numbered entries printed on the torn-paper
- * band. Expected strings and alt text come from `page-spec.json`, so this spec
- * stays in sync when the copy changes.
- *
- * The paper is generated in CSS, so instead of looking for background images
- * the spec probes the `.rasgado--faixa` layers and their SVG filters. The band
- * is centred and inset from the viewport edges, with a 96rem cap; the list
- * inside stays on the 1440px content column. Geometry is verified on the
- * reference desktop viewport: the arrow points at the list from the right of
- * the heading and the four entries share one row. Below `xl` the grid folds to
- * two columns on the band; only phones (`xs`) drop the band and stack the
- * entries as torn cards.
- */
 
 interface SpecAsset {
   id: string;
@@ -50,7 +31,6 @@ const asset = (page: Page, assetId: string): Locator =>
 
 const positions = [1, 2, 3, 4] as const;
 
-/** Spec numbers travel as a list; the copy helper types them as text. */
 const numbers = servicesCopy.en.numbers as unknown as string[];
 
 const item = (page: Page, position: number): Locator =>
@@ -205,8 +185,6 @@ test.describe("services", () => {
       expect(band.x + band.width, label).toBeCloseTo(width - 24, 0);
     }
 
-    // Wide screens stop the sheet at 96rem and centre it instead of letting the
-    // paper grow with the viewport.
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
@@ -279,7 +257,7 @@ test.describe("services", () => {
       const label = `${width}px`;
 
       if (width >= 1280) {
-        // One row of four: same top edge, left to right.
+
         for (let index = 1; index < boxes.length; index += 1) {
           expect(Math.abs(boxes[index].y - boxes[0].y), label).toBeLessThan(2);
           expect(boxes[index].x, label).toBeGreaterThan(
@@ -287,14 +265,14 @@ test.describe("services", () => {
           );
         }
       } else if (width >= 640) {
-        // Two columns: pairs share a row and the second row starts below.
+
         expect(Math.abs(boxes[1].y - boxes[0].y), label).toBeLessThan(2);
         expect(Math.abs(boxes[2].x - boxes[0].x), label).toBeLessThan(2);
         expect(boxes[2].y, label).toBeGreaterThan(
           boxes[0].y + boxes[0].height,
         );
       } else {
-        // One column: every entry starts below the previous one.
+
         for (let index = 1; index < boxes.length; index += 1) {
           expect(boxes[index].y, label).toBeGreaterThan(
             boxes[index - 1].y + boxes[index - 1].height,

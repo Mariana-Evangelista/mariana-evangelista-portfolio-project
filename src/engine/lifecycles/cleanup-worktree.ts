@@ -43,7 +43,7 @@ export async function cleanupWorktree(
       try {
         await cp(source, target, { recursive: true });
       } catch (err: unknown) {
-     
+
         if ((err as NodeJS.ErrnoException).code !== "ENOENT") {
           console.warn(`⚠️ Failed to preserve ${relativePath}: ${(err as Error).message}`);
         }

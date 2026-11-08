@@ -1,20 +1,5 @@
 ---
-/**
- * Fixed site header.
- *
- * Full-bleed navy bar whose row centres on the 1512px `max-w-header` measure:
- * the ME anagram logo on the left gutter, the primary navigation in the middle
- * of the free space, and the language switcher plus gold pill CTA on the right.
- * Below `md` the nav collapses into the hamburger menu while the language
- * switcher moves next to the hamburger, keeping the header visible above the
- * overlay. Between `sm` and `md` the menu is a compact dropdown and the CTA
- * remains visible in the header row.
- *
- * Copy for both locales comes from `src/i18n/index.ts`. The rendered text is
- * the default locale; the other locale travels in data attributes and
- * `scripts/header-behavior.ts` swaps text without a reload, updating the
- * document language as it goes.
- */
+
 import HeaderRow from "./HeaderRow.astro";
 import MobileMenu from "./MobileMenu.astro";
 ---

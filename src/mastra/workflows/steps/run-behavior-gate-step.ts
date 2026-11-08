@@ -31,7 +31,7 @@ export const runBehaviorGateStep = createStep({
     } catch (err) {
       const error = err as { stdout?: string; stderr?: string };
       console.warn("⚠️ [run-behavior-gate] Behavior test failed.");
-      
+
        return {
         ...inputData,
         gateError: `Behavior Gate failed:\n${error.stdout}\n${error.stderr}`,

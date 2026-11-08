@@ -1,18 +1,5 @@
 ---
-/**
- * The four contact destinations, printed as icon-plus-value rows.
- *
- * `address` is the semantic home for contact information, so the list needs no
- * extra landmark or invented heading. Each value is both the visible label and
- * the accessible name, which keeps the rows honest: a screen reader hears the
- * same email, phone number, or profile URL the visitor reads.
- *
- * The icon is decorative and hidden from assistive technology. External
- * profiles open in a new tab with `rel="noopener noreferrer"`; the email and
- * phone rows use `mailto:` and `tel:` destinations built by
- * `utils/channels.ts`. Visible strings come from the spec through the channel
- * entry, never from this component.
- */
+
 import type { ContactChannelsProps } from "../../types/contact-me";
 import { contactChannelIcon } from "./utils/channel-icons";
 

@@ -1,24 +1,5 @@
 ---
-/**
- * Contact Me slice.
- *
- * The page closes on the invitation that the header CTA has been pointing at:
- * the heading with its sketched emphasis strokes, one support sentence, the
- * four contact channels, and the ringing vintage phone on the right.
- *
- * On desktop the copy block and the phone share a centred 56rem measure, so the
- * heading lands inside the page rather than against the gutter and the drawing
- * has room to sit beside the contact rows. The sketch is inset from the right
- * edge at `xl` to match the reference, where the phone floats near the middle
- * of the column instead of hugging the measure. Below `md` the phone drops
- * under the contact rows and centres, while the copy keeps the standard content
- * gutter.
- *
- * All visible strings come from the `contact-me` section of `page-spec.json`
- * through `contactCopy`; the channel builder only derives hrefs from those
- * values. The torn-paper `SectionDivider` closes the slice and is the seam
- * between the page and the footer that follows.
- */
+
 import phone from "../../assets/contactme/vintage-phone.webp";
 import ContactChannels from "./ContactChannels.astro";
 import ContactHeading from "./ContactHeading.astro";

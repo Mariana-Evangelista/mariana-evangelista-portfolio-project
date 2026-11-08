@@ -1,19 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-/**
- * Hero responsive contract (task 4.1).
- *
- * The visual snapshots cover 375px, 768px, and 1440px in the default locale.
- * This spec widens the net: small foldables (280px), the `sm` range where the
- * action pair sits in a row, both locales, and the `md`/`xl` transitions.
- *
- * It guards the two failures that are invisible in the committed snapshots:
- * - the hero headline outgrowing the section and being clipped below 320px;
- * - the coffee sketch pushed off-screen by the longer pt-BR action labels.
- *
- * It also guards the action pair: below `sm` the buttons stack and the
- * secondary link hides its arrow; from `sm` the row and arrow return.
- */
 const viewports = [
   { width: 280, height: 800 },
   { width: 320, height: 800 },
@@ -30,8 +16,7 @@ test.describe("hero responsiveness", () => {
   test("keeps every hero element inside the viewport in both locales", async ({
     page,
   }, testInfo) => {
-    // Layout is viewport-driven and identical across the three Playwright
-    // projects, so the matrix runs once on desktop instead of three times.
+
     test.skip(
       testInfo.project.name !== "desktop",
       "The viewport matrix only needs to run once.",
@@ -86,8 +71,6 @@ test.describe("hero responsiveness", () => {
 
         const label = `${width}px ${locale}`;
 
-        // The section clips overflow, so document-level scroll width alone
-        // would hide a headline or decoration that runs past the edge.
         expect(geometry.documentWidth, label).toBeLessThanOrEqual(
           geometry.viewportWidth,
         );

@@ -62,7 +62,7 @@ export const createWorktreeStep = createStep({
 
     const repo = getTaskRunRepository();
     const now = new Date().toISOString();
-    
+
     repo.create({
       runId: inputData.runId,
       projectId: inputData.projectId,

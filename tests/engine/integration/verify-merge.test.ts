@@ -4,7 +4,6 @@ import type { TaskRunRepository } from "../../../src/engine/persistence/task-run
 import type { PullRequestAdapter } from "../../../src/engine/adapters/pr-adapter";
 import { verifyMergeLogic } from "../../../src/mastra/workflows/steps/verify-merge-step";
 
-
 function makeDeps(overrides: {
   state?: "OPEN" | "MERGED" | "CLOSED";
   mergeSha?: string | null;

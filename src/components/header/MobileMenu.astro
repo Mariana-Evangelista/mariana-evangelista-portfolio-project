@@ -1,23 +1,5 @@
 ---
-/**
- * Full-screen mobile navigation overlay.
- *
- * Rendered next to the header row so it covers the viewport below the fixed
- * header (which stays visible above it). `hidden` keeps the overlay out of the
- * accessibility tree and the tab order while closed; the hamburger in
- * `HeaderRow.astro` toggles it and swaps between the menu and close icons.
- *
- * The overlay holds the complete navigation, including the CTA, so nothing in
- * the compact header is repeated here. Every entry shares the same localized
- * copy contract as the desktop nav.
- *
- * The panel starts exactly at the header's lower edge. Below `sm` it uses the
- * full remaining viewport height; between `sm` and `md` the desktop row does
- * not fit yet, so the same panel becomes a compact dropdown anchored under the
- * header. The header CTA stays visible in that range, so the dropdown never
- * hides the primary action. Bottom padding follows the device safe area on
- * phones, keeping the CTA above the home indicator.
- */
+
 import CtaButton from "../ui/CtaButton.astro";
 import {
   headerCopy,

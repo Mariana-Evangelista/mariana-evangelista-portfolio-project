@@ -1,25 +1,5 @@
 ---
-/**
- * Projects slice.
- *
- * The section reads the project list from `src/static-data/projects.json`,
- * pairs both locales in `buildProjectEntries`, and prints one card per project
- * with `.map()`. No project is authored in this template: editing the JSON is
- * enough to add, remove, translate or relink a showcase entry.
- *
- * The card column is capped at 70rem and centred inside the 1440px content
- * column, matching the reference where the preview sits inset from the section
- * gutters. Above it, the header stage (`ProjectsHeader`) centres the gold
- * title, draws the sketch underline beneath it, and anchors the phone mockup
- * and the UI asset sheet in the two corners. The list opens after a generous
- * desktop pause so the drawings and the title read as one composition before
- * the first preview.
- *
- * The heading is the section's accessible name and comes from the `projects`
- * section of `page-spec.json`; project content is data and arrives localized
- * from the resolver. The torn-paper `SectionDivider` closes the slice and is
- * the visual seam between Projects and the Contact section that follows.
- */
+
 import ProjectCard from "./ProjectCard.astro";
 import ProjectsHeader from "./ProjectsHeader.astro";
 import { buildProjectEntries } from "./utils/entries";

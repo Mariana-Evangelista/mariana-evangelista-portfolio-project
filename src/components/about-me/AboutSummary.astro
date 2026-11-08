@@ -1,25 +1,5 @@
 ---
-/**
- * The About Me heading and the sketched arrow.
- *
- * The arrow is drawn to point back at the name the visitor just read, so it is
- * placed above the heading and shifted left into the gap between the columns.
- * Below `lg` the layout is vertical and the arrow would point at the photo
- * instead of the heading, so it is hidden. From `lg` it is anchored to the
- * heading block and lifted above it with `bottom-full`, which lets the
- * transparent part of its canvas overlap the heading line box and keeps the
- * drawn arrow at the reference distance from the text without adding to the
- * column height — both sides of the horizontal row stay vertically centered on
- * their content. The horizontal translate only leans it into the gutter, so it
- * never covers the polaroids. Each breakpoint sizes the sketch against the
- * heading it annotates, so the arrow keeps the reference scale instead of
- * growing with the viewport.
- *
- * The heading keeps the display ramp compact on the small viewports and only
- * steps up once the row has room, so it never dwarfs the photo beside it.
- * The heading is the section's accessible name, referenced by the parent via
- * `aria-labelledby`.
- */
+
 import arrow from "../../assets/aboutme/left-arrow.webp";
 import AboutSketch from "./AboutSketch.astro";
 import { aboutMeCopy, assetAltFromSpec, localizedText } from "../../i18n";

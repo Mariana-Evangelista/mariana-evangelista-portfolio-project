@@ -70,7 +70,7 @@ export const implementAndGateStep = createStep({
           )
         }
       };
-      
+
       filteredVisualTree = {
         ...visualTree,
         sections: visualTree.sections.filter(
@@ -82,9 +82,9 @@ export const implementAndGateStep = createStep({
         ...pageSpec,
         content: { ...pageSpec.content, sections: [] }
       };
-      filteredVisualTree = { 
-        ...visualTree, 
-        sections: [] 
+      filteredVisualTree = {
+        ...visualTree,
+        sections: []
       };
     }
 
@@ -135,7 +135,7 @@ export const implementAndGateStep = createStep({
     === 📏 STYLING & LAYOUT RULES (CRITICAL) ===
     - RELATIVE UNITS ONLY: NEVER use 'px'. Always use 'rem', 'em', '%', 'vw', 'vh', or Tailwind spacing classes (p-4, m-8, gap-2, etc.).
     - TYPOGRAPHY: Use Tailwind's native text scale ('text-sm', 'text-base', 'text-lg', 'text-xl', etc.). NEVER use custom font-size.
-    - BREAKPOINTS: Use ONLY Tailwind's native breakpoints ('sm:', 'md:', 'lg:', 'xl:', '2xl:'). 
+    - BREAKPOINTS: Use ONLY Tailwind's native breakpoints ('sm:', 'md:', 'lg:', 'xl:', '2xl:').
     - MOBILE MENU: Must ONLY be visible on screens smaller than or equal to 'sm'. Use classes like 'sm:hidden' for the menu button and 'hidden sm:flex' for the desktop nav.
     - HEADER/NAVBAR/TOPBAR SPECIFIC RULE:
       - Do NOT use 'max-width' containers for the header.
@@ -149,7 +149,7 @@ export const implementAndGateStep = createStep({
     - NEVER hardcode 'px' values.
     - Do NOT use 'grid' for simple row/column layouts.
     - Do NOT put types inside component files; use 'src/types/'.
-    - If you create or update tests, place them ONLY in 'tests/project/'. 
+    - If you create or update tests, place them ONLY in 'tests/project/'.
     - Do NOT touch files in 'tests/engine/'. Those are engine infrastructure tests.
 
     === 🎯 ROOT ELEMENT ID ===

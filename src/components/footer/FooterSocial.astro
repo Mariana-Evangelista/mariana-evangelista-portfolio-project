@@ -1,20 +1,5 @@
 ---
-/**
- * Icon-only social links on the footer sheet.
- *
- * The row is a real navigation landmark, but its entries carry no visible
- * text: each anchor takes its accessible name from the contact value it
- * points at (email address, phone number, or profile URL). Glyphs are
- * decorative and use the navy `surface-canvas` ink, which reads as one tone
- * with the paper text instead of a separate chip on the sheet. Hover swaps
- * that relative weight: the glyph gains a navy chip and pale fiber ink, so the
- * interactive state is more prominent than the resting one. The padding is
- * offset by a matching negative margin so the enlarged target does not move
- * the glyph inside the row.
- *
- * The links reuse the destinations resolved for the Contact Me slice, so the
- * footer never keeps a second copy of an address or profile URL.
- */
+
 import type { FooterSocialProps } from "../../types/footer";
 import { footerSocialIcon } from "./utils/social-links";
 

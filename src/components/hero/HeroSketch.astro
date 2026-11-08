@@ -1,24 +1,5 @@
 ---
-/**
- * Shared renderer for the hero's hand-drawn sketches.
- *
- * Task 4.2 places four assets around the copy — the greeting bubble above the
- * name, the lamp to the right of the support sentence, the underline beneath
- * it, and the coffee cup to the left of the action pair. Only the placement
- * differs, so the rendering contract lives here once:
- *
- * - sketches are decorative unless the PageSpec gives them alt text. Without
- *   alt text they are hidden from assistive technology and announced by the
- *   copy they accompany; the greeting bubble keeps its meaningful PageSpec alt
- * - every sketch keeps `pointer-events-none` and `select-none`, so an
- *   absolutely positioned drawing can never eat a tap or drag-selection
- * - sizing stays in relative units and is passed by the caller, which keeps
- *   the drawn edge in scale with the text it belongs to
- *
- * The measurements are intentionally not owned by this component: the bubble
- * belongs to the headline block, the lamp and underline to `SupportLine`, and
- * the cup to `HeroActions`.
- */
+
 import { Image } from "astro:assets";
 import type { HeroSketchProps } from "../../types/hero";
 
@@ -33,18 +14,12 @@ const {
   sizes,
 }: HeroSketchProps = Astro.props as HeroSketchProps;
 
-/** No alt text means the PageSpec treats the sketch as decorative. */
 const decorative = alt === undefined;
 
 const classes = ["pointer-events-none h-auto select-none", width, className]
   .filter(Boolean)
   .join(" ");
 
-/**
- * The source is rendered at twice the largest display width. Declaring the
- * layout lets Astro emit a srcset; the caller supplies the width per
- * breakpoint so a 1x screen does not download the 2x file.
- */
 const responsive = sizes
   ? {
       layout: "constrained" as const,

@@ -4,19 +4,9 @@ import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
 import { headerCopy } from "../../utils/copy";
 
-/**
- * Locale resolution contract.
- *
- * The language must be decided on the server, before the document is sent, so
- * the first paint never shows the wrong language. These checks inspect the raw
- * HTML response (no client JavaScript) to prove the rendered markup — body copy
- * and SEO metadata alike — already follows the negotiated locale.
- */
-
 const { seo } = pageSpec;
 const seoPt = seo.translations["pt-BR"];
 
-/** Reads the rendered title, ignoring the localization data attributes. */
 const titleOf = (html: string): string | undefined =>
   html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1];
 

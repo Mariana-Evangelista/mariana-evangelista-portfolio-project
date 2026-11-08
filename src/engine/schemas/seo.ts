@@ -1,10 +1,5 @@
 import { z } from "zod";
 
-/**
- * Per-language overrides for the SEO copy that changes with the document
- * language. The flat fields on `SeoSchema` remain the default-language copy,
- * so specs and validators that only know the original shape keep working.
- */
 const SeoTranslationSchema = z.object({
   title: z.string().min(1).optional(),
   description: z.string().min(1).optional(),

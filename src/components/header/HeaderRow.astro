@@ -1,16 +1,5 @@
 ---
-/**
- * The fixed row itself.
- *
- * The header keeps its navy bar full-bleed but centres the row on its own
- * 1512px (`max-w-header`) measure, slightly wider than the 1440px content
- * column used by `main`. Logo on the left gutter, desktop nav (from `md`) in
- * the middle of the free space, and the action cluster (language switcher,
- * desktop CTA, hamburger) on the right gutter. `MenuButton.astro` opens the
- * overlay rendered next to this row by `MobileMenu.astro`. The CTA stays
- * visible from `sm` upwards so the compact dropdown never hides the primary
- * action.
- */
+
 import logo from "../../assets/shared/logo.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import LanguageToggle from "./LanguageToggle.astro";

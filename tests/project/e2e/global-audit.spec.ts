@@ -1,20 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { waitForVisualStability } from "../../utils/stability";
 
-/**
- * Global verification pass (task 10.2).
- *
- * The slice specs prove each section in isolation. This spec checks the seams
- * the visitor actually experiences across the 1440px reference width, the
- * tablet breakpoint, and a phone: no horizontal overflow, readable text on both
- * the navy canvas and the torn-paper sheets, a visible focus indicator on the
- * skip-link target, and a reduced-motion path that really disables smooth
- * scrolling instead of being outranked by a utility class.
- *
- * The viewport matrix runs once on desktop because geometry and paint order do
- * not depend on the Playwright project, and the screenshots are attached to the
- * report as evidence for each width.
- */
 const viewports = [
   { name: "desktop-1440", width: 1440, height: 1024 },
   { name: "tablet-768", width: 768, height: 1024 },
@@ -44,15 +30,12 @@ test.describe("global verification pass", () => {
         metrics.clientWidth,
       );
 
-      // The fixed header stays painted at the top of every width.
       const header = page.locator("#header");
       await expect(header, name).toBeVisible();
 
       const headerBox = await header.boundingBox();
       expect(headerBox?.y, `${name} header offset`).toBe(0);
 
-      // The navigation seam: phones use the trigger and the overlay, while the
-      // tablet and desktop widths render the inline nav and the header CTA.
       const menuButton = page.locator("#mobile-menu-button");
       const desktopNav = page.locator("#header nav").first();
 
@@ -174,8 +157,7 @@ test.describe("global verification pass", () => {
         let accumulated: Color = { red: 0, green: 0, blue: 0, alpha: 0 };
 
         while (node) {
-          // Torn-paper sheets paint through a sibling pseudo-element, so the
-          // text ancestor chain never reaches their surface colour directly.
+
           if (node.classList.contains("rasgado")) {
             return blend(paper, accumulated);
           }

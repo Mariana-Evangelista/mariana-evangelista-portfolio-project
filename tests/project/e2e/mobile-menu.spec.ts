@@ -1,14 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { headerCopy, logoAlt } from "../../utils/copy";
 
-/**
- * Mobile menu slice contract (task 3.1).
- *
- * The hamburger opens a full-screen overlay below the fixed header. The header
- * row itself never scrolls away or gets covered: the logo stays on the far
- * left, and the language switcher sits immediately before the hamburger. The
- * overlay repeats every nav link plus the CTA and is fully keyboard operable.
- */
 test.describe("header — mobile menu", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
@@ -40,17 +32,15 @@ test.describe("header — mobile menu", () => {
     const menuBox = await menu.boundingBox();
     expect(menuBox?.x).toBe(0);
     expect(menuBox?.width).toBe(375);
-    // Starts exactly where the fixed header ends and reaches the bottom edge.
+
     expect(menuBox?.y).toBe(96);
     expect((menuBox?.y ?? 0) + (menuBox?.height ?? 0)).toBe(812);
 
-    // The header is still painted above the overlay.
     await expect(header).toBeVisible();
     const headerZ = await header.evaluate((el) => getComputedStyle(el).zIndex);
     const menuZ = await menu.evaluate((el) => getComputedStyle(el).zIndex);
     expect(Number(headerZ)).toBeGreaterThan(Number(menuZ));
 
-    // Logo hugs the left gutter; language switcher sits beside the hamburger.
     const logo = header.getByRole("img", { name: logoAlt });
     const language = page.locator("#language-toggle");
     await expect(logo).toBeVisible();
@@ -69,7 +59,6 @@ test.describe("header — mobile menu", () => {
       375 - 16,
     );
 
-    // Five nav links plus the CTA travel in the overlay.
     await expect(menu.getByRole("link")).toHaveCount(6);
     await expect(menu.getByRole("link")).toHaveText([
       headerCopy.en.home,
@@ -86,8 +75,7 @@ test.describe("header — mobile menu", () => {
     page,
     browserName,
   }) => {
-    // Safari/WebKit only tabs through form controls unless the visitor turns on
-    // full keyboard access, so link-to-link traversal is only assertable here.
+
     test.skip(
       browserName === "webkit",
       "WebKit does not tab through links by default.",
@@ -102,7 +90,6 @@ test.describe("header — mobile menu", () => {
     const firstLink = menu.getByRole("link").first();
     await expect(firstLink).toBeFocused();
 
-    // Walk the whole menu: five links, then the CTA.
     for (const label of [
       headerCopy.en.aboutMe,
       headerCopy.en.services,
@@ -114,13 +101,11 @@ test.describe("header — mobile menu", () => {
       await expect(menu.getByRole("link", { name: label })).toBeFocused();
     }
 
-    // Tabbing past the CTA wraps to the first control in the header.
     await page.keyboard.press("Tab");
     await expect(
       page.locator("#header").getByRole("link", { name: logoAlt }),
     ).toBeFocused();
 
-    // Shift+Tab from the first control wraps back to the CTA.
     await page.keyboard.press("Shift+Tab");
     await expect(
       menu.getByRole("link", { name: headerCopy.en.cta }),

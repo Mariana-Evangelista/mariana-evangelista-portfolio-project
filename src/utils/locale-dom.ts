@@ -1,22 +1,10 @@
-/**
- * Binds the shared locale store to the document.
- *
- * Sections render their copy once, in the default locale, and attach the
- * alternate locale through data attributes (`localizedText` / `localizedAria`).
- * This module is the single place that walks those attributes and rewrites the
- * live DOM, so adding a section never adds another language switcher or a
- * second copy of the markup.
- */
-
 import type { Locale } from "../types/i18n";
 
-/** Suffix used in the data attributes for each locale. */
 const attributeSuffix = (locale: Locale): "en" | "pt-br" =>
   locale === "pt-BR" ? "pt-br" : "en";
 
 const hasDocument = (): boolean => typeof document !== "undefined";
 
-/** Reads `<prefix>-<locale>` from an element. */
 const localizedAttribute = (
   element: Element,
   prefix: string,
@@ -24,7 +12,6 @@ const localizedAttribute = (
 ): string | null =>
   element.getAttribute(`${prefix}-${attributeSuffix(locale)}`);
 
-/** Attribute-backed copy targets, kept in one table so new ones are explicit. */
 const ATTRIBUTE_BINDINGS = [
   {
     selector: "[data-i18n-aria-en]",
@@ -53,10 +40,6 @@ const ATTRIBUTE_BINDINGS = [
   },
 ] as const;
 
-/**
- * Applies `locale` to every localized node on the page and mirrors it on the
- * document element (`lang` plus `data-locale` for styling hooks).
- */
 export const applyDocumentLocale = (locale: Locale): void => {
   if (!hasDocument()) return;
 

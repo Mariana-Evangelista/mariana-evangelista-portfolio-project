@@ -14,5 +14,5 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     testTimeout: 30_000,
   },
-  
+
 });

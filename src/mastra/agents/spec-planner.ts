@@ -21,10 +21,10 @@ export function createSpecPlanner(): AcpAgent {
     id: "spec-planner",
     name: "Spec Planner",
     description: "Given a PageSpec, produces a JSON list of tasks.",
-    command: "cmd.exe", 
+    command: "cmd.exe",
     args: ["/c", "opencode", "acp"],
     cwd: process.cwd(),
     persistSession: false,
-   
+
   });
 }

@@ -20,7 +20,7 @@ export const createPullRequestTool = createTool({
     number: z.number(),
     url: z.string(),
     state: z.enum(["OPEN", "MERGED", "CLOSED"]),
-    created: z.boolean(), 
+    created: z.boolean(),
   }),
   execute: async (inputData) => {
     const { worktreePath, branch, baseBranch, title, body } = inputData;

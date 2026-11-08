@@ -1,23 +1,8 @@
 import { test, expect } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 
-/**
- * Page-level contract for task 10.1.
- *
- * Every expected value comes from `page-spec.json`, so editing the spec updates
- * both the rendered `<head>` and this test. The checks cover the acceptance
- * criteria: exact metadata, section order, and a single, sequential heading
- * outline.
- */
-
 const { seo } = pageSpec;
 
-/**
- * Body sections in the order the reference reads top to bottom. The order is
- * authored in `page-spec.json` (`order` on every section), so editing the spec
- * updates the route and this expectation together instead of leaving a second
- * hand-maintained list behind.
- */
 const SECTION_ORDER = [...pageSpec.content.sections]
   .sort((left, right) => left.order - right.order)
   .map((section) => section.id);

@@ -1,17 +1,5 @@
 ---
-/**
- * Hamburger trigger for the mobile navigation overlay.
- *
- * The button owns both icons; `scripts/header-behavior.ts` toggles the
- * `hidden` utility between them and swaps the accessible name between the
- * localized "open" and "close" labels. Keeping the trigger in its own
- * component leaves `HeaderRow.astro` responsible for layout only and gives the
- * overlay a single, predictable control to point `aria-controls` at.
- *
- * The icon stays visually on the right gutter while `min-h-5` and `pl-3`
- * enlarge the hit area to 48 by 48, so the target clears the minimum touch
- * size without moving the drawn glyph.
- */
+
 import { FiMenu, FiX } from "react-icons/fi";
 
 import { headerCopy } from "../../i18n";
@@ -19,8 +7,6 @@ import { headerCopy } from "../../i18n";
 const locale = Astro.locals.locale;
 const text = headerCopy[locale];
 
-// The accessible name depends on both locale and open state, so every
-// combination travels in data attributes.
 const menuLabels = {
   "data-open-menu-en": headerCopy.en.openMenuLabel,
   "data-open-menu-pt-br": headerCopy["pt-BR"].openMenuLabel,

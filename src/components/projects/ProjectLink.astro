@@ -1,17 +1,5 @@
 ---
-/**
- * One project destination, printed as an icon plus the destination host.
- *
- * The icon is chosen from `link.type` by `projectLinkIcon`, so the data file
- * never imports a glyph and adding a new link type only touches the icon table.
- * The visible label is the host derived from the URL: the data file stores no
- * presentation copy, so no language needs to be authored for it.
- *
- * The glyph is decorative and hidden from assistive technology. The accessible
- * name combines the data-provided type with the visible host, so a screen
- * reader hears which destination family the icon represents without any extra
- * translated copy.
- */
+
 import type { ProjectLinkProps } from "../../types/projects";
 import { projectLinkIcon } from "./utils/link-icons";
 

@@ -1,24 +1,5 @@
 ---
-/**
- * One numbered service inside the paper list.
- *
- * The entry reads top to bottom: the marker circle, the service name, and the
- * description. The gap under the title is one full spacing step, matching the
- * reference where the paragraph breathes away from the name instead of hugging
- * its baseline. All three strings come from the section copy object, so the
- * language switcher can swap them in place; the attributes of the inner spans
- * are the ones the shared locale store rewrites.
- *
- * The marker is decorative — a numbered badge the reference uses to pace the
- * four entries — so it is hidden from assistive technology instead of being
- * read out twice next to the service name.
- *
- * On phones the entry is also a torn-paper card: `.rasgado--card` adds the
- * light fiber border, the grain-free solid sheet, alternating tilt and a
- * per-position filter silhouette. From `sm` the shared CSS strips the card
- * chrome away and the same markup sits directly on the torn band. Text uses
- * the dark paper ink token, which keeps contrast above 4.5:1 on `#8B8B8B`.
- */
+
 import type { ServiceItemProps } from "../../types/services";
 
 const { service } = Astro.props as ServiceItemProps;

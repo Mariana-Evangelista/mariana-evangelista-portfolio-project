@@ -1,17 +1,5 @@
 ---
-/**
- * The Projects title and its hand-drawn underline.
- *
- * The underline is the section's drawn accent: it repeats the hero's treatment
- * so the two display headings read as part of the same sketchbook. It sits
- * centred under the title, one spacing step below the line box, and scales
- * with the title at each breakpoint instead of growing with the viewport.
- *
- * The heading is the section's accessible name, referenced by the parent via
- * `aria-labelledby`; its text comes from the `projects` section of
- * `page-spec.json`. The underline is decorative and takes its accessible name
- * from the PageSpec asset list.
- */
+
 import underline from "../../assets/shared/underline.webp";
 import ProjectsSketch from "./ProjectsSketch.astro";
 import { assetAltFromSpec, localizedText, projectsCopy } from "../../i18n";

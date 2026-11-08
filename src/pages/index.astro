@@ -1,13 +1,5 @@
 ---
-/**
- * Landing page.
- *
- * Owns the document itself: `<html>`, the `<head>` metadata (SEO, fonts,
- * icons), and the `<body>` defaults. The visible sections are assembled in
- * order by `components/global/index.astro`; the fixed header and the page
- * landmarks live in `layouts/Default.astro`, which also receives the footer
- * through its named slot.
- */
+
 import "../styles/global.css";
 import SeoHead from "../components/seo/SeoHead.astro";
 import PageSections from "../components/global/index.astro";
@@ -16,18 +8,8 @@ import Footer from "../components/footer/index.astro";
 import Default from "../layouts/Default.astro";
 import { defaultLocale } from "../i18n/locale";
 
-/**
- * The middleware resolves the locale from the saved choice and the browser
- * language before this route renders, so `<html lang>` and every section paint
- * in the visitor's language on the first byte.
- */
 const locale = Astro.locals.locale ?? defaultLocale;
 
-/**
- * Only the faces used by the first paint are preloaded. The handwritten face
- * belongs to the service numbers below the fold and Roboto Mono is not used
- * by the page at all, so preloading them would compete with the hero.
- */
 const fontPreloads = [
   "josefin-sans.woff2",
   "bbh-bartle-400.woff2",

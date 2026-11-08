@@ -2,15 +2,6 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { contactMeCopy } from "../../utils/copy";
 
-/**
- * Contact Me contract (task 8.1).
- *
- * The slice closes the page with a heading, one support sentence, four contact
- * rows, and the vintage phone illustration. Expected strings and alt text come
- * from `page-spec.json`, so this spec stays in sync when the copy changes.
- * Destinations are derived from the same values instead of being repeated.
- */
-
 interface SpecAsset {
   id: string;
   path: string;
@@ -120,8 +111,7 @@ test.describe("contact me", () => {
     const phone = sketch(page, "contact-phone-illustration");
 
     if (testInfo.project.name === "mobile") {
-      // The drawings are decorative, so the narrow layout drops both instead
-      // of squeezing them against the copy.
+
       await expect(emphasis).toBeHidden();
       await expect(phone).toBeHidden();
       return;
@@ -144,16 +134,12 @@ test.describe("contact me", () => {
     const list = await boxOf(page.locator("#contact-me address"));
     const phone = await boxOf(sketch(page, "contact-phone-illustration"));
 
-    // Reading order: heading, then support, then the contact rows.
     expect(heading.y).toBeLessThan(support.y);
     expect(support.y).toBeLessThan(list.y);
 
-    // The phone sits to the right of the contact rows instead of pushing the
-    // copy around.
     expect(phone.x).toBeGreaterThan(list.x + list.width);
     expect(phone.x + phone.width).toBeLessThanOrEqual(1440);
 
-    // The emphasis strokes annotate the heading from above and slightly left.
     const emphasis = await boxOf(sketch(page, "contact-emphasis"));
 
     expect(emphasis.y).toBeLessThan(heading.y);

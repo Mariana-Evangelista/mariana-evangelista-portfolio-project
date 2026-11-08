@@ -23,14 +23,14 @@ export const openPrStep = createStep({
     body: z.string(),
     pageSpec: z.any(),
     gateError: z.string().optional(),
-    changeId: z.string(), 
+    changeId: z.string(),
     taskId: z.string(),
   }),
   outputSchema: z.object({
     runId: z.string(),
     prNumber: z.number(),
     prUrl: z.string(),
-    changeId: z.string(), 
+    changeId: z.string(),
     taskId: z.string(),
   }),
   resumeSchema: z.object({

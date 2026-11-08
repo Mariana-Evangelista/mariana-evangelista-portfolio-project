@@ -1,13 +1,3 @@
-/**
- * Services copy, sourced from the `services` section of `page-spec.json`.
- *
- * The strings are not duplicated here: `copyFromSpec` reads the heading and
- * the four title/description pairs from the spec for both locales, while
- * `listFromSpec` reads the numbered markers. Editing the spec is enough to
- * change the section. The key list makes the component contract explicit and
- * fails the build if the spec stops providing one of them.
- */
-
 import type { ServicesCopy } from "../../types/services";
 import { copyFromSpec, listFromSpec } from "../page-spec";
 

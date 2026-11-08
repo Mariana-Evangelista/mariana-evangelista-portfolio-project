@@ -5,14 +5,6 @@ import { join } from "node:path";
 import { scanSeo } from "../../../src/mastra/workflows/steps/gate-utils";
 import type { PageSpec } from "../../../src/engine/schemas";
 
-/**
- * Scanner contract for the image alt rule.
- *
- * An empty `alt` is valid markup for a decorative image, so the gate must only
- * fail when the attribute is missing. Informative images keep their spec-driven
- * alt text, which is asserted separately by the project e2e specs.
- */
-
 const spec = { seo: {} } as unknown as PageSpec;
 
 const page = (body: string) => `<!doctype html>

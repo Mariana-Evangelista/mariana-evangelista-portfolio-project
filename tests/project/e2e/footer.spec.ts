@@ -1,14 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { footerCopy, logoAlt } from "../../utils/copy";
 
-/**
- * Footer contract (task 9.1).
- *
- * Expected strings come from `page-spec.json`, so the spec stays in sync when
- * the copy changes. The navigation is compared against the header rather than
- * restating the anchors, which is exactly the "mirrors the header" promise.
- */
-
 const NAV_KEYS = ["home", "aboutMe", "services", "projects", "contactMe"] as const;
 
 const footerNav = (page: Page) =>
@@ -83,8 +75,6 @@ test.describe("footer", () => {
     const cta = await boxOf(footerCta(page));
     const links = await boxOf(page.locator("#footer [data-footer-nav]"));
 
-    // Brand and CTA share the first row, pinned to the content edges by
-    // `justify-between`; the links row starts at the same left edge.
     expect(brand.y).toBeLessThan(cta.y + cta.height);
     expect(cta.y).toBeLessThan(brand.y + brand.height);
     expect(Math.abs(brand.x - links.x)).toBeLessThanOrEqual(1);
@@ -92,13 +82,10 @@ test.describe("footer", () => {
       Math.abs(cta.x + cta.width - (links.x + links.width)),
     ).toBeLessThanOrEqual(1);
 
-    // The links take the full measure on a second row below both.
     expect(links.y).toBeGreaterThanOrEqual(
       Math.max(brand.y + brand.height, cta.y + cta.height),
     );
 
-    // The sm composition is a breakpoint band: below it the three groups keep
-    // stacking in DOM order.
     await page.setViewportSize({ width: 639, height: 900 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
@@ -119,8 +106,6 @@ test.describe("footer", () => {
     await expect(footer).toHaveClass(/rasgado--rodape/);
     await expect(footer.locator(".rasgado__fundo")).toHaveCount(1);
 
-    // The sheet starts below the element top, so the navy canvas shows above
-    // the tear and the edge can rise and fall with the shared paper filters.
     const paper = await footer.locator(".rasgado__fundo").evaluate((layer) => {
       const style = getComputedStyle(layer, "::before");
 
@@ -130,7 +115,6 @@ test.describe("footer", () => {
     expect(paper.filter).toContain("rasgado-");
     expect(Number.parseFloat(paper.top)).toBeGreaterThan(0);
 
-    // No raster paper is allowed: the only image in the footer is the logo.
     const images = await footer.locator("img").evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("src")),
     );
@@ -144,8 +128,6 @@ test.describe("footer", () => {
       .first()
       .evaluate((link) => getComputedStyle(link).color);
 
-    // The glyphs carry the navy canvas ink directly on the paper, so the
-    // assertion probes the utility instead of restating the hex value.
     const inkToken = await page.evaluate(() => {
       const probe = document.createElement("span");
       probe.className = "text-surface-canvas";

@@ -5,7 +5,7 @@ const agent = new AcpAgent({
   id: "smoke",
   name: "Smoke",
   description: "ACP smoke test",
-  command: "cmd.exe", 
+  command: "cmd.exe",
   args: ["/c", "opencode", "acp"],
   cwd: process.cwd(),
   persistSession: false

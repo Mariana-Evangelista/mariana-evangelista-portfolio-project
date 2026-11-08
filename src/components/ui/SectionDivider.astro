@@ -1,24 +1,5 @@
 ---
-/**
- * Torn-paper separator that closes a section and opens the next one.
- *
- * The seam is drawn in CSS: the shared `.rasgado--separador` classes displace
- * two solid layers with the SVG filters from `TornPaperFilters.astro`, leaving
- * an organic bottom edge without an image or JavaScript. The component is
- * purely decorative, so it stays out of the accessibility tree; it has no
- * content and no accessible name to announce.
- *
- * The page's main landmark spans the full viewport width, so the strip already
- * runs edge to edge without negative margins or `w-screen`, which would include
- * the scrollbar and introduce horizontal overflow.
- *
- * The area uncovered by the torn edge is transparent by default, so the page
- * canvas shows through. Set `--rasgado-seguinte` on the divider (from a class
- * passed in) when the following section uses a different background.
- *
- * Pass a `class` to add vertical rhythm around the divider; the torn strip
- * itself stays full width and keeps the low separator height.
- */
+
 interface Props {
   class?: string;
 }

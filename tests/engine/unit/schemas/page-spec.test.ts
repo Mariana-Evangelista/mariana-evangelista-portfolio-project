@@ -3,7 +3,6 @@ import { PageSpecSchema } from "../../../../src/engine/schemas";
 import validFixture from "../../fixtures/valid/landing-page-example.json" with { type: "json" };
 import missingId from "../../fixtures/invalid/missing-project-id.json" with { type: "json" };
 
-
 describe("PageSpecSchema", () => {
   it("accepts a valid fixture", () => {
     const result = PageSpecSchema.safeParse(validFixture);

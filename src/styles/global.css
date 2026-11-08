@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------------------
-   Brand typefaces
-   Self-hosted (latin subset) so the page renders identically offline and in
-   visual regression runs. Files live in /public/fonts.
-   --------------------------------------------------------------------------- */
 @font-face {
   font-family: "BBH Bartle";
   font-style: normal;
@@ -45,15 +40,8 @@
   src: url("/fonts/roboto-mono.woff2") format("woff2");
 }
 
-/* ---------------------------------------------------------------------------
-   Design tokens
-   Every value below is a Tailwind theme extension: it generates utilities such
-   as bg-surface-canvas, text-content-muted, font-display, shadow-asset and
-   max-w-7xl. Lengths are expressed in rem so the scale follows the root font
-   size instead of fixed pixels.
-   --------------------------------------------------------------------------- */
 @theme {
-  /* Palette — navy canvas, gold action, pale-blue content */
+
   --color-surface-canvas: #011526;
   --color-surface-canvas-muted: #011526d9;
   --color-content-primary: #dfeff8;
@@ -64,27 +52,16 @@
   --color-technology-primary: #28a2adde;
   --color-utility-footer-icon: #828a91;
 
-  /* Type families */
   --font-display: "BBH Bartle", sans-serif;
   --font-handwritten: "Delicious Handrawn", cursive;
   --font-body: "Josefin Sans", sans-serif;
   --font-ui: "Roboto", sans-serif;
   --font-mono: "Roboto Mono", monospace;
 
-  /* Body copy defaults to the brand body face */
   --font-sans: "Josefin Sans", sans-serif;
   --default-font-family: var(--font-body);
   --default-mono-font-family: var(--font-mono);
 
-  /*
-   * Eight-pixel spacing rhythm, expressed in rem (16px root):
-   * 1 = 0.5rem (8px) … 7 = 6rem (96px), plus the 16 = 8rem (128px) step the
-   * hero needs to keep its vertical rhythm.
-   *
-   * Use only the declared keys (1–7 and 16) for spacing and sizing utilities.
-   * Numeric utilities that are not declared fall back to the linear `--spacing`
-   * scale and do not follow this rhythm (e.g. p-7 is 96px while p-8 is 64px).
-   */
   --spacing: 0.5rem;
   --spacing-1: 0.5rem;
   --spacing-2: 1rem;
@@ -95,37 +72,16 @@
   --spacing-7: 6rem;
   --spacing-16: 8rem;
 
-  /*
-   * Layout caps: the page content column is 1440px wide, while the full-bleed
-   * header centres its row on a slightly wider 1512px measure.
-   */
   --container-content: 90rem;
   --container-header: 94.5rem;
 
-  /* Lift applied to floating assets (Polaroids, mockups) */
   --shadow-asset: 0 0.25rem 0.25rem #00000040;
 
-  /* Torn-paper surfaces, reused by the separator, the services band and its cards */
   --color-paper-surface: #8b8b8b;
   --color-paper-fiber: #d6d6d6;
   --color-paper-text: #1c1c1c;
 }
 
-/* ---------------------------------------------------------------------------
-   Torn-paper surfaces
-   The artwork is generated in pure CSS: the two pseudo-elements of
-   `.rasgado__fundo` are solid rectangles displaced by SVG turbulence filters
-   (declared once in `TornPaperFilters.astro`), so the edges are organic instead
-   of images. The element that holds the text is never filtered.
-
-   Usage:
-   - `.rasgado--separador` low full-width seam with a torn bottom edge
-   - `.rasgado--faixa` full-bleed band torn on top and bottom, straight sides
-   - `.rasgado--card` standalone card torn on all four edges
-
-   Consumers render `<span class="rasgado__fundo" aria-hidden="true"></span>`
-   inside the `.rasgado` element; the span only paints the paper.
-   --------------------------------------------------------------------------- */
 :root {
   --papel-cor: var(--color-paper-surface);
   --papel-borda: var(--color-paper-fiber);
@@ -169,26 +125,16 @@
   .rasgado__fundo::after {
     inset: var(--rasgado-recuo);
     background-color: var(--papel-cor);
-    /* Displace the paper first, then grain the already-torn surface. */
+
     filter: var(--rasgado-papel) url(#rasgado-ruido);
   }
 
-  /*
-   * Full-bleed band. The paper layers overshoot horizontally so the displaced
-   * side edges are clipped by the band itself, leaving the sides straight at
-   * the viewport edges while the top and bottom stay torn.
-   */
   .rasgado--faixa {
     overflow-x: clip;
     padding-block: clamp(4rem, 4vw, 4rem);
     margin-inline: auto;
   }
 
-  /*
-   * Low separator. It is only the light torn fiber, not a filled paper block:
-   * the fiber layer becomes a thin ribbon across the seam and the paper layer
-   * stays hidden, so the next section shows through above and below it.
-   */
   .rasgado--separador {
     height: clamp(2.5rem, 4vw, 5rem);
     overflow-x: clip;
@@ -206,19 +152,6 @@
     display: none;
   }
 
-  /*
-   * Footer sheet. Only the top edge is torn: both paper layers run past the
-   * bottom of the element and are clipped by it, so the footer sits flush
-   * against the end of the page while its upper edge stays organic. The
-   * horizontal overshoot is clipped too, keeping the sides straight at the
-   * viewport edges.
-   *
-   * The sheet starts below the element's top edge (`--rasgado-rodape-topo`),
-   * so the navy canvas shows through above the tear and the edge can rise and
-   * fall with the wider `rasgado-rodape` filters without ever reaching the
-   * section above. A slightly larger recuo leaves a visible light fibre fringe
-   * along the whole silhouette.
-   */
   .rasgado--rodape {
     --rasgado-fibra: url(#rasgado-rodape-fibra);
     --rasgado-papel: url(#rasgado-rodape-papel);
@@ -235,11 +168,6 @@
     inset: calc(var(--rasgado-rodape-topo) + var(--rasgado-recuo)) -2rem -2rem;
   }
 
-  /*
-   * Phones reuse the tight crinkle of the service cards so the footer sheet
-   * reads as the same torn paper as the cards above it, with a slightly wider
-   * fibre fringe so the torn border stays visible at this size.
-   */
   @media (max-width: 39.999rem) {
     .rasgado--rodape {
       --rasgado-fibra: url(#rasgado-rodape-xs-fibra);
@@ -248,12 +176,6 @@
     }
   }
 
-  /*
-   * Small tablets keep a calmer version of the footer tear: the sheet sits
-   * close to the section above, so it uses a shallower slow wave instead of
-   * the deep desktop one, and a thinner fibre fringe that thins and thickens
-   * along the edge instead of running as a constant band.
-   */
   @media (min-width: 40rem) and (max-width: 47.999rem) {
     .rasgado--rodape {
       --rasgado-fibra: url(#rasgado-rodape-compacto-fibra);
@@ -274,11 +196,6 @@
     }
   }
 
-  /*
-   * Standalone card for the one-column phone list. Cards alternate their tilt
-   * and use four filter pairs (assigned by position below) so no two pieces
-   * share the same torn silhouette.
-   */
   .rasgado--card {
     --rasgado-fibra: url(#rasgado-fibra-1);
     --rasgado-papel: url(#rasgado-papel-1);
@@ -307,11 +224,6 @@
     --rasgado-rotacao: 0.6deg;
   }
 
-  /*
-   * Phones are the only place the card treatment is active. From `sm` the
-   * items sit directly on the band, so the card chrome and tilt are removed
-   * without duplicating the markup.
-   */
   @media (max-width: 39.999rem) {
     .rasgado--faixa {
       padding-block: 0;
@@ -336,40 +248,23 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Token safelist
-   Tailwind only emits utilities that appear in scanned sources. Listing the
-   full token set here keeps the design system usable from future sections and
-   lets the foundation test probe every token at runtime.
-   --------------------------------------------------------------------------- */
 @source inline("bg-surface-canvas bg-surface-canvas-muted bg-content-primary bg-content-muted bg-action-primary bg-action-hover bg-action-pressed bg-technology-primary bg-utility-footer-icon bg-paper-surface bg-paper-fiber bg-paper-text");
 @source inline("text-surface-canvas text-surface-canvas-muted text-content-primary text-content-muted text-action-primary text-action-hover text-action-pressed text-technology-primary text-utility-footer-icon text-paper-surface text-paper-fiber text-paper-text");
 @source inline("font-display font-handwritten font-body font-ui font-mono");
 @source inline("p-1 p-2 p-3 p-4 p-5 p-6 p-7 p-16");
 @source inline("shadow-asset max-w-7xl max-w-content max-w-header");
 
-/* ---------------------------------------------------------------------------
-   Document defaults
-   --------------------------------------------------------------------------- */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /*
-     * The page is a dark surface end to end: tell the browser so native
-     * scrollbars, form controls, and the canvas behind the page match the navy
-     * canvas instead of flashing white.
-     */
+
     color-scheme: dark;
-    /* Tap highlights are intentional brand states, not the UA grey flash. */
+
     -webkit-tap-highlight-color: transparent;
-    /* Prevent a white flash on overscroll before the canvas paints */
+
     background-color: var(--color-surface-canvas);
-    /*
-     * Smooth in-page navigation. Kept in the base layer — rather than a
-     * `scroll-smooth` utility on <html> — so the reduced-motion override below
-     * can actually win the cascade instead of being outranked by a utility.
-     */
+
     scroll-behavior: smooth;
   }
 
@@ -380,17 +275,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Every heading speaks in the display face unless a component overrides it */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    /*
-     * Avoid a lone word on the last line (widows) when a heading wraps. The
-     * browser falls back to normal wrapping automatically when the text is too
-     * long for balancing, so this is safe for every viewport.
-     */
+
     text-wrap: balance;
   }
 
@@ -399,11 +289,6 @@
     color: var(--color-surface-canvas);
   }
 
-  /*
-   * Interactive elements opt out of the 300ms double-tap zoom delay. The
-   * property is inherited for the descendants of links and buttons, so one
-   * rule covers the whole page without per-component classes.
-   */
   a,
   button,
   [role="button"],
@@ -411,7 +296,6 @@
     touch-action: manipulation;
   }
 
-  /* 2px ring with a 3px offset, per the interaction spec */
   :focus-visible {
     outline: 2px solid var(--color-action-hover);
     outline-offset: 3px;

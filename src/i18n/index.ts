@@ -1,16 +1,3 @@
-/**
- * Single entry point for copy and the active locale.
- *
- * Sections import from here and never reach into another section's module. The
- * public surface is:
- *
- * - section copy (`heroCopy`, `headerCopy`, ...) read from `page-spec.json`
- * - `copyFromSpec` — the helper new section modules use to read the spec
- * - `localizedText` / `localizedPair` / `localizedAria` — render the request
- *   locale while carrying the alternate one in data attributes
- * - `localeStore` — the shared client-side store that swaps those attributes
- */
-
 export {
   alternateLocale,
   defaultLocale,

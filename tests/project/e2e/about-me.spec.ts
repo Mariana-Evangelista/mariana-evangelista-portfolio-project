@@ -2,26 +2,6 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { aboutMeCopy } from "../../utils/copy";
 
-/**
- * About Me contract (task 5.1).
- *
- * The slice pairs one illustration with a heading and four facts. Expected
- * strings and alt text come from `page-spec.json`, so this spec stays in sync
- * when the copy changes. Geometry is verified on the reference desktop
- * viewport: the photo belongs on the left, the arrow above and slightly left
- * of the heading, and the facts in the right column.
- *
- * Below `lg` the layout is vertical and reads heading → photo → facts: the copy
- * comes first, the photo sits under the heading, and the arrow is hidden
- * because it has no heading to point at. From `lg` the row is horizontal again
- * in every project viewport.
- *
- * The portrait column is capped at 22rem on phones and 26rem from `sm`; at
- * `xl` the photo owns 33rem and the copy 38rem. The heading steps `text-lg` →
- * `sm:text-2xl` → `lg:text-3xl` → `xl:text-4xl`, and the facts step `text-sm` →
- * `sm:text-base` → `lg:text-lg`.
- */
-
 interface SpecAsset {
   id: string;
   path: string;
@@ -104,7 +84,6 @@ test.describe("about me", () => {
       specAsset("about-arrow-illustration").alt ?? "",
     );
 
-    // The arrow only has a heading to point at while the row is horizontal.
     if ((page.viewportSize()?.width ?? 0) >= 1024) {
       await expect(arrow).toBeVisible();
     } else {
@@ -125,14 +104,9 @@ test.describe("about me", () => {
     const heading = await boxOf(page.locator("#about-me-title"));
     const facts = await boxOf(page.locator("#about-me ul"));
 
-    // The polaroid stack owns the left column; both copy blocks start to its
-    // right, so the illustration never pushes the reading order around.
     expect(photo.x + photo.width).toBeLessThanOrEqual(heading.x);
     expect(photo.x + photo.width).toBeLessThanOrEqual(facts.x);
 
-    // The arrow points at the heading from above and leans into the gutter.
-    // Its transparent canvas overlaps the heading line box, so only the top
-    // edge is compared: the drawn arrow itself ends well above the text.
     expect(arrow.y).toBeLessThan(heading.y);
     expect(arrow.x).toBeLessThan(heading.x);
   });
@@ -202,15 +176,13 @@ test.describe("about me", () => {
       const arrow = sketch(page, "about-arrow-illustration");
 
       if (width < 1024) {
-        // Vertical: the heading, then the photo, then the facts.
+
         expect(heading.y + heading.height, label).toBeLessThanOrEqual(
           photo.y + 1,
         );
         expect(photo.y + photo.height, label).toBeLessThanOrEqual(facts.y + 1);
         await expect(arrow, label).toBeHidden();
 
-        // Only the image is centred on small screens: the copy stays on the
-        // content gutter instead of being centred as a block.
         const content = page.locator("#about-me > div");
         const contentBox = await boxOf(content);
         const contentPadding = await content.evaluate((element) =>
@@ -230,8 +202,7 @@ test.describe("about me", () => {
           label,
         ).toBeLessThan(2);
       } else {
-        // Horizontal: the photo owns the left column and the arrow annotates
-        // the heading again.
+
         expect(photo.x + photo.width, label).toBeLessThanOrEqual(
           heading.x + 1,
         );

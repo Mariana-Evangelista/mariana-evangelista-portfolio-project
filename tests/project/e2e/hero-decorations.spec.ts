@@ -2,16 +2,6 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { heroCopy } from "../../utils/copy";
 
-/**
- * Hero decoration contract (task 4.2).
- *
- * The slice is built from four sketches that have to stay anchored to the copy
- * they belong to. Alt text and decorative treatment come from the PageSpec
- * asset list, so this spec reads the expected values instead of repeating
- * them. Geometry is checked on the reference desktop viewport only; the
- * narrower breakpoints are covered by `hero-responsive.spec.ts`.
- */
-
 interface SpecAsset {
   id: string;
   path: string;
@@ -72,8 +62,6 @@ test.describe("hero decorations", () => {
       specAsset("hero-thought-bubble").alt ?? "",
     );
 
-    // The underline, lamp, and cup repeat the adjacent text, so their
-    // accessible names come from the PageSpec asset list.
     for (const assetId of [
       "hero-text-underline",
       "hero-lamp-illustration",
@@ -171,16 +159,12 @@ test.describe("hero decorations", () => {
     const underline = await boxOf(sketch(page, "hero-text-underline"));
     const coffee = await boxOf(sketch(page, "hero-coffee-illustration"));
 
-    // The bubble floats directly above the name.
     expect(bubble.y + bubble.height).toBeLessThanOrEqual(headline.y + 1);
 
-    // The lamp lights the support sentence from its right edge.
     expect(lamp.x).toBeGreaterThanOrEqual(support.x + support.width - 1);
 
-    // The underline sits beneath the support sentence.
     expect(underline.y).toBeGreaterThanOrEqual(support.y + support.height - 1);
 
-    // The cup waits to the left of the primary action.
     expect(coffee.x + coffee.width).toBeLessThanOrEqual(cta.x);
     expect(coffee.y).toBeGreaterThanOrEqual(support.y + support.height);
   });

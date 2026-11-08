@@ -1,16 +1,5 @@
 ---
-/**
- * Canonical <head> metadata for every route.
- *
- * Keeps title, description, robots, canonical, social cards, and JSON-LD in
- * one place so the base layout stays focused on document structure. Every
- * value can be overridden per page; the site config supplies the defaults.
- *
- * `locale` is the language resolved by the server for this request. The title,
- * description, keywords, Open Graph locale, and social-card copy all follow it.
- * The same values are also carried in `data-i18n-*` attributes so an in-place
- * language switch updates the metadata along with the page body.
- */
+
 import { absoluteUrl, ogLocale, seoFor, site } from "../../config/site";
 import type { Locale } from "../../types/i18n";
 import { localizedContent, localizedPair, otherLocale } from "../../i18n";
@@ -18,7 +7,7 @@ import { toJsonLd } from "./utils/json-ld";
 import type { SeoProps } from "../../types/seo";
 
 type Props = SeoProps & {
-  /** Language the document is rendered in. */
+
   locale: Locale;
 };
 
@@ -37,10 +26,6 @@ const {
   locale,
 } = props;
 
-/**
- * Overrides apply to both languages; spec-driven values use the translated pair
- * so the metadata can follow the switcher.
- */
 const titleText = localizedPair(
   props.title ?? en.title,
   props.title ?? ptBR.title,
@@ -62,11 +47,6 @@ const imageAltText = localizedContent(
   locale,
 );
 
-/**
- * The home page uses the canonical URL exactly as authored in `page-spec.json`.
- * Any other route keeps that origin but resolves its own path, so a future
- * page never self-canonicalises to the home page.
- */
 const canonicalUrl =
   Astro.url.pathname === "/"
     ? canonical
@@ -95,7 +75,6 @@ const jsonLd = toJsonLd(structuredData);
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
 
-<!-- Brand typefaces are self-hosted and declared in src/styles/global.css -->
 {
   image && (
     <link rel="preload" as="image" href={image} fetchpriority="high" />

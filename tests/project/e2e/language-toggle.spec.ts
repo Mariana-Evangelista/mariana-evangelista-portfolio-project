@@ -3,13 +3,6 @@ import pageSpec from "../../../page-spec.json" with { type: "json" };
 import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
 import { headerCopy, localeCodes } from "../../utils/copy";
 
-/**
- * Language switcher contract (task 2.2).
- *
- * The header owns the only switcher, but it drives the shared locale store:
- * every localized node on the page must swap in place, the document language
- * must follow, and the choice must survive a reload — all without navigation.
- */
 test.describe("language toggle", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -23,7 +16,6 @@ test.describe("language toggle", () => {
       `${localeCodes.en} — ${headerCopy.en.languageLabel}: Switch to Portuguese`,
     );
 
-    // A value stored on the window survives only if the page is not reloaded.
     await page.evaluate(() => {
       (window as Window & { localeMarker?: string }).localeMarker = "kept";
     });

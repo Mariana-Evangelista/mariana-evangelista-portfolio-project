@@ -1,15 +1,3 @@
-/**
- * Rasterizes the hand-drawn sketch masters into WebP derivatives.
- *
- * The SVG masters exported from the design tool embed the artwork as a
- * base64 PNG inside a rotated/clipped frame. Astro passes SVGs through
- * untouched, so the browser would download several megabytes per sketch and
- * decode them on the main thread. This script renders each SVG at twice its
- * largest CSS width and writes a WebP next to the master. Components import
- * the WebP; the SVG stays in the repository as the editable source.
- *
- * Run with: npx tsx scripts/optimize-sketches.ts
- */
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,10 +5,6 @@ import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/**
- * The target width is two CSS pixels for every displayed pixel (retina).
- * Keep in sync with the largest width utility used by the component.
- */
 const sketches = [
   { file: "src/assets/hero/thought-bubble.svg", targetWidth: 704 },
   { file: "src/assets/hero/lamp.svg", targetWidth: 128 },

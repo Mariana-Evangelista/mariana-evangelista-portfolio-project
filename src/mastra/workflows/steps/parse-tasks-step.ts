@@ -41,7 +41,7 @@ export const parseTasksStep = createStep({
       taskDescription: string;
       sectionId: string;
     } | null = null;
-    
+
     let remainingTasks = 0;
 
     for (const line of lines) {
@@ -54,16 +54,15 @@ export const parseTasksStep = createStep({
       }
 
       const taskMatch = trimmed.match(/^[-*]\s+\[\s*\]\s+(?:(\d+(?:\.\d+)*)[\s—–-]+)?(?:\[section:([^\]]+)\]\s+)?(.+)$/);
-      
+
       if (taskMatch) {
         remainingTasks++;
-        
-  
+
         if (!pendingTask) {
           const idPart = taskMatch[1];
           const sectionId = taskMatch[2];
           const descPart = taskMatch[3];
-          
+
           pendingTask = {
             taskId: idPart ? `task-${idPart.replace(/\./g, "-")}` : `task-${remainingTasks}`,
             taskTitle: currentGroupTitle || "General Tasks",
@@ -80,7 +79,6 @@ export const parseTasksStep = createStep({
 
     console.warn(`📋 [parse-tasks] Next task: ${pendingTask.taskId} (${remainingTasks} pending total)`);
 
-  
     return {
       runId: inputData.runId,
       pageSpec: inputData.pageSpec,

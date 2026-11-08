@@ -25,7 +25,6 @@ function isNodeBuiltin(specifier: string): boolean {
   return specifier.startsWith("node:");
 }
 
-
 function getPackageName(specifier: string): string | null {
   if (isRelativeOrAlias(specifier) || isNodeBuiltin(specifier)) return null;
   const parts = specifier.split("/");

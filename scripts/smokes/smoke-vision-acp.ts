@@ -99,7 +99,7 @@ if (!result.success) {
         Your previous response did NOT match the required schema.
         Errors:
         ${JSON.stringify(z.treeifyError(result.error), null, 2)}
-  
+
         Return ONLY a JSON object with "viewport", "sections", and "constraints".
         You MUST include at least one section for EACH distinct area visible in the screenshot.
         You MUST include at least one element in each section's "elements" array.

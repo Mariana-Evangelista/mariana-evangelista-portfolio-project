@@ -1,17 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 
-/**
- * Projects decoration contract (task 7.2).
- *
- * The slice frames its title with three drawings and closes with the torn-paper
- * seam. Asset paths, alt text and the decorative treatment come from the
- * PageSpec asset list, so this spec reads the expected values instead of
- * repeating them. Placement is checked on the reference desktop viewport; the
- * phone run covers the responsive contract (corner sketches hidden, underline
- * kept).
- */
-
 interface SpecAsset {
   id: string;
   path: string;
@@ -108,7 +97,6 @@ test.describe("projects decorations", () => {
     const list = await boxOf(page.locator("[data-projects-list]"));
     const seam = await boxOf(page.locator("#projects [data-section-divider]"));
 
-    // The underline is drawn beneath the title and centred on it.
     expect(underline.y).toBeGreaterThanOrEqual(
       heading.y + heading.height - 1,
     );
@@ -118,8 +106,6 @@ test.describe("projects decorations", () => {
 
     expect(Math.abs(underlineCenter - headingCenter)).toBeLessThanOrEqual(2);
 
-    // The mockup sits left of the title, the asset sheet right of it, and both
-    // start above the title line.
     expect(mockup.x + mockup.width).toBeLessThanOrEqual(heading.x);
     expect(assetSheet.x).toBeGreaterThanOrEqual(
       heading.x + heading.width,
@@ -127,7 +113,6 @@ test.describe("projects decorations", () => {
     expect(mockup.y).toBeLessThan(heading.y);
     expect(assetSheet.y).toBeLessThan(heading.y);
 
-    // The list opens below the artwork, and the seam closes the slice after it.
     expect(list.y).toBeGreaterThan(underline.y + underline.height);
     expect(seam.y).toBeGreaterThanOrEqual(list.y + list.height - 1);
 

@@ -2,7 +2,7 @@ import { createStep } from "@mastra/core/workflows";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import sharp from "sharp"; 
+import sharp from "sharp";
 import {
   createVisualAnalyzer,
   visualTreeSchema,
@@ -10,8 +10,6 @@ import {
 import type { PageSpec } from "../../../engine/schemas";
 import { createHash } from "node:crypto";
 import { VisualCacheRepository } from "../../../engine/persistence/visual-cache-repository";
-
-
 
 export const analyzeVisualStep = createStep({
   id: "analyze-visual",
@@ -126,7 +124,7 @@ export const analyzeVisualStep = createStep({
     const visualAnalyzer = createVisualAnalyzer();
 
     async function tryAnalyze(extraPrompt = "") {
-      
+
       const res = await visualAnalyzer.generate({
         role: "user",
         content: [

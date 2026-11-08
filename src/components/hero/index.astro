@@ -1,37 +1,5 @@
 ---
-/**
- * Hero slice — the first thing a visitor reads.
- *
- * Composition, top to bottom: the sketched thought bubble, the name as the
- * page's single top-level heading in the BBH Bartle display face, the role
- * line, the supporting subtitle, the gold support line with its hand-drawn
- * underline and lamp (`SupportLine.astro`), and the action pair
- * (`HeroActions.astro`) with the coffee sketch on its left.
- *
- * Every string is rendered from the hero copy object in the default locale and
- * carries the alternate locale in data attributes, so the shared language
- * switcher updates this section without a reload or duplicated markup. The
- * content sits in the 1440px (max-w-content) column, inside the slightly wider
- * 1512px header measure.
- *
- * The decorative sketches are absolutely positioned inside their text blocks
- * so they never move the copy: the bubble floats above the name, the lamp
- * lights the support sentence from the right, the underline sits under it, and
- * the cup waits to the left of the action pair. They share the `HeroSketch`
- * renderer, which owns the decorative alt/aria treatment and the relative
- * sizing contract. The torn-paper `SectionDivider` closes the slice and is the
- * visual seam between the hero and the About section that follows.
- *
- * Vertical rhythm: the bubble keeps its artwork scale and the name follows it
- * without an extra top margin, so the drawing fills the space above the display
- * type; the section's bottom padding then sets the gap between the action pair
- * and the torn-paper seam, which keeps the CTA above the fold on desktop.
- *
- * The name is long for the 24px base size: below 20rem (320px) the single line
- * would exceed the content box and get clipped by the section's `overflow-hidden`.
- * One step down in the type scale keeps the full name visible on 280px-class
- * foldable viewports without touching the verified 320px+ composition.
- */
+
 import SectionDivider from "../ui/SectionDivider.astro";
 import HeroActions from "./HeroActions.astro";
 import SupportLine from "./SupportLine.astro";

@@ -1,19 +1,5 @@
 ---
-/**
- * One project card: a wide preview, its technology chips, the title, the
- * summary, and one icon-labelled link per destination.
- *
- * The card is a single reading column rather than a bordered box. On the navy
- * canvas it follows the reference: a flat, full-width preview frame, then the
- * tags, heading and copy left-aligned beneath it. The image keeps a fixed wide
- * ratio so cards stay rhythmically consistent when real project captures have
- * different dimensions; the preview asset fills it with `object-cover`.
- *
- * All visible project strings arrive localized from `buildProjectEntries`,
- * with the alternate locale in data attributes. The tags, title, description
- * and image alt each carry those attributes on their own node, so the shared
- * locale store can swap them without touching the link rows or the wrapper.
- */
+
 import { Image } from "astro:assets";
 import type { ProjectCardProps } from "../../types/projects";
 import ProjectLink from "./ProjectLink.astro";

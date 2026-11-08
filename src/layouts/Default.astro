@@ -1,26 +1,5 @@
 ---
-/**
- * Default page layout: the fixed header, the primary landmark, and the slots
- * where the page and the site footer render. The landmark spans the full
- * viewport width and each section owns its own horizontal spacing, so
- * full-bleed artwork such as the hero's torn-paper seam can run edge to edge.
- * The footer sits outside `<main>` as page chrome, mirroring the header.
- *
- * The document's single top-level heading lives in the hero section, so the
- * layout adds no heading of its own.
- *
- * The focusable skip-link target is a wrapper inside the landmark, not the
- * landmark itself. A `tabindex` on `<main>` is flagged by the Astro Audit's
- * non-interactive-tabindex rule even when it is `-1`; the wrapper keeps the
- * same "focus moves into the main content" behaviour while the `<main>`
- * element stays purely semantic. The wrapper is programmatically focusable
- * but never enters the Tab order. It keeps the shared `:focus-visible` ring:
- * after the skip link moves focus here, the outline is the confirmation that
- * the jump happened, so it must not be suppressed.
- *
- * The torn-paper SVG filters ship once here and are referenced by id from the
- * shared `.rasgado` classes, so every paper surface reuses the same sprite.
- */
+
 import Header from "../components/header/index.astro";
 import TornPaperFilters from "../components/ui/TornPaperFilters.astro";
 ---

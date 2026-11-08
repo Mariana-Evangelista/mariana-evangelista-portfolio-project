@@ -97,7 +97,6 @@ async function main() {
 
   const projectRoot = process.cwd();
 
-
   const pr = await getLatestAwaitingReviewPR();
 
   if (!pr) {
@@ -154,12 +153,12 @@ async function main() {
   }
 
   console.warn(`\n🔄 Syncing local repository with origin/master...`);
-  
+
   try {
     await execFileAsync("git", ["checkout", "master"], { cwd: projectRoot, shell: true });
-    
+
     await execFileAsync("git", ["pull", "origin", "master"], { cwd: projectRoot, shell: true });
-    
+
     console.warn("✅ Local repository is up to date with origin/master.");
   } catch (err) {
     console.error(`❌ Failed to sync local repository: ${(err as Error).message}`);
@@ -172,7 +171,7 @@ async function main() {
 
   try {
     const result = await run.resume({
-      step: "open-pr", 
+      step: "open-pr",
       resumeData: { decision: "approve", comment: "LGTM! Merged." },
     });
 

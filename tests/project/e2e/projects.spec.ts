@@ -4,15 +4,6 @@ import projectsData from "../../../src/static-data/projects.json" with {
 };
 import { projectsCopy } from "../../utils/copy";
 
-/**
- * Projects contract (task 7.1).
- *
- * Expected project titles, descriptions, tags and links come from the same
- * `projects.json` the section imports, and the heading comes from
- * `page-spec.json`. Nothing is repeated as a literal, so editing the data file
- * or the spec updates these assertions automatically.
- */
-
 type Locale = "en" | "pt-BR";
 
 interface ProjectLinkRecord {

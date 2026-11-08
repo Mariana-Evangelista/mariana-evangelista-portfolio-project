@@ -4,16 +4,6 @@ import { readFileSync } from "node:fs";
 
 import pageSpec from "../../../page-spec.json" with { type: "json" };
 
-/**
- * Foundation contract for task-1-1.
- *
- * `page-spec.json` is the single source of truth for the brand tokens. This
- * spec guards that every declared color, type family, spacing step, and shadow
- * is exposed by `src/styles/global.css` as a Tailwind theme token/utility, and
- * that components keep their measurements relative: explicit rem values and
- * canonical Tailwind numeric steps are both allowed, fixed pixels are not.
- */
-
 const brandTokens = pageSpec.brand.tokens;
 const colorTokens = brandTokens.colors as Record<string, string>;
 const typographyTokens = brandTokens.typography as Record<string, string>;
@@ -48,8 +38,6 @@ test("brand palette tokens map to Tailwind utilities", async ({ page }) => {
       return snapshot;
     };
 
-    // Let the browser serialize the reference value so alpha hex colors and
-    // the utility output are compared in the same format.
     const expected = (property: "backgroundColor" | "color", value: string) => {
       const el = document.createElement("div");
       el.style[property] = value;
@@ -85,13 +73,10 @@ test("brand palette tokens map to Tailwind utilities", async ({ page }) => {
     };
   }, colorTokens);
 
-  // Navy canvas and pale-blue content on the document defaults.
   expect(result.bodyBackground).toBe("rgb(1, 21, 38)");
   expect(result.bodyColor).toBe("rgb(223, 239, 248)");
   expect(result.bodyFont).toContain("Josefin Sans");
 
-  // Every palette token round-trips through CSS custom properties and a
-  // matching Tailwind utility.
   for (const [name, hex] of Object.entries(colorTokens)) {
     const token = result.colors[name];
 
@@ -131,14 +116,11 @@ test("spacing tokens keep the 8px rhythm in rem", async ({ page }) => {
   for (const step of spacingSteps) {
     const token = spacingTokens[step];
 
-    // Tokens are declared in rem, never in fixed pixels. The production
-    // build minifies `0.5rem` to `.5rem`, so compare numerically.
     expect(Number.parseFloat(result[step].variable), `--spacing-${step}`).toBe(
       Number.parseFloat(token),
     );
     expect(result[step].variable.endsWith("rem"), `--spacing-${step}`).toBe(true);
 
-    // The computed utility still lands on the designed 8px step.
     expect(result[step].padding, `p-${step}`).toBe(remToPx(token));
   }
 });
@@ -180,8 +162,7 @@ test("asset shadow and layout width tokens are exposed", async ({ page }) => {
     remLengths(shadowTokens.asset),
   );
   expect(result.shadow).toContain("rgba(0, 0, 0, 0.25) 0px 4px 4px 0px");
-  // The legacy 7xl token stays available, while the page owns a 1440px content
-  // column and a slightly wider 1512px header row.
+
   expect(result.maxWidth).toBe("1280px");
   expect(result.contentWidth).toBe("1440px");
   expect(result.headerWidth).toBe("1512px");
@@ -192,9 +173,6 @@ test("all five brand typefaces are available", async ({ page }) => {
 
   const families = pageSpec.brand.fonts;
 
-  // Font loading is asynchronous and can still be settling while the suite
-  // runs in parallel, so wait until every face is genuinely available before
-  // probing the computed typography.
   await page.waitForFunction(
     async (names: string[]) => {
       await Promise.all(
@@ -262,13 +240,8 @@ test("all five brand typefaces are available", async ({ page }) => {
 test("source code only uses relative measurements", async () => {
   const files = await fg(["src/**/*.{astro,tsx,jsx}"], { cwd: process.cwd() });
 
-  // Measurements are relative: either an explicit rem arbitrary value
-  // (`w-[22rem]`) or a canonical Tailwind numeric step (`w-14`, `max-w-192`,
-  // `size-6.5`). Numeric steps resolve from the rem-based `--spacing` scale or
-  // from a declared `--spacing-*` token, so they follow the root font size too.
-  // Only fixed pixel values are off-contract.
   const arbitraryPx = /\[[^\]]*\d+(?:\.\d+)?px[^\]]*\]/g;
-  // Tokens that were removed from the theme and must not come back.
+
   const removedToken = /\b(?:rounded-pill|max-w-page|radius-pill|container-page)\b/g;
 
   const violations: string[] = [];

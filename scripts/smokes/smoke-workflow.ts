@@ -27,7 +27,7 @@ async function main() {
     if (result.status === "suspended") {
       console.warn("\n🛑 Workflow SUSPENDED, awaiting human review.");
       console.warn("Suspension payload:", JSON.stringify(result.suspended, null, 2));
-      
+
     } else {
       console.warn("\n✅ Workflow completed with status:", result.status);
     }
