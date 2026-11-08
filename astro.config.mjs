@@ -22,6 +22,25 @@ export default defineConfig({
 
   integrations: [react()],
 
+  markdown: {
+    syntaxHighlight: false,
+  },
+
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "object-src 'none'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+      ],
+    },
+  },
+
   vite: {
     plugins: [tailwindcss()],
     server: {

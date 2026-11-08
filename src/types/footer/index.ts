@@ -1,5 +1,5 @@
 import type { LocalizedAriaLabel, LocalizedText } from "../i18n";
-import type { ContactChannelId } from "../contact-me";
+import type { SocialLink } from "../social";
 
 export interface FooterCopy {
 
@@ -36,17 +36,6 @@ export interface FooterNavItem {
   href: string;
 }
 
-export interface FooterSocialLink {
-
-  id: ContactChannelId;
-
-  href: string;
-
-  label: LocalizedAriaLabel;
-
-  external: boolean;
-}
-
 export type FooterLink = LocalizedText & {
   href: string;
 };
@@ -59,14 +48,8 @@ export interface FooterLinksProps {
   class?: string;
 }
 
-export interface FooterSocialProps {
-  links: readonly FooterSocialLink[];
-
-  label: LocalizedAriaLabel;
-}
-
 export interface FooterBrandProps {
-  socials: readonly FooterSocialLink[];
+  socials: readonly SocialLink[];
 
   socialLabel: LocalizedAriaLabel;
 }

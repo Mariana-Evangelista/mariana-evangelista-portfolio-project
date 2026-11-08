@@ -1,7 +1,6 @@
 import type { Locale } from "../../../types/i18n";
 import type { HeaderElements } from "../../../types/header";
-import { localeStore } from "../../../i18n/store";
-import { applyDocumentLocale } from "../../../utils/locale-dom";
+import { persistLocale } from "../../../i18n/preference";
 import { getBackgroundRegions } from "../utils/background";
 import { getFocusableElements, trapFocus } from "../utils/focus";
 
@@ -16,11 +15,19 @@ const findHeaderElements = (): HeaderElements => {
   return {
     root: document.documentElement,
     languageToggle:
-      document.querySelector<HTMLButtonElement>("#language-toggle"),
+      document.querySelector<HTMLAnchorElement>("#language-toggle"),
     menuButton,
     menu: document.querySelector<HTMLElement>("#mobile-menu"),
     background: header ? getBackgroundRegions(header) : [],
   };
+};
+
+const currentLocale = (root: HTMLElement): Locale =>
+  root.dataset.locale === "pt-BR" ? "pt-BR" : "en";
+
+const targetLocale = (element: HTMLAnchorElement): Locale | null => {
+  const value = element.dataset.localeTarget;
+  return value === "en" || value === "pt-BR" ? value : null;
 };
 
 const initHeader = ({
@@ -52,13 +59,6 @@ const initHeader = ({
     if (label) menuButton.setAttribute("aria-label", label);
   };
 
-  const renderLocale = (locale: Locale) => {
-    applyDocumentLocale(locale);
-    syncMenuButtonLabel(locale);
-  };
-
-  localeStore.subscribe(renderLocale);
-
   const setMenuOpen = (
     open: boolean,
     { restoreFocus = false }: { restoreFocus?: boolean } = {},
@@ -80,7 +80,7 @@ const initHeader = ({
       icon.classList.toggle("hidden", open !== closesMenu);
     });
 
-    syncMenuButtonLabel(localeStore.getLocale());
+    syncMenuButtonLabel(currentLocale(root));
 
     if (open) {
       getFocusableElements(menu)[0]?.focus();
@@ -90,7 +90,8 @@ const initHeader = ({
   };
 
   languageToggle?.addEventListener("click", () => {
-    localeStore.toggleLocale();
+    const next = targetLocale(languageToggle);
+    if (next) persistLocale(next);
   });
 
   menuButton?.addEventListener("click", () => setMenuOpen(!isMenuOpen()));

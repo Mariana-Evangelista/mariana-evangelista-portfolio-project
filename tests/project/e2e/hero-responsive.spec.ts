@@ -24,14 +24,11 @@ test.describe("hero responsiveness", () => {
 
     for (const { width, height } of viewports) {
       await page.setViewportSize({ width, height });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
 
       for (const locale of ["en", "pt-BR"]) {
-        if ((await page.locator("html").getAttribute("lang")) !== locale) {
-          await page.locator("#language-toggle").click();
-          await expect(page.locator("html")).toHaveAttribute("lang", locale);
-        }
+        await page.goto(locale === "en" ? "/" : "/pt-br/");
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator("html")).toHaveAttribute("lang", locale);
 
         const geometry = await page.evaluate(() => {
           const viewportWidth = window.innerWidth;

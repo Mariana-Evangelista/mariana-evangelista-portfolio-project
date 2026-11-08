@@ -28,7 +28,7 @@ export interface HeaderNavItem {
 
 export interface HeaderElements {
   root: HTMLElement;
-  languageToggle: HTMLButtonElement | null;
+  languageToggle: HTMLAnchorElement | null;
   menuButton: HTMLButtonElement | null;
   menu: HTMLElement | null;
 

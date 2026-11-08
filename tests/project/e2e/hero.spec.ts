@@ -81,11 +81,10 @@ test.describe("hero", () => {
     await expect(cta).toHaveCSS("outline-offset", "3px");
   });
 
-  test("swaps every hero string between en and pt-BR", async ({ page }) => {
+  test("renders every hero string in the selected locale", async ({ page }) => {
     const hero = page.locator("#hero");
-    const toggle = page.locator("#language-toggle");
 
-    await toggle.click();
+    await page.goto("/pt-br/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(hero.getByRole("heading", { level: 1 })).toHaveText(

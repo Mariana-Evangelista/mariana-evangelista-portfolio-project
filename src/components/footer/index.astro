@@ -2,7 +2,7 @@
 import CtaButton from "../ui/CtaButton.astro";
 import FooterBrand from "./FooterBrand.astro";
 import FooterLinks from "./FooterLinks.astro";
-import { buildFooterSocialLinks } from "./utils/social-links";
+import { buildSocialLinks } from "../social/utils/social-links";
 import {
   footerCopy,
   footerLinks,
@@ -23,7 +23,12 @@ const socialLabel = localizedAria(
 );
 const cta = localizedText(footerCopy, "cta", locale);
 const links = footerLinks(locale);
-const socials = buildFooterSocialLinks(locale);
+const socials = buildSocialLinks(locale, [
+  "phone",
+  "email",
+  "linkedin",
+  "github",
+]);
 ---
 
 <footer

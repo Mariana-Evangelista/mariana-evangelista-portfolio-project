@@ -224,6 +224,22 @@
     --torn-paper-rotation: 0.6deg;
   }
 
+  .torn-paper--sheet {
+    --torn-paper-fiber: url(#torn-paper-fiber-1);
+    --torn-paper-surface: url(#torn-paper-surface-1);
+    --torn-paper-rotation: -0.6deg;
+    padding: clamp(2rem, 5vw, 4rem) clamp(0.75rem, 3.5vw, 3.5rem);
+    transform: rotate(var(--torn-paper-rotation));
+  }
+
+  @media (min-width: 40rem) {
+    .torn-paper--sheet {
+      --torn-paper-fiber: url(#torn-paper-fiber);
+      --torn-paper-surface: url(#torn-paper-surface);
+      transform: none;
+    }
+  }
+
   @media (max-width: 39.999rem) {
     .torn-paper--band {
       padding-block: 0;

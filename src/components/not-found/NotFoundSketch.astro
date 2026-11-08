@@ -1,0 +1,23 @@
+---
+import xCircle from "../../assets/not-found/x-circle.svg";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<img
+  src={xCircle.src}
+  alt=""
+  aria-hidden="true"
+  width={xCircle.width}
+  height={xCircle.height}
+  class:list={[
+    "pointer-events-none h-auto select-none w-16 sm:w-18",
+    className,
+  ]}
+  loading="eager"
+  decoding="async"
+/>

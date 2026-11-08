@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { PNG } from "pngjs";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
+import { contactMeCopy } from "../../utils/copy";
 
 const { seo } = pageSpec;
 
@@ -95,5 +97,168 @@ test.describe("page assembly", () => {
         `heading ${index + 1} skips a level below ${levels[index - 1]}`,
       ).toBeLessThanOrEqual(levels[index - 1] + 1);
     }
+  });
+});
+
+test.describe("localized metadata", () => {
+  const ptBrUrl = new URL("/pt-br/", seo.canonical).href;
+
+  test("exposes canonical and hreflang alternates for the English route", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      seo.canonical,
+    );
+    await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+      "href",
+      seo.canonical,
+    );
+    await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute(
+      "href",
+      ptBrUrl,
+    );
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
+      "href",
+      seo.canonical,
+    );
+  });
+
+  test("exposes the pt-BR canonical and copy on the localized route", async ({
+    page,
+  }) => {
+    await page.goto("/pt-br/");
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      ptBrUrl,
+    );
+    await expect(page).toHaveTitle(seo.translations["pt-BR"].title);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      ptBrUrl,
+    );
+  });
+
+  test("publishes an absolute Open Graph image with stable dimensions", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      new URL(seo.ogImage, seo.canonical).href,
+    );
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+      "content",
+      "1200",
+    );
+    await expect(
+      page.locator('meta[property="og:image:height"]'),
+    ).toHaveAttribute("content", "630");
+  });
+
+  test("publishes Person, WebSite, and ProfilePage structured data", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const entries = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((nodes) =>
+        nodes.map(
+          (node) => JSON.parse(node.textContent ?? "{}") as Record<string, unknown>,
+        ),
+      );
+
+    expect(entries.map((entry) => entry["@type"])).toEqual([
+      "Person",
+      "WebSite",
+      "ProfilePage",
+    ]);
+    expect(entries[0].name).toBe("Mariana Evangelista");
+    expect(entries[0].jobTitle).toBe("Software Developer | UI/UX Designer");
+    expect(entries[0].sameAs).toEqual([
+      contactMeCopy.en.github,
+      contactMeCopy.en.linkedin,
+    ]);
+  });
+});
+
+test.describe("crawler files", () => {
+  test("the sitemap lists both locales with reciprocal alternates", async ({
+    request,
+  }) => {
+    const response = await request.get("/sitemap.xml");
+    const body = await response.text();
+
+    expect(response.status()).toBe(200);
+    expect(body).toContain(`<loc>${seo.canonical}</loc>`);
+    expect(body).toContain(
+      `<loc>${new URL("/pt-br/", seo.canonical).href}</loc>`,
+    );
+    expect((body.match(/xhtml:link/g) ?? []).length).toBe(6);
+  });
+
+  test("robots points crawlers at the sitemap", async ({ request }) => {
+    const response = await request.get("/robots.txt");
+    const body = await response.text();
+
+    expect(response.status()).toBe(200);
+    expect(body).toContain(
+      `Sitemap: ${new URL("/sitemap.xml", seo.canonical).href}`,
+    );
+  });
+
+  test("the manifest exposes the app metadata", async ({ request }) => {
+    const response = await request.get("/site.webmanifest");
+    const manifest = (await response.json()) as {
+      name: string;
+      icons: unknown[];
+    };
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain(
+      "application/manifest+json",
+    );
+    expect(manifest.name).toBe(pageSpec.project.name);
+    expect(manifest.icons).toHaveLength(3);
+  });
+
+  test("serves the Open Graph image at the declared dimensions", async ({
+    request,
+  }) => {
+    const response = await request.get("/og.png");
+    const image = PNG.sync.read(await response.body());
+
+    expect(response.status()).toBe(200);
+    expect({ width: image.width, height: image.height }).toEqual({
+      width: 1200,
+      height: 630,
+    });
+  });
+});
+
+test.describe("response headers", () => {
+  test("sets the locale, cache, and security headers", async ({ request }) => {
+    const response = await request.get("/");
+
+    expect(response.headers()["content-language"]).toBe("en");
+    expect(response.headers()["cache-control"]).toContain("no-cache");
+    expect(response.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(response.headers()["x-frame-options"]).toBe("DENY");
+  });
+
+  test("publishes a Content Security Policy with hashed inline scripts", async ({
+    request,
+  }) => {
+    const response = await request.get("/");
+    const policy = response.headers()["content-security-policy"];
+
+    expect(policy).toContain("default-src 'self'");
+    expect(policy).toContain("script-src 'self' 'sha256-");
   });
 });

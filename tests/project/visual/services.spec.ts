@@ -1,14 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { waitForVisualStability } from "../../utils/stability";
+import { prepareVisualPage } from "../../utils/visual";
 
 test.describe.configure({ timeout: 150_000 });
 
 test("services — visual @visual", async ({ page }) => {
   await page.goto("/");
+  await prepareVisualPage(page);
 
-  await page.addStyleTag({
-    content: "#header { visibility: hidden !important; }",
-  });
   await page.locator("#services").scrollIntoViewIfNeeded();
   await waitForVisualStability(page);
 

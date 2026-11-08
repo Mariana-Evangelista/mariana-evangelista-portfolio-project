@@ -2,16 +2,16 @@ import type {
   Locale,
   LocaleCopy,
   LocalizedAriaLabel,
+  LocalizedAttrs,
   LocalizedContent,
   LocalizedText,
 } from "../types/i18n";
 import { defaultLocale } from "./locale";
 
-const localizedValue = (
-  en: string,
-  ptBR: string,
-  locale: Locale,
-): string => (locale === "pt-BR" ? ptBR : en);
+const EMPTY_ATTRS: LocalizedAttrs = {};
+
+const localizedValue = (en: string, ptBR: string, locale: Locale): string =>
+  locale === "pt-BR" ? ptBR : en;
 
 export function localizedPair(
   en: string,
@@ -20,10 +20,7 @@ export function localizedPair(
 ): LocalizedText {
   return {
     text: localizedValue(en, ptBR, locale),
-    attrs: {
-      "data-i18n-en": en,
-      "data-i18n-pt-br": ptBR,
-    },
+    attrs: EMPTY_ATTRS,
   };
 }
 
@@ -42,10 +39,7 @@ export function localizedAria(
 ): LocalizedAriaLabel {
   return {
     label: localizedValue(en, ptBR, locale),
-    attrs: {
-      "data-i18n-aria-en": en,
-      "data-i18n-aria-pt-br": ptBR,
-    },
+    attrs: EMPTY_ATTRS,
   };
 }
 
@@ -56,9 +50,6 @@ export function localizedContent(
 ): LocalizedContent {
   return {
     content: localizedValue(en, ptBR, locale),
-    attrs: {
-      "data-i18n-content-en": en,
-      "data-i18n-content-pt-br": ptBR,
-    },
+    attrs: EMPTY_ATTRS,
   };
 }

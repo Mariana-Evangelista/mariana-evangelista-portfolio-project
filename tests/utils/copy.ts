@@ -48,3 +48,15 @@ export const servicesCopy = sectionCopy("services");
 export const projectsCopy = sectionCopy("projects");
 export const contactMeCopy = sectionCopy("contact-me");
 export const footerCopy = sectionCopy("footer");
+
+export interface NotFoundCopy {
+  title: string;
+  heading: string;
+  message: string;
+  cta: string;
+}
+
+export const notFoundCopy = pageSpec.notFound.copy as Record<
+  Locale,
+  NotFoundCopy
+>;

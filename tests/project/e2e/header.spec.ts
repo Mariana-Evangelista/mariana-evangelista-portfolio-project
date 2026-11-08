@@ -79,17 +79,10 @@ test.describe("header — desktop", () => {
     expect(centeredRow?.x).toBe((1920 - 1512) / 2);
   });
 
-  test("switches all header copy between en and pt-BR", async ({ page }) => {
-    const toggle = page.locator("#language-toggle");
+  test("renders all header copy in the selected locale", async ({ page }) => {
     const nav = page.locator("#header nav").first();
 
-    await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(toggle).toHaveAttribute(
-      "aria-label",
-      `${localeCodes.en} — ${headerCopy.en.languageLabel}: Switch to Portuguese`,
-    );
-
-    await toggle.click();
+    await page.goto("/pt-br/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(nav.getByRole("link").nth(1)).toHaveText(
@@ -98,16 +91,18 @@ test.describe("header — desktop", () => {
     await expect(page.locator("#header-cta")).toHaveText(
       headerCopy["pt-BR"].cta,
     );
-    await expect(toggle).toHaveAttribute(
+    await expect(page.locator("#language-toggle")).toHaveAttribute(
       "aria-label",
       `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: Mudar para inglês`,
     );
 
-    await toggle.click();
+    await page.goto("/");
+
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(nav.getByRole("link").nth(1)).toHaveText(
       headerCopy.en.aboutMe,
     );
+    await expect(page.locator("#header-cta")).toHaveText(headerCopy.en.cta);
   });
 });
 

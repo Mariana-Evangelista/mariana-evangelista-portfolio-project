@@ -1,18 +1,33 @@
 import type { APIRoute } from "astro";
-import { site } from "../config/site";
+
+import { absoluteUrl } from "../config/site";
+import { locales } from "../i18n/locale";
+import { localePath } from "../i18n/routing";
+import type { Locale } from "../types/i18n";
 
 export const prerender = true;
+
+const alternateLinks = (): string =>
+  [
+    `<xhtml:link rel="alternate" hreflang="en" href="${absoluteUrl(localePath("en"))}" />`,
+    `<xhtml:link rel="alternate" hreflang="pt-BR" href="${absoluteUrl(localePath("pt-BR"))}" />`,
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(localePath("en"))}" />`,
+  ].join("\n      ");
+
+const urlEntry = (locale: Locale, lastModified: string): string =>
+  [
+    "  <url>",
+    `    <loc>${absoluteUrl(localePath(locale))}</loc>`,
+    `    <lastmod>${lastModified}</lastmod>`,
+    `      ${alternateLinks()}`,
+    "  </url>",
+  ].join("\n");
 
 export const GET: APIRoute = () => {
   const lastModified = new Date().toISOString();
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${site.canonical}</loc>
-    <lastmod>${lastModified}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${locales.map((locale) => urlEntry(locale, lastModified)).join("\n")}
 </urlset>
 `;
 

@@ -3,6 +3,8 @@ import { copyFromSpec } from "../page-spec";
 
 const aboutMeKeys = [
   "heading",
+  "socialLabel",
+  "learnMore",
   "education",
   "hackathons",
   "experience",

@@ -1,5 +1,4 @@
 ---
-
 import SectionDivider from "../ui/SectionDivider.astro";
 import HeroActions from "./HeroActions.astro";
 import SupportLine from "./SupportLine.astro";
@@ -12,7 +11,7 @@ const role = localizedText(heroCopy, "role", locale);
 const subtitle = localizedText(heroCopy, "subtitle", locale);
 ---
 
-<div id="hero">
+<div id="hero" class="mb-8">
   <section
     aria-labelledby="hero-title"
     class="relative overflow-hidden bg-surface-canvas pb-3"

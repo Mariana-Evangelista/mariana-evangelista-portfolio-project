@@ -11,8 +11,6 @@ export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 export const otherLocale = (locale: Locale): Locale =>
   locale === "en" ? "pt-BR" : "en";
 
-export const alternateLocale: Locale = otherLocale(defaultLocale);
-
 export const localeCodes: Record<Locale, string> = {
   en: "EN",
   "pt-BR": "PT",
@@ -20,12 +18,3 @@ export const localeCodes: Record<Locale, string> = {
 
 export const isLocale = (value: string | null | undefined): value is Locale =>
   value === "en" || value === "pt-BR";
-
-export const resolveInitialLocale = (
-  stored: string | null,
-  documentLanguage: string | null,
-): Locale => {
-  if (isLocale(documentLanguage)) return documentLanguage;
-  if (isLocale(stored)) return stored;
-  return defaultLocale;
-};

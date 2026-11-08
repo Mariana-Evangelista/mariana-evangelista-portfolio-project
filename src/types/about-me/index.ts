@@ -4,6 +4,10 @@ export interface AboutMeCopy {
 
   heading: string;
 
+  socialLabel: string;
+
+  learnMore: string;
+
   education: string;
 
   experience: string;
@@ -13,7 +17,10 @@ export interface AboutMeCopy {
   hackathons: string;
 }
 
-export type AboutMeDetailKey = Exclude<keyof AboutMeCopy, "heading">;
+export type AboutMeDetailKey = Exclude<
+  keyof AboutMeCopy,
+  "heading" | "socialLabel" | "learnMore"
+>;
 
 export type AboutSketchName = "polaroids" | "arrow";
 

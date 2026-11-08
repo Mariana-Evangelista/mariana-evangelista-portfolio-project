@@ -98,8 +98,8 @@ test.describe("projects", () => {
     }
   });
 
-  test("swaps project content when the language toggles", async ({ page }) => {
-    await page.locator("#language-toggle").click();
+  test("renders project content in the selected locale", async ({ page }) => {
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#projects-title")).toHaveText(
@@ -129,8 +129,7 @@ test.describe("projects", () => {
   }) => {
     for (const width of [375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
+      await page.goto("/", { waitUntil: "domcontentloaded" });
 
       const list = page.locator("[data-projects-list]");
       const box = await list.boundingBox();

@@ -7,9 +7,8 @@ import {
 } from "react-icons/fa6";
 
 import type { ContactChannelId } from "../../../types/contact-me";
-import type { FooterSocialLink } from "../../../types/footer";
 import type { Locale } from "../../../types/i18n";
-import { localizedAria } from "../../../i18n";
+import type { SocialLink } from "../../../types/social";
 import { buildContactChannels } from "../../contact-me/utils/channels";
 
 const SOCIAL_ICONS: Readonly<Record<ContactChannelId, IconType>> = {
@@ -19,20 +18,22 @@ const SOCIAL_ICONS: Readonly<Record<ContactChannelId, IconType>> = {
   linkedin: FaLinkedin,
 };
 
-const SOCIAL_ORDER: readonly ContactChannelId[] = [
-  "phone",
-  "email",
-  "linkedin",
-  "github",
-];
+const SOCIAL_LABELS: Readonly<Record<ContactChannelId, string>> = {
+  email: "Email",
+  phone: "WhatsApp",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+};
 
-export const footerSocialIcon = (id: ContactChannelId): IconType =>
-  SOCIAL_ICONS[id];
+export const socialIcon = (id: ContactChannelId): IconType => SOCIAL_ICONS[id];
 
-export const buildFooterSocialLinks = (locale: Locale): FooterSocialLink[] => {
+export const buildSocialLinks = (
+  locale: Locale,
+  ids: readonly ContactChannelId[],
+): SocialLink[] => {
   const channels = buildContactChannels(locale);
 
-  return SOCIAL_ORDER.flatMap((id) => {
+  return ids.flatMap((id) => {
     const channel = channels.find((entry) => entry.id === id);
 
     if (!channel) return [];
@@ -42,11 +43,7 @@ export const buildFooterSocialLinks = (locale: Locale): FooterSocialLink[] => {
         id: channel.id,
         href: channel.href,
         external: channel.external,
-        label: localizedAria(
-          channel.label.attrs["data-i18n-en"],
-          channel.label.attrs["data-i18n-pt-br"],
-          locale,
-        ),
+        label: { label: SOCIAL_LABELS[channel.id], attrs: {} },
       },
     ];
   });

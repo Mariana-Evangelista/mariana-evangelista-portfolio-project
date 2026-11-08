@@ -7,5 +7,6 @@ export * from "./assets";
 export * from "./libraries";
 export * from "./skills";
 export * from "./seo";
+export * from "./not-found";
 export * from "./acceptance";
 export * from "./page-spec";

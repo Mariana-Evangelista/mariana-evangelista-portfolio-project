@@ -175,8 +175,8 @@ test.describe("contact me", () => {
     await expect(phone, "768px").toBeVisible();
   });
 
-  test("swaps the section copy when the language toggles", async ({ page }) => {
-    await page.locator("#language-toggle").click();
+  test("renders the section copy in the selected locale", async ({ page }) => {
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#contact-me-title")).toHaveText(

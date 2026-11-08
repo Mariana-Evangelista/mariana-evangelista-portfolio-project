@@ -10,8 +10,12 @@ export interface LocalizedSeo {
 interface SpecSeo {
   title: string;
   description: string;
+  canonical?: string;
   keywords: readonly string[];
   translations?: Partial<Record<Locale, Partial<LocalizedSeo>>>;
+  ogImage?: string;
+  structuredData?: Record<string, unknown>[];
+  robots: string;
 }
 
 const specSeo = pageSpec.seo as SpecSeo;
@@ -31,20 +35,29 @@ export const ogLocale: Record<Locale, string> = {
   "pt-BR": "pt_BR",
 };
 
+const baseUrl = specSeo.canonical ?? pageSpec.project.baseUrl;
+
+if (!baseUrl) {
+  throw new Error("page-spec.json: project.baseUrl or seo.canonical is required.");
+}
+
+const normalizedUrl = new URL(baseUrl).href;
+
 export const site = {
   name: pageSpec.project.name,
-  url: pageSpec.project.baseUrl,
+  url: normalizedUrl,
 
-  canonical: pageSpec.seo.canonical,
-  robots: pageSpec.seo.robots,
+  canonical: normalizedUrl,
+  robots: specSeo.robots,
   themeColor: "#011526",
   ogImage: {
-    path: "",
+    path: specSeo.ogImage ?? "",
     width: 1200,
-    height: 800,
+    height: 630,
     type: "image/png",
   },
   twitterCard: "summary_large_image",
+  structuredData: specSeo.structuredData ?? [],
 } as const;
 
 export const absoluteUrl = (path: string): string =>

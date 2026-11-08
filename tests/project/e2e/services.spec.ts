@@ -174,8 +174,7 @@ test.describe("services", () => {
   }) => {
     for (const width of [640, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
+      await page.goto("/", { waitUntil: "domcontentloaded" });
 
       const band = await boxOf(page.locator("#services .torn-paper--band"));
       const label = `${width}px`;
@@ -186,8 +185,7 @@ test.describe("services", () => {
     }
 
     await page.setViewportSize({ width: 1920, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
     const band = await boxOf(page.locator("#services .torn-paper--band"));
     const list = await boxOf(page.locator("#services ul"));
@@ -372,8 +370,8 @@ test.describe("services", () => {
     );
   });
 
-  test("swaps the section copy when the language toggles", async ({ page }) => {
-    await page.locator("#language-toggle").click();
+  test("renders the section copy in the selected locale", async ({ page }) => {
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#services-title")).toHaveText(

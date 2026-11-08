@@ -124,7 +124,7 @@ test.describe("footer", () => {
     await expect(footer.locator("img")).toHaveAttribute("alt", logoAlt);
 
     const socialColor = await footer
-      .locator("[data-footer-social] a")
+      .locator("[data-social-links] a")
       .first()
       .evaluate((link) => getComputedStyle(link).color);
 
@@ -146,7 +146,7 @@ test.describe("footer", () => {
     page,
   }) => {
     const nav = page.locator("#footer [data-footer-nav]");
-    const social = page.locator("#footer [data-footer-social]");
+    const social = page.locator("#footer [data-social-links]");
 
     await expect(nav).toHaveAttribute("aria-label", /\S+/);
     await expect(social).toHaveAttribute("aria-label", /\S+/);
@@ -156,13 +156,13 @@ test.describe("footer", () => {
     await social.locator("a").first().focus();
     await expect(social.locator("a").first()).toBeFocused();
 
-    await page.locator("#language-toggle").click();
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(social).not.toHaveAttribute("aria-label", socialLabel ?? "");
   });
 
-  test("swaps the footer copy when the language toggles", async ({ page }) => {
-    await page.locator("#language-toggle").click();
+  test("renders the footer copy in the selected locale", async ({ page }) => {
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     const brand = page.locator("#footer [data-footer-brand]");

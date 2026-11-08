@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import pageSpec from "../../../page-spec.json" with { type: "json" };
-import { aboutMeCopy } from "../../utils/copy";
+import { aboutMeCopy, contactMeCopy } from "../../utils/copy";
 
 interface SpecAsset {
   id: string;
@@ -102,7 +102,7 @@ test.describe("about me", () => {
     const photo = await boxOf(sketch(page, "about-photo"));
     const arrow = await boxOf(sketch(page, "about-arrow-illustration"));
     const heading = await boxOf(page.locator("#about-me-title"));
-    const facts = await boxOf(page.locator("#about-me ul"));
+    const facts = await boxOf(page.locator("#about-me [data-about-details]"));
 
     expect(photo.x + photo.width).toBeLessThanOrEqual(heading.x);
     expect(photo.x + photo.width).toBeLessThanOrEqual(facts.x);
@@ -149,7 +149,7 @@ test.describe("about me", () => {
         "font-size",
         `${expected.heading}px`,
       );
-      await expect(page.locator("#about-me ul"), label).toHaveCSS(
+      await expect(page.locator("#about-me [data-about-details]"), label).toHaveCSS(
         "font-size",
         `${expected.facts}px`,
       );
@@ -172,7 +172,7 @@ test.describe("about me", () => {
       const label = `${width}px`;
       const photo = await boxOf(sketch(page, "about-photo"));
       const heading = await boxOf(page.locator("#about-me-title"));
-      const facts = await boxOf(page.locator("#about-me ul"));
+      const facts = await boxOf(page.locator("#about-me [data-about-details]"));
       const arrow = sketch(page, "about-arrow-illustration");
 
       if (width < 1024) {
@@ -212,8 +212,8 @@ test.describe("about me", () => {
     }
   });
 
-  test("swaps the section copy when the language toggles", async ({ page }) => {
-    await page.locator("#language-toggle").click();
+  test("renders the section copy in the selected locale", async ({ page }) => {
+    await page.goto("/pt-br/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 
     await expect(page.locator("#about-me-title")).toHaveText(
@@ -225,5 +225,28 @@ test.describe("about me", () => {
         page.locator(`#about-me [data-about-detail="${key}"]`),
       ).toHaveText(aboutMeCopy["pt-BR"][key]);
     }
+  });
+
+  test("shows the GitHub and LinkedIn links under the copy", async ({
+    page,
+  }) => {
+    const social = page.locator('#about-me [data-social-variant="about"]');
+
+    await expect(social).toHaveAttribute(
+      "aria-label",
+      aboutMeCopy.en.socialLabel,
+    );
+
+    const links = social.getByRole("link");
+
+    await expect(links).toHaveCount(2);
+    await expect(links.nth(0)).toHaveAttribute("href", contactMeCopy.en.github);
+    await expect(links.nth(0)).toHaveAttribute("aria-label", "GitHub");
+    await expect(links.nth(0)).toHaveAttribute("target", "_blank");
+    await expect(links.nth(1)).toHaveAttribute(
+      "href",
+      contactMeCopy.en.linkedin,
+    );
+    await expect(links.nth(1)).toHaveAttribute("aria-label", "LinkedIn");
   });
 });

@@ -1,0 +1,23 @@
+---
+import Base from "./Base.astro";
+import Default from "./Default.astro";
+import Footer from "../components/footer/index.astro";
+import PageSections from "../components/global/index.astro";
+import SkipLink from "../components/ui/SkipLink.astro";
+import type { Locale } from "../types/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Base locale={locale}>
+  <SkipLink />
+
+  <Default>
+    <PageSections />
+    <Footer slot="footer" />
+  </Default>
+</Base>

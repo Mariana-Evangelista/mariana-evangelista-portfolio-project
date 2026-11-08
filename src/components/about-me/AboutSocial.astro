@@ -1,0 +1,21 @@
+---
+import { aboutMeCopy, localizedText } from "../../i18n";
+import { buildSocialLinks } from "../social/utils/social-links";
+import SocialLinks from "../ui/SocialLinks.astro";
+
+const locale = Astro.locals.locale;
+const links = buildSocialLinks(locale, ["github", "linkedin"]);
+const label = {
+  label: aboutMeCopy[locale].socialLabel,
+  attrs: {},
+};
+const learnMore = localizedText(aboutMeCopy, "learnMore", locale);
+---
+
+<div class="order-3 lg:order-0 pl-3 sm:text-lg lg:mt-4 space-y-3">
+  <p>
+    <span {...learnMore.attrs}>{learnMore.text}</span>
+  </p>
+
+  <SocialLinks links={links} label={label} variant="about" />
+</div>

@@ -141,6 +141,8 @@
         "copy": {
           "pt-BR": {
             "heading": "Sobre mim",
+            "socialLabel": "Links sociais",
+            "learnMore": "Confira minhas redes sociais:",
             "education": "Bacharel em Ciência da Computação (2026).",
             "hackathons": "2x campeã de Hackathon em projetos de impacto social nos temas Sustentabilidade e Saúde Mental.",
             "experience": "Comecei com estágio e voluntariado e, em menos de um ano, já atuava profissionalmente como desenvolvedora. Hoje trabalho de forma autônoma em projetos complexos, criando experiências que equilibram identidade visual e usabilidade.",
@@ -148,6 +150,8 @@
           },
           "en": {
             "heading": "About Me",
+            "socialLabel": "Social links",
+            "learnMore": "Check out my social media:",
             "education": "B.S. in Computer Science (2026).",
             "hackathons": "2x Hackathon champion in social impact projects on Sustainability and Mental Health.",
             "experience": "I started with an internship and volunteer work and, in less than a year, was working professionally as a developer. Today I work independently on complex projects, creating experiences that balance visual identity and usability.",
@@ -450,6 +454,12 @@
       "type": "image",
       "usage": "A sketch-style illustration of a vintage telephone ringing; it should be positioned to the right of the contact information.",
       "alt": "A sketch-style illustration of a vintage telephone ringing"
+    },
+    {
+      "id": "not-found-x-sketch",
+      "path": "src/assets/not-found/x-circle.svg",
+      "type": "image",
+      "usage": "A sketch-style illustration of an X inside a circle, centered at the top of the 404 page."
     }
   ],
   "libraries": {
@@ -496,7 +506,7 @@
   "seo": {
     "title": "Mariana Evangelista - Software Developer | UI/UX Designer",
     "description": "Software Developer and designer building websites and landing pages for brands, with original design, intuitive UX, performance and technical SEO. Explore my projects and get in touch.",
-    "canonical": "https://mevangelista.com",
+    "canonical": "https://mevangelista.com/",
     "keywords": [
       "Software Developer",
       "Frontend Developer",
@@ -535,7 +545,23 @@
         ]
       }
     },
+    "ogImage": "/og.png",
+    "structuredData": [],
     "robots": "index,follow"
+  },
+  "notFound": {
+    "copy": {
+      "en": {
+        "title": "Page not found",
+        "message": "The link may be broken or the page may have moved. Let's get you back on track.",
+        "cta": "Back to home"
+      },
+      "pt-BR": {
+        "title": "Página não encontrada",
+        "message": "O link pode estar quebrado ou a página mudou de lugar. Vamos te colocar de volta nos trilhos.",
+        "cta": "Voltar ao início"
+      }
+    }
   },
   "acceptance": {
     "routes": ["/"],

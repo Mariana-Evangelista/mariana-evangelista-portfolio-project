@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import NotFound from "../components/not-found/index.astro";
+import { site } from "../config/site";
+import { defaultLocale } from "../i18n/locale";
+import { notFoundCopy } from "../i18n/sections/not-found";
+import TornPaperFilters from "../components/ui/TornPaperFilters.astro";
+
+const locale = Astro.locals.locale ?? defaultLocale;
+const copy = notFoundCopy[locale];
+---
+
+<Base
+  locale={locale}
+  title={`${copy.title} — ${site.name}`}
+  description={copy.message}
+  robots="noindex,follow"
+  canonical={null}
+  alternates={false}
+  structuredData={[]}
+>
+  <TornPaperFilters />
+  <main
+    id="main"
+    class="flex min-h-screen items-center justify-center bg-surface-canvas px-2 py-12"
+  >
+    <NotFound />
+  </main>
+</Base>

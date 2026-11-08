@@ -440,6 +440,29 @@
         "description"
       ]
     },
+    "notFound": {
+      "type": "object",
+      "properties": {
+        "copy": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "copy"
+      ]
+    },
     "acceptance": {
       "type": "object",
       "properties": {

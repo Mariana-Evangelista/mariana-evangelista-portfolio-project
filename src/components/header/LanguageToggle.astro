@@ -1,5 +1,4 @@
 ---
-
 import { FiGlobe } from "react-icons/fi";
 
 import {
@@ -8,21 +7,26 @@ import {
   localizedAria,
   localizedPair,
 } from "../../i18n";
+import { alternateLocalePath } from "../../i18n/routing";
 
 const locale = Astro.locals.locale;
+const nextLocale = locale === "en" ? "pt-BR" : "en";
+const href = alternateLocalePath(locale);
 
 const label = localizedAria(
   `${localeCodes.en} — ${headerCopy.en.languageLabel}: ${headerCopy.en.languageToggleLabel}`,
   `${localeCodes["pt-BR"]} — ${headerCopy["pt-BR"].languageLabel}: ${headerCopy["pt-BR"].languageToggleLabel}`,
   locale,
 );
-
 const code = localizedPair(localeCodes.en, localeCodes["pt-BR"], locale);
 ---
 
-<button
+<a
   id="language-toggle"
-  type="button"
+  href={href}
+  hreflang={nextLocale}
+  lang={nextLocale}
+  data-locale-target={nextLocale}
   aria-label={label.label}
   {...label.attrs}
   class="inline-flex cursor-pointer touch-manipulation items-center gap-1 rounded-full px-1 py-2 text-content-muted transition-colors duration-200 hover:text-content-primary lg:px-2"
@@ -34,4 +38,4 @@ const code = localizedPair(localeCodes.en, localeCodes["pt-BR"], locale);
   >
     {code.text}
   </span>
-</button>
+</a>

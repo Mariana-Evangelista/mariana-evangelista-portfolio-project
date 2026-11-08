@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import SeoHead from "../components/seo/SeoHead.astro";
+import type { Locale } from "../types/i18n";
+import type { SeoProps } from "../types/seo";
+
+type Props = SeoProps & {
+  locale: Locale;
+};
+
+const props = Astro.props as Props;
+
+const fontPreloads = [
+  "josefin-sans.woff2",
+  "bbh-bartle-400.woff2",
+  "roboto.woff2",
+];
+---
+
+<!doctype html>
+<html lang={props.locale} data-locale={props.locale} class="scroll-pt-7">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    {
+      fontPreloads.map((file) => (
+        <link
+          rel="preload"
+          href={`/fonts/${file}`}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      ))
+    }
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <SeoHead {...props} />
+  </head>
+  <body
+    id="global"
+    class="min-h-screen bg-surface-canvas font-body text-content-primary antialiased"
+  >
+    <slot />
+  </body>
+</html>

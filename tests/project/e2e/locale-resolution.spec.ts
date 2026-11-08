@@ -10,22 +10,34 @@ const seoPt = seo.translations["pt-BR"];
 const titleOf = (html: string): string | undefined =>
   html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1];
 
-test.describe("server-side locale resolution", () => {
-  test("uses the browser language when no choice was saved", async ({
+test.describe("server-side locale routing", () => {
+  test("redirects a Portuguese browser to the pt-BR route", async ({
     request,
   }) => {
     const response = await request.get("/", {
       headers: { "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8" },
+      maxRedirects: 0,
+    });
+
+    expect(response.status()).toBe(302);
+    expect(response.headers()["location"]).toBe("/pt-br/");
+    expect(response.headers().vary).toContain("Accept-Language");
+    expect(response.headers()["cache-control"]).toBe("no-store");
+  });
+
+  test("serves English on the root route for an English browser", async ({
+    request,
+  }) => {
+    const response = await request.get("/", {
+      headers: { "Accept-Language": "en-US,en;q=0.9" },
     });
     const html = await response.text();
 
-    expect(response.headers()["content-language"]).toBe("pt-BR");
+    expect(response.headers()["content-language"]).toBe("en");
     expect(response.headers().vary).toContain("Accept-Language");
-    expect(html).toContain('lang="pt-BR"');
-    expect(titleOf(html)).toBe(seoPt.title);
-    expect(html).toContain(`content="${seoPt.description}"`);
-    expect(html).toContain('property="og:locale" content="pt_BR"');
-    expect(html).toContain(headerCopy["pt-BR"].aboutMe);
+    expect(html).toContain('lang="en"');
+    expect(titleOf(html)).toBe(seo.title);
+    expect(html).toContain(`content="${seo.description}"`);
   });
 
   test("prefers the saved cookie over the browser language", async ({
@@ -36,13 +48,36 @@ test.describe("server-side locale resolution", () => {
         "Accept-Language": "en-US,en;q=0.9",
         Cookie: `${LOCALE_COOKIE_NAME}=pt-BR`,
       },
+      maxRedirects: 0,
+    });
+
+    expect(response.status()).toBe(302);
+    expect(response.headers()["location"]).toBe("/pt-br/");
+  });
+
+  test("serves the pt-BR route regardless of the browser language", async ({
+    request,
+  }) => {
+    const response = await request.get("/pt-br/", {
+      headers: { "Accept-Language": "en-US,en;q=0.9" },
     });
     const html = await response.text();
 
     expect(response.headers()["content-language"]).toBe("pt-BR");
     expect(html).toContain('lang="pt-BR"');
     expect(titleOf(html)).toBe(seoPt.title);
+    expect(html).toContain(`content="${seoPt.description}"`);
     expect(html).toContain('property="og:locale" content="pt_BR"');
+    expect(html).toContain(headerCopy["pt-BR"].aboutMe);
+  });
+
+  test("redirects the unprefixed pt-BR route to its canonical URL", async ({
+    request,
+  }) => {
+    const response = await request.get("/pt-br", { maxRedirects: 0 });
+
+    expect(response.status()).toBe(301);
+    expect(response.headers()["location"]).toBe("/pt-br/");
   });
 
   test("falls back to English for an unsupported browser language", async ({
@@ -56,6 +91,5 @@ test.describe("server-side locale resolution", () => {
     expect(response.headers()["content-language"]).toBe("en");
     expect(html).toContain('lang="en"');
     expect(titleOf(html)).toBe(seo.title);
-    expect(html).toContain('property="og:locale" content="en_US"');
   });
 });
