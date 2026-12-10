@@ -14,6 +14,8 @@ interface ChannelDefinition {
   external: boolean;
 
   prefix?: string;
+
+  displayKey?: keyof ContactCopy;
 }
 
 const CHANNELS: readonly ChannelDefinition[] = [
@@ -21,7 +23,12 @@ const CHANNELS: readonly ChannelDefinition[] = [
   { id: "email", key: "email", prefix: "mailto:", external: false },
   { id: "linkedin", key: "linkedin", external: true },
   { id: "github", key: "github", external: true },
-
+  {
+    id: "instagram",
+    key: "instagram",
+    displayKey: "instagramHandle",
+    external: true,
+  },
 ];
 
 const toDialable = (value: string): string => value.replace(/[^\d+]/g, "");
@@ -36,6 +43,10 @@ export const buildContactChannels = (locale: Locale): ContactChannel[] =>
   CHANNELS.map((channel) => ({
     id: channel.id,
     href: toHref(channel),
-    label: localizedText(contactCopy, channel.key, locale),
+    label: localizedText(
+      contactCopy,
+      channel.displayKey ?? channel.key,
+      locale,
+    ),
     external: channel.external,
   }));

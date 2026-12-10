@@ -8,7 +8,9 @@ const personId = (): string => `${absoluteUrl("/")}#person`;
 const sameAs = (locale: Locale): string[] => {
   const contact = contactCopy[locale];
 
-  return [contact.github, contact.linkedin].filter(Boolean);
+  return [contact.github, contact.linkedin, contact.instagram].filter(
+    Boolean,
+  );
 };
 
 export const buildPersonJsonLd = (

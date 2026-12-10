@@ -14,9 +14,18 @@ export interface ContactCopy {
   github: string;
 
   linkedin: string;
+
+  instagram: string;
+
+  instagramHandle: string;
 }
 
-export type ContactChannelId = "email" | "phone" | "github" | "linkedin";
+export type ContactChannelId =
+  | "email"
+  | "phone"
+  | "github"
+  | "linkedin"
+  | "instagram";
 
 export interface ContactChannel {
 

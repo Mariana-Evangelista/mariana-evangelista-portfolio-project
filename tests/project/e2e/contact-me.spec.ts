@@ -30,7 +30,13 @@ const sketch = (page: Page, assetId: string): Locator =>
 const channel = (page: Page, id: string): Locator =>
   page.locator(`#contact-me [data-contact-channel="${id}"]`);
 
-const channels = ["email", "phone", "github", "linkedin"] as const;
+const channels = [
+  "email",
+  "phone",
+  "github",
+  "linkedin",
+  "instagram",
+] as const;
 
 const dialable = (value: string): string => value.replace(/[^\d+]/g, "");
 
@@ -63,8 +69,13 @@ test.describe("contact me", () => {
     );
 
     for (const id of channels) {
+      const expectedText =
+        id === "instagram"
+          ? contactMeCopy.en.instagramHandle
+          : contactMeCopy.en[id];
+
       await expect(channel(page, id), id).toHaveCount(1);
-      await expect(channel(page, id)).toHaveText(contactMeCopy.en[id]);
+      await expect(channel(page, id)).toHaveText(expectedText);
     }
 
     await expect(channel(page, "email")).toHaveAttribute(
@@ -83,8 +94,12 @@ test.describe("contact me", () => {
       "href",
       contactMeCopy.en.linkedin,
     );
+    await expect(channel(page, "instagram")).toHaveAttribute(
+      "href",
+      contactMeCopy.en.instagram,
+    );
 
-    for (const id of ["github", "linkedin"] as const) {
+    for (const id of ["github", "linkedin", "instagram"] as const) {
       await expect(channel(page, id), id).toHaveAttribute("target", "_blank");
       await expect(channel(page, id), id).toHaveAttribute(
         "rel",
@@ -182,7 +197,12 @@ test.describe("contact me", () => {
     );
 
     for (const id of channels) {
-      await expect(channel(page, id)).toHaveText(contactMeCopy["pt-BR"][id]);
+      const expectedText =
+        id === "instagram"
+          ? contactMeCopy["pt-BR"].instagramHandle
+          : contactMeCopy["pt-BR"][id];
+
+      await expect(channel(page, id)).toHaveText(expectedText);
     }
   });
 });

@@ -183,6 +183,7 @@ test.describe("localized metadata", () => {
     expect(entries[0].sameAs).toEqual([
       contactMeCopy.en.github,
       contactMeCopy.en.linkedin,
+      contactMeCopy.en.instagram,
     ]);
   });
 });

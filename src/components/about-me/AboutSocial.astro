@@ -4,7 +4,11 @@ import { buildSocialLinks } from "../social/utils/social-links";
 import SocialLinks from "../ui/SocialLinks.astro";
 
 const locale = Astro.locals.locale;
-const links = buildSocialLinks(locale, ["github", "linkedin"]);
+const links = buildSocialLinks(locale, [
+  "github",
+  "linkedin",
+  "instagram",
+]);
 const label = {
   label: aboutMeCopy[locale].socialLabel,
   attrs: {},

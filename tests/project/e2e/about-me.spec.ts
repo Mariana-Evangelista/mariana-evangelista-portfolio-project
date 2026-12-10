@@ -222,7 +222,7 @@ test.describe("about me", () => {
     }
   });
 
-  test("shows the GitHub and LinkedIn links under the copy", async ({
+  test("shows the GitHub, LinkedIn, and Instagram links under the copy", async ({
     page,
   }) => {
     const social = page.locator('#about-me [data-social-variant="about"]');
@@ -238,7 +238,7 @@ test.describe("about me", () => {
 
     const links = social.getByRole("link");
 
-    await expect(links).toHaveCount(2);
+    await expect(links).toHaveCount(3);
     await expect(links.nth(0)).toHaveAttribute("href", contactMeCopy.en.github);
     await expect(links.nth(0)).toHaveAttribute("aria-label", "GitHub");
     await expect(links.nth(0)).toHaveAttribute("target", "_blank");
@@ -247,5 +247,11 @@ test.describe("about me", () => {
       contactMeCopy.en.linkedin,
     );
     await expect(links.nth(1)).toHaveAttribute("aria-label", "LinkedIn");
+    await expect(links.nth(2)).toHaveAttribute(
+      "href",
+      contactMeCopy.en.instagram,
+    );
+    await expect(links.nth(2)).toHaveAttribute("aria-label", "Instagram");
+    await expect(links.nth(2)).toHaveAttribute("target", "_blank");
   });
 });

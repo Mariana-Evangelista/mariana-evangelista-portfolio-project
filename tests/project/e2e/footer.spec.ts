@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
-import { footerCopy, logoAlt } from "../../utils/copy";
+import { contactMeCopy, footerCopy, logoAlt } from "../../utils/copy";
 
 const NAV_KEYS = ["home", "aboutMe", "services", "projects", "contactMe"] as const;
 
@@ -135,6 +135,15 @@ test.describe("footer", () => {
     });
 
     expect(socialColor).toBe(inkToken);
+
+    const instagram = footer.locator(
+      '[data-social-links] a[aria-label="Instagram"]',
+    );
+
+    await expect(instagram).toHaveAttribute(
+      "href",
+      contactMeCopy.en.instagram,
+    );
   });
 
   test("names both footer landmarks and localizes the social label", async ({

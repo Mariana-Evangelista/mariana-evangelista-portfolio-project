@@ -1,6 +1,7 @@
 import type { IconType } from "react-icons";
 import {
   FaGithub,
+  FaInstagram,
   FaLinkedin,
   FaRegEnvelope,
   FaWhatsapp,
@@ -16,6 +17,7 @@ const SOCIAL_ICONS: Readonly<Record<ContactChannelId, IconType>> = {
   phone: FaWhatsapp,
   github: FaGithub,
   linkedin: FaLinkedin,
+  instagram: FaInstagram,
 };
 
 const SOCIAL_LABELS: Readonly<Record<ContactChannelId, string>> = {
@@ -23,6 +25,7 @@ const SOCIAL_LABELS: Readonly<Record<ContactChannelId, string>> = {
   phone: "WhatsApp",
   github: "GitHub",
   linkedin: "LinkedIn",
+  instagram: "Instagram",
 };
 
 export const socialIcon = (id: ContactChannelId): IconType => SOCIAL_ICONS[id];

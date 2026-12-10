@@ -1,4 +1,4 @@
-import type { ContactCopy } from "../../types/contact-me";
+﻿import type { ContactCopy } from "../../types/contact-me";
 import { copyFromSection } from "../copy";
 
 const contactKeys = [
@@ -8,6 +8,8 @@ const contactKeys = [
   "phone",
   "github",
   "linkedin",
+  "instagram",
+  "instagramHandle",
 ] as const satisfies readonly (keyof ContactCopy)[];
 
 export const contactCopy = copyFromSection<ContactCopy>(
