@@ -3,7 +3,7 @@
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import coffee from "../../assets/hero/coffee.webp";
 import CtaButton from "../ui/CtaButton.astro";
-import { assetAlt } from "../../config/site";
+import { assetAlt, ctaHref } from "../../config/site";
 import { heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
@@ -25,7 +25,7 @@ const coffeeAlt = assetAlt("hero-coffee-illustration");
     class="absolute top-0 right-full mr-3 hidden sm:block sm:top-1/2 sm:-translate-y-1/2"
   />
 
-  <CtaButton href="#contact-me" id="hero-cta">
+  <CtaButton href={ctaHref} id="hero-cta">
     <span {...cta.attrs}>
       {cta.text}
     </span>

@@ -68,6 +68,10 @@ test.describe("header — mobile menu", () => {
       headerCopy.en.cta,
     ]);
     await expect(page.locator("#mobile-menu-cta")).toBeVisible();
+    await expect(page.locator("#mobile-menu-cta")).toHaveAttribute(
+      "href",
+      "https://linktr.ee/mevangelista",
+    );
   });
 
   test("cycles keyboard focus inside the header and closes on Escape", async ({

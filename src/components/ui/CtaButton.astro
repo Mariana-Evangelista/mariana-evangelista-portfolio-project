@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { href, id, variant = "primary", class: className } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
 
 const variantStyles: Record<NonNullable<Props["variant"]>, string> = {
   primary:
@@ -24,6 +25,12 @@ const styles = [
 ];
 ---
 
-<a id={id} href={href} class:list={[styles, className]}>
+<a
+  id={id}
+  href={href}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class:list={[styles, className]}
+>
   <slot />
 </a>

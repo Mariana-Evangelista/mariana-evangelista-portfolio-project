@@ -37,6 +37,8 @@ export const seoFor = (locale: Locale): LocalizedSeo => {
   };
 };
 
+export const ctaHref = "https://linktr.ee/mevangelista";
+
 export const assetAlt = (assetId: string): string | undefined =>
   assets.find((asset) => asset.id === assetId)?.alt;
 

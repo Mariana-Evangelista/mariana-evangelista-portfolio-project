@@ -4,7 +4,7 @@ import logo from "../../assets/shared/logo.svg";
 import CtaButton from "../ui/CtaButton.astro";
 import LanguageToggle from "./LanguageToggle.astro";
 import MenuButton from "./MenuButton.astro";
-import { assetAlt } from "../../config/site";
+import { assetAlt, ctaHref } from "../../config/site";
 import {
   headerCopy,
   headerLinks,
@@ -61,7 +61,7 @@ const navLinkClass =
     <LanguageToggle />
 
     <div class="hidden sm:block">
-      <CtaButton href="#contact-me" id="header-cta">
+      <CtaButton href={ctaHref} id="header-cta">
         <span {...cta.attrs}>{cta.text}</span>
       </CtaButton>
     </div>

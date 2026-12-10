@@ -38,7 +38,11 @@ test.describe("hero", () => {
   }) => {
     const cta = page.locator("#hero-cta");
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "#contact-me");
+    await expect(cta).toHaveAttribute(
+      "href",
+      "https://linktr.ee/mevangelista",
+    );
+    await expect(cta).toHaveAttribute("target", "_blank");
     await expect(cta).toHaveText(heroCopy.en.cta);
     await expect(cta).toHaveCSS("background-color", "rgb(204, 156, 51)");
 

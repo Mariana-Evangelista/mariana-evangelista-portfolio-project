@@ -3,6 +3,7 @@ import CtaButton from "../ui/CtaButton.astro";
 import FooterBrand from "./FooterBrand.astro";
 import FooterLinks from "./FooterLinks.astro";
 import { buildSocialLinks } from "../social/utils/social-links";
+import { ctaHref } from "../../config/site";
 import {
   footerCopy,
   footerLinks,
@@ -50,7 +51,7 @@ const socials = buildSocialLinks(locale, [
     />
 
     <CtaButton
-      href="#contact-me"
+      href={ctaHref}
       id="footer-cta"
       class="focus-visible:outline-surface-canvas sm:order-2 md:order-0 max-sm:w-40"
       {...cta.attrs}

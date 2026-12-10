@@ -39,7 +39,11 @@ test.describe("footer", () => {
     }
 
     await expect(footerCta(page)).toHaveText(footerCopy.en.cta);
-    await expect(footerCta(page)).toHaveAttribute("href", "#contact-me");
+    await expect(footerCta(page)).toHaveAttribute(
+      "href",
+      "https://linktr.ee/mevangelista",
+    );
+    await expect(footerCta(page)).toHaveAttribute("target", "_blank");
   });
 
   test("mirrors the header navigation", async ({ page }) => {

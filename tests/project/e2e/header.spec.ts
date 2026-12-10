@@ -45,6 +45,10 @@ test.describe("header — desktop", () => {
     const cta = page.locator("#header-cta");
     await expect(toggle).toBeVisible();
     await expect(cta).toBeVisible();
+    await expect(cta).toHaveAttribute(
+      "href",
+      "https://linktr.ee/mevangelista",
+    );
     await expect(page.locator("#mobile-menu-button")).toBeHidden();
 
     const logoBox = await logo.boundingBox();

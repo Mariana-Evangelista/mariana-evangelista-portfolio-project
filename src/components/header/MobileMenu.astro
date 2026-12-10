@@ -1,6 +1,7 @@
 ---
 
 import CtaButton from "../ui/CtaButton.astro";
+import { ctaHref } from "../../config/site";
 import {
   headerCopy,
   headerLinks,
@@ -47,7 +48,7 @@ const navLinkClass =
     </ul>
 
     <div class="mt-auto p-2 pb-[calc(env(safe-area-inset-bottom)+1rem)] sm:hidden">
-      <CtaButton href="#contact-me" id="mobile-menu-cta" class="w-full">
+      <CtaButton href={ctaHref} id="mobile-menu-cta" class="w-full">
         <span {...cta.attrs}>{cta.text}</span>
       </CtaButton>
     </div>
