@@ -25,6 +25,8 @@ export interface ProjectRecord {
 
   video?: string;
 
+  videoPoster?: string;
+
   tags: string[];
 
   links: ProjectLinkRecord[];
@@ -52,6 +54,7 @@ export interface ProjectImageAltAttrs {
 export interface ProjectVideoEntry {
   src: string;
   type: "video/mp4" | "video/webm";
+  poster?: ImageMetadata;
 }
 
 export interface ProjectEntry {

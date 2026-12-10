@@ -6,6 +6,7 @@
       "description": "Landing page para um estúdio de pilates, com design editorial, apresentação das aulas e fluxo de agendamento de aula experimental.",
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
+      "videoPoster": "src/assets/videos/lume-studio-poster.webp",
       "tags": [
         "Design Web",
         "UI/UX",
@@ -19,6 +20,7 @@
       "description": "Plataforma de experimentos interativos para aulas de medicina veterinária, com área do professor, acompanhamento dos alunos e relatórios.",
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
+      "videoPoster": "src/assets/videos/quimera-poster.webp",
       "tags": [
         "EdTech",
         "UI/UX",
@@ -34,6 +36,7 @@
       "description": "Landing page for a Pilates studio with editorial design, class presentation, and a trial class booking flow.",
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
+      "videoPoster": "src/assets/videos/lume-studio-poster.webp",
       "tags": [
         "Web Design",
         "UI/UX",
@@ -47,6 +50,7 @@
       "description": "Interactive experiment platform for veterinary medicine classes, with a teacher dashboard, student progress, and reports.",
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
+      "videoPoster": "src/assets/videos/quimera-poster.webp",
       "tags": [
         "EdTech",
         "UI/UX",

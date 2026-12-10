@@ -14,6 +14,7 @@ const videoAriaLabel = project.title.text + ": " + videoLabel;
 <article data-project-id={project.id} class="flex w-full flex-col">
   <div class="w-full overflow-hidden bg-paper-fiber/20">
     <Image
+      data-project-image
       src={project.image}
       alt={project.imageAlt}
       {...project.imageAltAttrs}

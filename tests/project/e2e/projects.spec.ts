@@ -20,6 +20,7 @@ interface ProjectRecord {
   description: string;
   image: string;
   video?: string;
+  videoPoster?: string;
   tags: string[];
   links: ProjectLinkRecord[];
 }
@@ -55,7 +56,7 @@ test.describe("projects", () => {
       ).toHaveText(project.title);
       await expect(card.locator("p")).toHaveText(project.description);
 
-      const image = card.locator("img");
+      const image = card.locator("[data-project-image]");
       await expect(image).toHaveAttribute("alt", project.title);
       await expect(image).toHaveAttribute(
         "src",
@@ -118,7 +119,7 @@ test.describe("projects", () => {
         project.title,
       );
       await expect(card.locator("p")).toHaveText(project.description);
-      await expect(card.locator("img")).toHaveAttribute("alt", project.title);
+      await expect(card.locator("[data-project-image]")).toHaveAttribute("alt", project.title);
       await expect(
         card.locator("[data-project-tag]"),
         `tags of "${enProject.id}" should switch locale`,
@@ -196,6 +197,18 @@ test.describe("projects", () => {
       "aria-label",
       new RegExp(projectsCopy.en.watchVideo, "i"),
     );
+
+    if (project.videoPoster) {
+      const poster = card.locator("[data-project-video] img");
+
+      await expect(poster).toHaveCount(1);
+      await expect(poster).toHaveAttribute("alt", "");
+      await expect(poster).toHaveAttribute(
+        "src",
+        new RegExp(imageStem(project.videoPoster)),
+      );
+    }
+
     expect(videoRequests).toHaveLength(0);
 
     await trigger.click();
@@ -239,6 +252,21 @@ test.describe("projects", () => {
       expect(size, `${project.id} video size`).toBeLessThanOrEqual(
         5 * 1024 * 1024,
       );
+
+      if (project.videoPoster) {
+        expect(project.videoPoster, `${project.id} poster format`).toMatch(
+          /\.(webp|png|jpe?g)$/i,
+        );
+
+        const posterSize = statSync(
+          resolve(process.cwd(), project.videoPoster),
+        ).size;
+
+        expect(
+          posterSize,
+          `${project.id} video poster size`,
+        ).toBeLessThanOrEqual(200 * 1024);
+      }
     }
   });
 });

@@ -13,6 +13,7 @@ import placeholderImage from "../../../assets/projects/project-preview.png";
 const imageModules = import.meta.glob<ImageMetadata>(
   [
     "../../../assets/projects/**/*.{png,jpg,jpeg,webp,svg}",
+    "../../../assets/videos/**/*.{png,jpg,jpeg,webp}",
     "!../../../assets/projects/mockup-frame-left.png",
     "!../../../assets/projects/assets-frame-right.webp",
   ],
@@ -89,9 +90,22 @@ const videoType = (path: string): ProjectVideoEntry["type"] => {
   throw new Error(`projects.json: unsupported video format "${path}".`);
 };
 
-const resolveVideo = (path: string): ProjectVideoEntry => {
+const resolvePoster = (path: string | undefined): ImageMetadata | undefined => {
+  if (!path) return undefined;
+
+  const normalized = normalizeAssetPath(path);
+  const fileName = normalized.split("/").pop() ?? "";
+
+  return imagesByPath.get(normalized) ?? imagesByName.get(fileName);
+};
+
+const resolveVideo = (
+  path: string,
+  posterPath?: string,
+): ProjectVideoEntry => {
+  const poster = resolvePoster(posterPath);
   if (/^https?:\/\//i.test(path)) {
-    return { src: path, type: videoType(path) };
+    return { src: path, type: videoType(path), ...(poster ? { poster } : {}) };
   }
 
   const normalized = normalizeAssetPath(path);
@@ -104,7 +118,7 @@ const resolveVideo = (path: string): ProjectVideoEntry => {
     );
   }
 
-  return { src, type: videoType(normalized) };
+  return { src, type: videoType(normalized), ...(poster ? { poster } : {}) };
 };
 
 const hostOf = (url: string): string => {
@@ -129,6 +143,7 @@ const buildEntry = (
 ): ProjectEntry => {
   const title = localizedPair(en.title, ptBR.title, locale);
   const video = en.video ?? ptBR.video;
+  const videoPoster = en.videoPoster ?? ptBR.videoPoster;
 
   return {
     id: en.id,
@@ -140,7 +155,7 @@ const buildEntry = (
       "data-i18n-alt-en": en.title,
       "data-i18n-alt-pt-br": ptBR.title,
     },
-    ...(video ? { video: resolveVideo(video) } : {}),
+    ...(video ? { video: resolveVideo(video, videoPoster) } : {}),
     tags: en.tags.map((tag, index) =>
       localizedPair(tag, ptBR.tags[index] ?? tag, locale),
     ),
