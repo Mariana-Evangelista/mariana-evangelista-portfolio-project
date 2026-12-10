@@ -1,33 +1,58 @@
 {
   "pt-BR": [
     {
-      "id": "proj-1",
-      "title": "Meu Portfólio",
-      "description": "Um portfólio feito com Astro e IA.",
-      "image": "src/assets/projects/project-preview.png",
-      "video": "src/assets/videos/project-demo.mp4",
-      "tags": ["Astro", "Tailwind", "TypeScript"],
-      "links": [
-        { "type": "github", "url": "https://github.com/Mariana-Evangelista" },
-        { "type": "figma", "url": "https://figma.com/file/..." },
-        { "type": "website", "url": "https://mevangelista.com" }
-      ]
+      "id": "lume-studio",
+      "title": "Lume Studio",
+      "description": "Landing page para um estúdio de pilates, com design editorial, apresentação das aulas e fluxo de agendamento de aula experimental.",
+      "image": "src/assets/projects/lume-studio.webp",
+      "video": "src/assets/videos/lume-studio.mp4",
+      "tags": [
+        "Design Web",
+        "UI/UX",
+        "Landing Page"
+      ],
+      "links": []
+    },
+    {
+      "id": "quimera",
+      "title": "Quimera",
+      "description": "Plataforma de experimentos interativos para aulas de medicina veterinária, com área do professor, acompanhamento dos alunos e relatórios.",
+      "image": "src/assets/projects/quimera.webp",
+      "video": "src/assets/videos/quimera.mp4",
+      "tags": [
+        "EdTech",
+        "UI/UX",
+        "Dashboard"
+      ],
+      "links": []
     }
   ],
-
   "en": [
     {
-      "id": "proj-1",
-      "title": "My Portfolio",
-      "description": "A portfolio built with Astro and AI.",
-      "image": "src/assets/projects/project-preview.png",
-      "video": "src/assets/videos/project-demo.mp4",
-      "tags": ["Astro", "Tailwind", "TypeScript"],
-      "links": [
-        { "type": "github", "url": "https://github.com/Mariana-Evangelista" },
-        { "type": "figma", "url": "https://figma.com/file/..." },
-        { "type": "website", "url": "https://mevangelista.com" }
-      ]
+      "id": "lume-studio",
+      "title": "Lume Studio",
+      "description": "Landing page for a Pilates studio with editorial design, class presentation, and a trial class booking flow.",
+      "image": "src/assets/projects/lume-studio.webp",
+      "video": "src/assets/videos/lume-studio.mp4",
+      "tags": [
+        "Web Design",
+        "UI/UX",
+        "Landing Page"
+      ],
+      "links": []
+    },
+    {
+      "id": "quimera",
+      "title": "Quimera",
+      "description": "Interactive experiment platform for veterinary medicine classes, with a teacher dashboard, student progress, and reports.",
+      "image": "src/assets/projects/quimera.webp",
+      "video": "src/assets/videos/quimera.mp4",
+      "tags": [
+        "EdTech",
+        "UI/UX",
+        "Dashboard"
+      ],
+      "links": []
     }
   ]
 }

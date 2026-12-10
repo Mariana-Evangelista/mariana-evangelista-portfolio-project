@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+﻿import type { Page } from "@playwright/test";
 
 export async function waitForFonts(page: Page): Promise<void> {
   await page.evaluate(() =>
@@ -10,12 +10,10 @@ export async function waitForFonts(page: Page): Promise<void> {
 }
 
 export async function waitForVisualStability(page: Page): Promise<void> {
-
   await waitForFonts(page);
 
   await page.waitForFunction(() => {
     return Array.from(document.images)
-
       .filter((img) => {
         if (getComputedStyle(img).display === "none") {
           return false;
@@ -31,6 +29,20 @@ export async function waitForVisualStability(page: Page): Promise<void> {
   try {
     await page.waitForLoadState("networkidle", { timeout: 5000 });
   } catch {
-    void 0
+    void 0;
   }
+
+  await page.evaluate(async () => {
+    await Promise.all(
+      Array.from(document.images)
+        .filter((image) => image.complete && image.naturalWidth > 0)
+        .map((image) => image.decode().catch(() => undefined)),
+    );
+
+    window.scrollTo(0, Math.round(window.scrollY));
+
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+  });
 }
