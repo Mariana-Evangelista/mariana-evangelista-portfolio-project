@@ -12,7 +12,16 @@ const videoAriaLabel = project.title.text + ": " + videoLabel;
 ---
 
 <article data-project-id={project.id} class="flex w-full flex-col">
-  <div class="w-full overflow-hidden bg-paper-fiber/20">
+  {project.video && (
+    <ProjectVideo video={project.video} label={videoAriaLabel} />
+  )}
+
+  <div
+    class:list={[
+      "w-full overflow-hidden bg-paper-fiber/20",
+      project.video && "mt-3",
+    ]}
+  >
     <Image
       data-project-image
       src={project.image}
@@ -23,10 +32,6 @@ const videoAriaLabel = project.title.text + ": " + videoLabel;
       decoding="async"
     />
   </div>
-
-  {project.video && (
-    <ProjectVideo video={project.video} label={videoAriaLabel} />
-  )}
 
   <ul class="mt-3 flex flex-wrap gap-2">
     {
