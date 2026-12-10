@@ -22,9 +22,9 @@
     "test:e2e:visual:update": "playwright test --grep \"@visual\" --update-snapshots"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.9",
+    "@astrojs/node": "^11.2.0",
     "@astrojs/react": "^7.1.1",
-    "astro": "^7.4.2",
+    "astro": "^7.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
