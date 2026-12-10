@@ -2,8 +2,8 @@ import type { ImageMetadata } from "astro";
 import type { LocalizedText } from "../i18n";
 
 export interface ProjectsCopy {
-
   heading: string;
+  watchVideo: string;
 }
 
 export interface ProjectLinkRecord {
@@ -22,6 +22,8 @@ export interface ProjectRecord {
   description: string;
 
   image: string;
+
+  video?: string;
 
   tags: string[];
 
@@ -47,6 +49,11 @@ export interface ProjectImageAltAttrs {
   "data-i18n-alt-pt-br": string;
 }
 
+export interface ProjectVideoEntry {
+  src: string;
+  type: "video/mp4" | "video/webm";
+}
+
 export interface ProjectEntry {
 
   id: string;
@@ -60,6 +67,8 @@ export interface ProjectEntry {
   imageAlt: string;
 
   imageAltAttrs: ProjectImageAltAttrs;
+
+  video?: ProjectVideoEntry;
 
   tags: LocalizedText[];
 

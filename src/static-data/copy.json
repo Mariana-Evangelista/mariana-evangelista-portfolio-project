@@ -98,10 +98,12 @@
     },
     "projects": {
       "en": {
-        "heading": "Projects"
+        "heading": "Projects",
+        "watchVideo": "Watch video"
       },
       "pt-BR": {
-        "heading": "Projetos"
+        "heading": "Projetos",
+        "watchVideo": "Assistir vídeo"
       }
     },
     "contact-me": {

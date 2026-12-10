@@ -5,6 +5,7 @@
       "title": "Meu Portfólio",
       "description": "Um portfólio feito com Astro e IA.",
       "image": "src/assets/projects/project-preview.png",
+      "video": "src/assets/videos/project-demo.mp4",
       "tags": ["Astro", "Tailwind", "TypeScript"],
       "links": [
         { "type": "github", "url": "https://github.com/Mariana-Evangelista" },
@@ -20,6 +21,7 @@
       "title": "My Portfolio",
       "description": "A portfolio built with Astro and AI.",
       "image": "src/assets/projects/project-preview.png",
+      "video": "src/assets/videos/project-demo.mp4",
       "tags": ["Astro", "Tailwind", "TypeScript"],
       "links": [
         { "type": "github", "url": "https://github.com/Mariana-Evangelista" },

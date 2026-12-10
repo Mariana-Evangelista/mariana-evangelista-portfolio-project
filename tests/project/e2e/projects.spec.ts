@@ -1,3 +1,5 @@
+﻿import { statSync } from "node:fs";
+import { resolve } from "node:path";
 import { test, expect } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
 import projectsData from "../../../src/static-data/projects.json" with {
@@ -17,6 +19,7 @@ interface ProjectRecord {
   title: string;
   description: string;
   image: string;
+  video?: string;
   tags: string[];
   links: ProjectLinkRecord[];
 }
@@ -142,6 +145,100 @@ test.describe("projects", () => {
         expect(box.width, `${width}px`).toBeCloseTo(1120, 0);
         expect(box.x, `${width}px`).toBeCloseTo(160, 0);
       }
+    }
+  });
+
+  test("renders a video block only for projects that declare one", async ({
+    page,
+  }) => {
+    for (const project of records.en) {
+      const block = page.locator(
+        `[data-project-id="${project.id}"] [data-project-video]`,
+      );
+
+      await expect(block).toHaveCount(project.video ? 1 : 0);
+    }
+  });
+
+  test("loads the project video only after the play action", async ({
+    page,
+  }, testInfo) => {
+    const project = records.en.find((entry) => entry.video);
+    const video = project?.video;
+
+    if (!project || !video) {
+      test.skip(true, "No project declares a video.");
+      return;
+    }
+
+    const videoRequests: string[] = [];
+
+    page.on("request", (request) => {
+      if (/\.(mp4|webm)(\?.*)?$/i.test(request.url())) {
+        videoRequests.push(request.url());
+      }
+    });
+
+    await gotoPage(page);
+    await page.waitForLoadState("networkidle");
+
+    const card = page.locator(`[data-project-id="${project.id}"]`);
+    const player = card.locator("[data-project-video-player]");
+    const trigger = card.locator("[data-project-video-play]");
+
+    await expect(player).toBeHidden();
+    await expect(trigger).toBeVisible();
+    await expect(trigger).toHaveAttribute(
+      "data-video-src",
+      new RegExp(imageStem(video)),
+    );
+    await expect(trigger).toHaveAttribute(
+      "aria-label",
+      new RegExp(projectsCopy.en.watchVideo, "i"),
+    );
+    expect(videoRequests).toHaveLength(0);
+
+    await trigger.click();
+
+    await expect(player).toBeVisible();
+    await expect(player).toHaveAttribute("preload", "auto");
+    await expect(player).toHaveAttribute("controls", "");
+    await expect
+      .poll(
+        () =>
+          player.evaluate((element) => {
+            if (!(element instanceof HTMLVideoElement)) return "";
+
+            return (
+              element.currentSrc ||
+              element.querySelector("source")?.src ||
+              ""
+            );
+          }),
+        { timeout: 5000 },
+      )
+      .toContain(imageStem(video));
+
+    if (testInfo.project.name !== "tablet") {
+      await expect
+        .poll(() => videoRequests.length, { timeout: 5000 })
+        .toBeGreaterThan(0);
+    }
+  });
+
+  test("keeps local project videos within the performance budget", () => {
+    for (const project of records.en) {
+      if (!project.video || /^https?:\/\//i.test(project.video)) continue;
+
+      expect(project.video, `${project.id} video format`).toMatch(
+        /\.(mp4|webm)$/i,
+      );
+
+      const size = statSync(resolve(process.cwd(), project.video)).size;
+
+      expect(size, `${project.id} video size`).toBeLessThanOrEqual(
+        5 * 1024 * 1024,
+      );
     }
   });
 });

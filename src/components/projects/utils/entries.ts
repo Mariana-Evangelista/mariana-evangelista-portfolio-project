@@ -1,8 +1,9 @@
-import type { ImageMetadata } from "astro";
+﻿import type { ImageMetadata } from "astro";
 import type {
   ProjectEntry,
   ProjectLinkEntry,
   ProjectRecord,
+  ProjectVideoEntry,
   ProjectsData,
 } from "../../../types/projects";
 import type { Locale } from "../../../types/i18n";
@@ -18,11 +19,16 @@ const imageModules = import.meta.glob<ImageMetadata>(
   { eager: true, import: "default" },
 );
 
-const PROJECT_ASSETS_FOLDER = "assets/projects/";
+const videoModules = import.meta.glob<string>(
+  "../../../assets/videos/**/*.{mp4,webm}",
+  { eager: true, query: "?url", import: "default" },
+);
+
+const ASSETS_FOLDER = "assets/";
 
 const normalizeAssetPath = (path: string): string => {
   const posix = path.replace(/\\/g, "/").replace(/^\.\//, "");
-  const folderIndex = posix.lastIndexOf(PROJECT_ASSETS_FOLDER);
+  const folderIndex = posix.lastIndexOf(ASSETS_FOLDER);
 
   return folderIndex === -1
     ? posix
@@ -44,6 +50,21 @@ const imagesByName = new Map(
   }),
 );
 
+const videosByPath = new Map(
+  Object.entries(videoModules).map(([path, video]) => [
+    normalizeAssetPath(path),
+    video,
+  ]),
+);
+
+const videosByName = new Map(
+  Object.entries(videoModules).map(([path, video]) => {
+    const normalized = normalizeAssetPath(path);
+
+    return [normalized.split("/").pop() ?? normalized, video] as const;
+  }),
+);
+
 const resolveImage = (path: string): ImageMetadata => {
   const normalized = normalizeAssetPath(path);
   const fileName = normalized.split("/").pop() ?? "";
@@ -53,6 +74,37 @@ const resolveImage = (path: string): ImageMetadata => {
     imagesByName.get(fileName) ??
     placeholderImage
   );
+};
+
+const videoType = (path: string): ProjectVideoEntry["type"] => {
+  const extension = path
+    .split(/[?#]/)[0]
+    .split(".")
+    .pop()
+    ?.toLowerCase();
+
+  if (extension === "mp4") return "video/mp4";
+  if (extension === "webm") return "video/webm";
+
+  throw new Error(`projects.json: unsupported video format "${path}".`);
+};
+
+const resolveVideo = (path: string): ProjectVideoEntry => {
+  if (/^https?:\/\//i.test(path)) {
+    return { src: path, type: videoType(path) };
+  }
+
+  const normalized = normalizeAssetPath(path);
+  const fileName = normalized.split("/").pop() ?? "";
+  const src = videosByPath.get(normalized) ?? videosByName.get(fileName);
+
+  if (!src) {
+    throw new Error(
+      `projects.json: video "${path}" was not found in src/assets/videos.`,
+    );
+  }
+
+  return { src, type: videoType(normalized) };
 };
 
 const hostOf = (url: string): string => {
@@ -76,6 +128,7 @@ const buildEntry = (
   locale: Locale,
 ): ProjectEntry => {
   const title = localizedPair(en.title, ptBR.title, locale);
+  const video = en.video ?? ptBR.video;
 
   return {
     id: en.id,
@@ -87,6 +140,7 @@ const buildEntry = (
       "data-i18n-alt-en": en.title,
       "data-i18n-alt-pt-br": ptBR.title,
     },
+    ...(video ? { video: resolveVideo(video) } : {}),
     tags: en.tags.map((tag, index) =>
       localizedPair(tag, ptBR.tags[index] ?? tag, locale),
     ),

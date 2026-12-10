@@ -1,0 +1,43 @@
+﻿---
+import { PiPlayFill } from "react-icons/pi";
+import type { ProjectVideoEntry } from "../../types/projects";
+
+interface Props {
+  video: ProjectVideoEntry;
+  label: string;
+}
+
+const { video, label } = Astro.props;
+---
+
+<div
+  data-project-video
+  class="relative mt-3 aspect-video w-full overflow-hidden bg-surface-canvas"
+>
+  <video
+    data-project-video-player
+    class="hidden h-full w-full object-cover"
+    controls
+    muted
+    playsinline
+    preload="none"
+    aria-label={label}
+  ></video>
+
+  <a
+    href={video.src}
+    target="_blank"
+    rel="noreferrer"
+    data-project-video-play
+    data-video-src={video.src}
+    data-video-type={video.type}
+    aria-label={label}
+    class="group flex h-full w-full cursor-pointer items-center justify-center bg-surface-canvas transition-colors duration-200 hover:bg-surface-canvas-muted"
+  >
+    <span
+      class="inline-flex size-12 items-center justify-center rounded-full bg-action-primary text-surface-canvas transition-transform duration-200 group-hover:scale-105"
+    >
+      <PiPlayFill className="size-4" aria-hidden="true" focusable="false" />
+    </span>
+  </a>
+</div>
