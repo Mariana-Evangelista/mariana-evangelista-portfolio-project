@@ -21,6 +21,7 @@ const loadVideo = (trigger: HTMLAnchorElement): void => {
   }
 
   player.preload = "auto";
+  player.muted = false;
   player.classList.remove("hidden");
   trigger.hidden = true;
   player.load();
