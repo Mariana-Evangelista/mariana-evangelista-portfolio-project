@@ -1,5 +1,5 @@
 import type { ContactCopy } from "../../types/contact-me";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const contactKeys = [
   "heading",
@@ -10,4 +10,7 @@ const contactKeys = [
   "linkedin",
 ] as const satisfies readonly (keyof ContactCopy)[];
 
-export const contactCopy = copyFromSpec<ContactCopy>("contact-me", contactKeys);
+export const contactCopy = copyFromSection<ContactCopy>(
+  "contact-me",
+  contactKeys,
+);

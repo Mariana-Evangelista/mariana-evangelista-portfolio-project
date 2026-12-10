@@ -1,6 +1,5 @@
-import pageSpec from "../../../page-spec.json";
 import type { NotFoundCopy } from "../../types/not-found";
-import { readCopy } from "../page-spec";
+import { notFoundCopyData, readCopy } from "../copy";
 
 const notFoundKeys = [
   "title",
@@ -9,7 +8,7 @@ const notFoundKeys = [
 ] as const satisfies readonly (keyof NotFoundCopy)[];
 
 export const notFoundCopy = readCopy<NotFoundCopy>(
-  pageSpec.notFound?.copy,
+  notFoundCopyData,
   notFoundKeys,
   "notFound",
 );

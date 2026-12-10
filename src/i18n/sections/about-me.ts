@@ -1,5 +1,5 @@
 import type { AboutMeCopy } from "../../types/about-me";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const aboutMeKeys = [
   "heading",
@@ -11,4 +11,7 @@ const aboutMeKeys = [
   "stack",
 ] as const satisfies readonly (keyof AboutMeCopy)[];
 
-export const aboutMeCopy = copyFromSpec<AboutMeCopy>("about-me", aboutMeKeys);
+export const aboutMeCopy = copyFromSection<AboutMeCopy>(
+  "about-me",
+  aboutMeKeys,
+);

@@ -1,6 +1,9 @@
 import type { ProjectsCopy } from "../../types/projects";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const projectsKeys = ["heading"] as const satisfies readonly (keyof ProjectsCopy)[];
 
-export const projectsCopy = copyFromSpec<ProjectsCopy>("projects", projectsKeys);
+export const projectsCopy = copyFromSection<ProjectsCopy>(
+  "projects",
+  projectsKeys,
+);

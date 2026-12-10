@@ -1,17 +1,16 @@
 import type { APIRoute } from "astro";
 
-import pageSpec from "../../page-spec.json";
-import { seoFor, site } from "../config/site";
+import { seoFor, site, siteLanguage } from "../config/site";
 
 export const prerender = true;
 
-const shortName = pageSpec.project.name.split(" - ")[0] ?? pageSpec.project.name;
+const shortName = site.name.split(" - ")[0] ?? site.name;
 
 const manifest = {
-  name: pageSpec.project.name,
+  name: site.name,
   short_name: shortName,
   description: seoFor("en").description,
-  lang: pageSpec.project.language,
+  lang: siteLanguage,
   dir: "ltr",
   start_url: "/",
   scope: "/",

@@ -2,13 +2,14 @@
 
 import lamp from "../../assets/hero/lamp.webp";
 import underline from "../../assets/shared/underline.webp";
-import { assetAltFromSpec, heroCopy, localizedText } from "../../i18n";
+import { assetAlt } from "../../config/site";
+import { heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
 const locale = Astro.locals.locale;
 const supportText = localizedText(heroCopy, "supportText", locale);
-const underlineAlt = assetAltFromSpec("hero-text-underline");
-const lampAlt = assetAltFromSpec("hero-lamp-illustration");
+const underlineAlt = assetAlt("hero-text-underline");
+const lampAlt = assetAlt("hero-lamp-illustration");
 ---
 
 <div class="mt-4 lg:mt-6 flex justify-center">

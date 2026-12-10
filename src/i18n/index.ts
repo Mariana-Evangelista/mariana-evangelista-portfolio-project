@@ -15,7 +15,7 @@ export {
   localePath,
 } from "./routing";
 
-export { assetAltFromSpec, copyFromSpec, listFromSpec } from "./page-spec";
+export { copyFromSection, listFromSection } from "./copy";
 export {
   localizedAria,
   localizedContent,

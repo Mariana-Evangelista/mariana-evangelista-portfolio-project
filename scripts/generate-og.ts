@@ -3,12 +3,8 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
-import pageSpec from "../page-spec.json";
-
-interface SpecSection {
-  id: string;
-  copy?: Record<string, Record<string, unknown>>;
-}
+import copyData from "../src/static-data/copy.json";
+import siteData from "../src/static-data/site.json";
 
 const OUTPUT_PATH = resolve("public/og.png");
 const WIDTH = 1200;
@@ -28,17 +24,15 @@ const contentTypes: Record<string, string> = {
   ".woff2": "font/woff2",
 };
 
-const hero = (pageSpec.content.sections as unknown as SpecSection[]).find(
-  (section) => section.id === "hero",
-);
+const hero = copyData.sections.hero;
 
 const asText = (value: unknown): string | undefined =>
   typeof value === "string" && value.length > 0 ? value : undefined;
 
-const name = asText(hero?.copy?.en?.name) ?? pageSpec.project.name;
-const role = asText(hero?.copy?.en?.role) ?? "";
+const name = asText(hero?.en?.name) ?? siteData.project.name;
+const role = asText(hero?.en?.role) ?? "";
 const domain = new URL(
-  pageSpec.project.baseUrl ?? pageSpec.seo.canonical,
+  siteData.project.baseUrl ?? siteData.seo.canonical,
 ).hostname;
 
 const html = `<!doctype html>

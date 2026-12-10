@@ -3,13 +3,14 @@
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import coffee from "../../assets/hero/coffee.webp";
 import CtaButton from "../ui/CtaButton.astro";
-import { assetAltFromSpec, heroCopy, localizedText } from "../../i18n";
+import { assetAlt } from "../../config/site";
+import { heroCopy, localizedText } from "../../i18n";
 import HeroSketch from "./HeroSketch.astro";
 
 const locale = Astro.locals.locale;
 const cta = localizedText(heroCopy, "cta", locale);
 const seeMyWork = localizedText(heroCopy, "seeMyWork", locale);
-const coffeeAlt = assetAltFromSpec("hero-coffee-illustration");
+const coffeeAlt = assetAlt("hero-coffee-illustration");
 ---
 
 <div

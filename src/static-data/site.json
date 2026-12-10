@@ -1,0 +1,176 @@
+{
+  "project": {
+    "name": "Mariana Evangelista - Portfolio",
+    "language": "en",
+    "baseUrl": "https://mevangelista.com"
+  },
+  "seo": {
+    "title": "Mariana Evangelista - Software Developer | UI/UX Designer",
+    "description": "Software Developer and designer building websites and landing pages for brands, with original design, intuitive UX, performance and technical SEO. Explore my projects and get in touch.",
+    "canonical": "https://mevangelista.com/",
+    "keywords": [
+      "Software Developer",
+      "Frontend Developer",
+      "Full-Stack Developer",
+      "Freelance Web Developer",
+      "Web Developer",
+      "UI/UX Designer",
+      "Web Development",
+      "Website Design",
+      "Landing Page Development",
+      "Custom Website Development",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Portfolio"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Mariana Evangelista - Desenvolvedora de Softwares | UI/UX Designer",
+        "description": "Desenvolvedora de software e designer criando sites e landing pages para marcas, com design original, UX intuitiva, performance e SEO técnico. Explore meus projetos e entre em contato.",
+        "keywords": [
+          "Desenvolvedora de Software",
+          "Desenvolvedora Frontend",
+          "Desenvolvedora Full-Stack",
+          "Desenvolvedora Web Freelance",
+          "Desenvolvedora Web",
+          "Designer UI/UX",
+          "Desenvolvimento Web",
+          "Design de Sites",
+          "Desenvolvimento de Landing Pages",
+          "Desenvolvimento de Sites Personalizados",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Portfólio"
+        ]
+      }
+    },
+    "ogImage": "/og.png",
+    "structuredData": [],
+    "robots": "index,follow"
+  },
+  "brand": {
+    "tokens": {
+      "colors": {
+        "surface-canvas": "#011526",
+        "surface-canvas-muted": "#011526D9",
+        "content-primary": "#DFEFF8",
+        "content-muted": "#DFEFF8C2",
+        "action-primary": "#CC9C33",
+        "action-hover": "#D4A84A",
+        "action-pressed": "#B98C2E",
+        "technology-primary": "#28A2ADDE",
+        "utility-footer-icon": "#828A91",
+        "paper-surface": "#8B8B8B",
+        "paper-fiber": "#D6D6D6",
+        "paper-text": "#1C1C1C"
+      },
+      "typography": {
+        "display": "BBH Bartle, sans-serif",
+        "handwritten": "Delicious Handrawn, cursive",
+        "body": "Josefin Sans, sans-serif",
+        "ui": "Roboto, sans-serif",
+        "mono": "Roboto Mono, monospace"
+      },
+      "spacing": {
+        "1": "0.5rem",
+        "2": "1rem",
+        "3": "1.5rem",
+        "4": "2rem",
+        "5": "3rem",
+        "6": "4rem",
+        "7": "6rem",
+        "16": "8rem"
+      },
+      "shadows": {
+        "asset": "0 0.25rem 0.25rem #00000040"
+      }
+    },
+    "fonts": [
+      "BBH Bartle",
+      "Delicious Handrawn",
+      "Josefin Sans",
+      "Roboto",
+      "Roboto Mono"
+    ]
+  },
+  "sectionOrder": [
+    "hero",
+    "about-me",
+    "services",
+    "projects",
+    "contact-me"
+  ],
+  "assets": [
+    {
+      "id": "header-footer-logo",
+      "path": "src/assets/shared/logo.svg",
+      "alt": "ME Anagram Logo"
+    },
+    {
+      "id": "hero-thought-bubble",
+      "path": "src/assets/hero/thought-bubble.webp",
+      "alt": "A sketch-style Illustration thought bubble with the text 'Hello World! I'm'"
+    },
+    {
+      "id": "hero-lamp-illustration",
+      "path": "src/assets/hero/lamp.webp",
+      "alt": "A sketch-style illustration of a light bulb"
+    },
+    {
+      "id": "hero-text-underline",
+      "path": "src/assets/shared/underline.webp",
+      "alt": "A sketch-style illustration of an underline"
+    },
+    {
+      "id": "hero-coffee-illustration",
+      "path": "src/assets/hero/coffee.webp",
+      "alt": "A sketch-style illustration of a coffee cup"
+    },
+    {
+      "id": "about-photo",
+      "path": "src/assets/aboutme/polaroids-section.webp",
+      "alt": "A sketch-style illustration of my Polaroid stack."
+    },
+    {
+      "id": "about-arrow-illustration",
+      "path": "src/assets/aboutme/left-arrow.webp",
+      "alt": "A sketch-style illustration of an arrow pointing to the left."
+    },
+    {
+      "id": "services-arrow-illustration",
+      "path": "src/assets/services/right-arrow.webp",
+      "alt": "A sketch-style illustration of an arrow pointing to the right."
+    },
+    {
+      "id": "projects-left-mockup-illustration",
+      "path": "src/assets/projects/mockup-frame-left.png",
+      "alt": "A sketch-style illustration of a mobile mockup"
+    },
+    {
+      "id": "projects-left-assets-illustration",
+      "path": "src/assets/projects/assets-frame-right.webp",
+      "alt": "Sketch-style illustrations of icons and buttons for a mockup"
+    },
+    {
+      "id": "projects-title-underline",
+      "path": "src/assets/shared/underline.webp",
+      "alt": "A sketch-style illustration of an underline"
+    },
+    {
+      "id": "contact-emphasis",
+      "path": "src/assets/contactme/emphasis-bright.webp",
+      "alt": "A sketch-style illustration consisting of two strokes, intended to add emphasis to text"
+    },
+    {
+      "id": "contact-phone-illustration",
+      "path": "src/assets/contactme/vintage-phone.webp",
+      "alt": "A sketch-style illustration of a vintage telephone ringing"
+    },
+    {
+      "id": "not-found-x-sketch",
+      "path": "src/assets/not-found/x-circle.svg"
+    }
+  ]
+}

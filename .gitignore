@@ -1,23 +1,11 @@
 # build output
 dist/
-# generated types
 .astro/
-.mastra/
-.runtime/
-dist/
 playwright-report/
 test-results/
-data/
-data/mastra.db
-data/mastra.db-*
-data/artifacts/
-*.db
-worktrees/
-.agents/
-.comment-preview/
-.opencode/*
-!.opencode/skills/
-!.opencode/skills/**
+blob-report/
+playwright/.cache/
+playwright/.auth/
 
 # dependencies
 node_modules/
@@ -28,21 +16,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
 # environment variables
 .env
-.env.production
 .env.*
-!.env.example
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
-
-# Playwright
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/

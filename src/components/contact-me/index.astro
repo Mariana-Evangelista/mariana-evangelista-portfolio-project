@@ -5,12 +5,13 @@ import ContactChannels from "./ContactChannels.astro";
 import ContactHeading from "./ContactHeading.astro";
 import ContactSketch from "./ContactSketch.astro";
 import { buildContactChannels } from "./utils/channels";
-import { assetAltFromSpec, contactCopy, localizedText } from "../../i18n";
+import { assetAlt } from "../../config/site";
+import { contactCopy, localizedText } from "../../i18n";
 
 const locale = Astro.locals.locale;
 const channels = buildContactChannels(locale);
 const support = localizedText(contactCopy, "supportText", locale);
-const phoneAlt = assetAltFromSpec("contact-phone-illustration") ?? "";
+const phoneAlt = assetAlt("contact-phone-illustration") ?? "";
 ---
 
 <section

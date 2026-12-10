@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
-import pageSpec from "../../../page-spec.json" with { type: "json" };
+import siteData from "../../../src/static-data/site.json" with { type: "json" };
 import { aboutMeCopy, contactMeCopy } from "../../utils/copy";
 
 interface SpecAsset {
@@ -9,13 +9,13 @@ interface SpecAsset {
   alt?: string;
 }
 
-const assets = pageSpec.assets as unknown as readonly SpecAsset[];
+const assets = siteData.assets as unknown as readonly SpecAsset[];
 
 const specAsset = (id: string): SpecAsset => {
   const asset = assets.find((entry) => entry.id === id);
 
   if (!asset) {
-    throw new Error(`page-spec.json has no asset "${id}".`);
+    throw new Error(`site.json has no asset "${id}".`);
   }
 
   return asset;

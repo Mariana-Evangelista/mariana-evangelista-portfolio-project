@@ -2,11 +2,12 @@
 
 import arrow from "../../assets/aboutme/left-arrow.webp";
 import AboutSketch from "./AboutSketch.astro";
-import { aboutMeCopy, assetAltFromSpec, localizedText } from "../../i18n";
+import { aboutMeCopy, localizedText } from "../../i18n";
+import { assetAlt } from "../../config/site";
 
 const locale = Astro.locals.locale;
 const heading = localizedText(aboutMeCopy, "heading", locale);
-const arrowAlt = assetAltFromSpec("about-arrow-illustration") ?? "";
+const arrowAlt = assetAlt("about-arrow-illustration") ?? "";
 ---
 
 <div

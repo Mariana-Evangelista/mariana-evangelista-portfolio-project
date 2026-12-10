@@ -1,5 +1,5 @@
 import type { ServicesCopy } from "../../types/services";
-import { copyFromSpec, listFromSpec } from "../page-spec";
+import { copyFromSection, listFromSection } from "../copy";
 
 const servicesKeys = [
   "heading",
@@ -13,5 +13,8 @@ const servicesKeys = [
   "item4Description",
 ] as const satisfies readonly (keyof ServicesCopy)[];
 
-export const servicesCopy = copyFromSpec<ServicesCopy>("services", servicesKeys);
-export const servicesNumbers = listFromSpec("services", "numbers");
+export const servicesCopy = copyFromSection<ServicesCopy>(
+  "services",
+  servicesKeys,
+);
+export const servicesNumbers = listFromSection("services", "numbers");

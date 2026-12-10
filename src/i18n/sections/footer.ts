@@ -1,7 +1,7 @@
 import type { FooterCopy, FooterNavItem } from "../../types/footer";
 import type { Locale, LocaleCopy } from "../../types/i18n";
 import { localizedText } from "../localized";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const footerSpecKeys = [
   "name",
@@ -17,7 +17,7 @@ const footerSpecKeys = [
 type FooterSpecCopy = Pick<FooterCopy, (typeof footerSpecKeys)[number]>;
 type FooterChromeCopy = Omit<FooterCopy, keyof FooterSpecCopy>;
 
-const specCopy = copyFromSpec<FooterSpecCopy>("footer", footerSpecKeys);
+const specCopy = copyFromSection<FooterSpecCopy>("footer", footerSpecKeys);
 
 const chromeCopy: LocaleCopy<FooterChromeCopy> = {
   en: {

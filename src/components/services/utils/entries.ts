@@ -40,7 +40,7 @@ function numbersFor(
 
   if (typeof en !== "string" || typeof ptBR !== "string") {
     throw new Error(
-      `page-spec.json: services "numbers" has no marker at position ${index + 1}.`,
+      `copy.json: services "numbers" has no marker at position ${index + 1}.`,
     );
   }
 

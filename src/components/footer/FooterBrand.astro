@@ -2,12 +2,13 @@
 import logo from "../../assets/shared/logo.svg";
 import SocialLinks from "../ui/SocialLinks.astro";
 import type { FooterBrandProps } from "../../types/footer";
-import { assetAltFromSpec, footerCopy, localizedText } from "../../i18n";
+import { assetAlt } from "../../config/site";
+import { footerCopy, localizedText } from "../../i18n";
 
 const { socials, socialLabel } = Astro.props as FooterBrandProps;
 
 const locale = Astro.locals.locale;
-const logoAlt = assetAltFromSpec("header-footer-logo");
+const logoAlt = assetAlt("header-footer-logo");
 const name = localizedText(footerCopy, "name", locale);
 const role = localizedText(footerCopy, "role", locale);
 ---

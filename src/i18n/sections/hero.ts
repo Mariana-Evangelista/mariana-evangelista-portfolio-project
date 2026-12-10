@@ -1,5 +1,5 @@
 import type { HeroCopy } from "../../types/hero";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const heroKeys = [
   "name",
@@ -10,4 +10,4 @@ const heroKeys = [
   "seeMyWork",
 ] as const satisfies readonly (keyof HeroCopy)[];
 
-export const heroCopy = copyFromSpec<HeroCopy>("hero", heroKeys);
+export const heroCopy = copyFromSection<HeroCopy>("hero", heroKeys);

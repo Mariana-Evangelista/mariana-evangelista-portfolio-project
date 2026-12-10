@@ -4,9 +4,9 @@ import AboutDetails from "./AboutDetails.astro";
 import AboutPortrait from "./AboutPortrait.astro";
 import AboutSocial from "./AboutSocial.astro";
 import AboutSummary from "./AboutSummary.astro";
-import { assetAltFromSpec } from "../../i18n";
+import { assetAlt } from "../../config/site";
 
-const portraitAlt = assetAltFromSpec("about-photo") ?? "";
+const portraitAlt = assetAlt("about-photo") ?? "";
 ---
 
 <section

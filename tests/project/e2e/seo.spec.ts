@@ -1,21 +1,19 @@
 import { test, expect } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
 import { PNG } from "pngjs";
-import pageSpec from "../../../page-spec.json" with { type: "json" };
+import siteData from "../../../src/static-data/site.json" with { type: "json" };
 import { contactMeCopy } from "../../utils/copy";
 
-const { seo } = pageSpec;
+const { seo } = siteData;
 
-const SECTION_ORDER = [...pageSpec.content.sections]
-  .sort((left, right) => left.order - right.order)
-  .map((section) => section.id);
+const SECTION_ORDER = [...siteData.sectionOrder];
 
 test.describe("page metadata", () => {
   test.beforeEach(async ({ page }) => {
     await gotoPage(page);
   });
 
-  test("title, description, canonical, keywords, and robots match the spec", async ({
+  test("title, description, canonical, keywords, and robots match the site data", async ({
     page,
   }) => {
     await expect(page).toHaveTitle(seo.title);
@@ -225,7 +223,7 @@ test.describe("crawler files", () => {
     expect(response.headers()["content-type"]).toContain(
       "application/manifest+json",
     );
-    expect(manifest.name).toBe(pageSpec.project.name);
+    expect(manifest.name).toBe(siteData.project.name);
     expect(manifest.icons).toHaveLength(3);
   });
 

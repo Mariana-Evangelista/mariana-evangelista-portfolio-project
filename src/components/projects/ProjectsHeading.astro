@@ -2,11 +2,12 @@
 
 import underline from "../../assets/shared/underline.webp";
 import ProjectsSketch from "./ProjectsSketch.astro";
-import { assetAltFromSpec, localizedText, projectsCopy } from "../../i18n";
+import { assetAlt } from "../../config/site";
+import { localizedText, projectsCopy } from "../../i18n";
 
 const locale = Astro.locals.locale;
 const heading = localizedText(projectsCopy, "heading", locale);
-const underlineAlt = assetAltFromSpec("projects-title-underline");
+const underlineAlt = assetAlt("projects-title-underline");
 ---
 
 <div class="relative">

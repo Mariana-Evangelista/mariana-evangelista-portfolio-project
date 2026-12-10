@@ -3,9 +3,9 @@ import { gotoPage } from "../../utils/navigation";
 import fg from "fast-glob";
 import { readFileSync } from "node:fs";
 
-import pageSpec from "../../../page-spec.json" with { type: "json" };
+import siteData from "../../../src/static-data/site.json" with { type: "json" };
 
-const brandTokens = pageSpec.brand.tokens;
+const brandTokens = siteData.brand.tokens;
 const colorTokens = brandTokens.colors as Record<string, string>;
 const typographyTokens = brandTokens.typography as Record<string, string>;
 const spacingTokens = brandTokens.spacing as Record<string, string>;
@@ -172,7 +172,7 @@ test("asset shadow and layout width tokens are exposed", async ({ page }) => {
 test("all five brand typefaces are available", async ({ page }) => {
   await gotoPage(page);
 
-  const families = pageSpec.brand.fonts;
+  const families = siteData.brand.fonts;
 
   await page.waitForFunction(
     async (names: string[]) => {

@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-import pageSpec from "../../../page-spec.json" with { type: "json" };
+import siteData from "../../../src/static-data/site.json" with { type: "json" };
 import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
 import { headerCopy } from "../../utils/copy";
 
-const { seo } = pageSpec;
+const { seo } = siteData;
 const seoPt = seo.translations["pt-BR"];
 
 const titleOf = (html: string): string | undefined =>

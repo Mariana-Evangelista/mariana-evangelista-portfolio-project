@@ -1,7 +1,7 @@
 import type { HeaderCopy, HeaderNavItem } from "../../types/header";
 import type { Locale, LocaleCopy } from "../../types/i18n";
 import { localizedText } from "../localized";
-import { copyFromSpec } from "../page-spec";
+import { copyFromSection } from "../copy";
 
 const headerSpecKeys = [
   "home",
@@ -17,7 +17,7 @@ const headerSpecKeys = [
 type HeaderSpecCopy = Pick<HeaderCopy, (typeof headerSpecKeys)[number]>;
 type HeaderChromeCopy = Omit<HeaderCopy, keyof HeaderSpecCopy>;
 
-const specCopy = copyFromSpec<HeaderSpecCopy>("header", headerSpecKeys);
+const specCopy = copyFromSection<HeaderSpecCopy>("header", headerSpecKeys);
 
 const chromeCopy: LocaleCopy<HeaderChromeCopy> = {
   en: {

@@ -1,0 +1,160 @@
+{
+  "sections": {
+    "header": {
+      "en": {
+        "home": "Home",
+        "aboutMe": "About Me",
+        "services": "Services",
+        "projects": "Projects",
+        "contactMe": "Contact Me",
+        "languageLabel": "Language",
+        "cta": "Let's Talk!",
+        "skipLink": "Skip to content"
+      },
+      "pt-BR": {
+        "home": "Home",
+        "aboutMe": "Sobre mim",
+        "services": "Serviços",
+        "projects": "Projetos",
+        "contactMe": "Contato",
+        "languageLabel": "Idioma",
+        "cta": "Fale Comigo!",
+        "skipLink": "Ir para o conteúdo"
+      }
+    },
+    "hero": {
+      "en": {
+        "name": "Mariana Evangelista",
+        "role": "Software Developer | UI/UX Designer",
+        "subtitle": "Custom projects that set you apart from competitors.",
+        "supportText": "I will turn your digital presence into results.",
+        "cta": "Let's Talk!",
+        "seeMyWork": "See my work"
+      },
+      "pt-BR": {
+        "name": "Mariana Evangelista",
+        "role": "Software Developer | UI/UX Designer",
+        "subtitle": "Projetos sob medida que te destacam da concorrência.",
+        "supportText": "Transformo sua presença digital em resultados.",
+        "cta": "Fale Comigo!",
+        "seeMyWork": "Veja meu trabalho"
+      }
+    },
+    "about-me": {
+      "en": {
+        "heading": "About Me",
+        "socialLabel": "Social links",
+        "learnMore": "Check out my social media:",
+        "education": "B.S. in Computer Science (2026).",
+        "hackathons": "2x Hackathon champion in social impact projects on Sustainability and Mental Health.",
+        "experience": "I started with an internship and volunteer work and, in less than a year, was working professionally as a developer. Today I work independently on complex projects, creating experiences that balance visual identity and usability.",
+        "stack": "I create interfaces with intention: composition, typography, color, and interaction designed for each brand. The design draws attention, but intuitive navigation, accessibility, and performance truly convert."
+      },
+      "pt-BR": {
+        "heading": "Sobre mim",
+        "socialLabel": "Links sociais",
+        "learnMore": "Confira minhas redes sociais:",
+        "education": "Bacharel em Ciência da Computação (2026).",
+        "hackathons": "2x campeã de Hackathon em projetos de impacto social nos temas Sustentabilidade e Saúde Mental.",
+        "experience": "Comecei com estágio e voluntariado e, em menos de um ano, já atuava profissionalmente como desenvolvedora. Hoje trabalho de forma autônoma em projetos complexos, criando experiências que equilibram identidade visual e usabilidade.",
+        "stack": "Crio interfaces com intenção: composição, tipografia, cor e interação pensadas para cada marca. O design chama atenção, mas a navegação intuitiva, acessibilidade e desempenho convertem de verdade."
+      }
+    },
+    "services": {
+      "en": {
+        "heading": "Services",
+        "item1Title": "Websites",
+        "item1Description": "I build landing pages, corporate websites, blogs and online stores focused on SEO, performance and conversion. Everything is designed to be found on Google and to turn visits into sales.",
+        "item2Title": "Design and Redesign",
+        "item2Description": "I create custom, intuitive interfaces that fit your brand. Whether you're building a new experience or refreshing your current site, every detail connects design and usability.",
+        "item3Title": "Maintenance and optimization",
+        "item3Description": "Is your site slow, outdated or broken on mobile? I find and fix the problems, optimize performance and keep security up to date, so your visitors get a better experience.",
+        "item4Title": "Custom Systems",
+        "item4Description": "I take your idea off the paper and build solutions that solve real problems. From signup to payment, I create an intuitive experience with a focus on security, performance and scalability.",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "pt-BR": {
+        "heading": "Servicos",
+        "item1Title": "Websites",
+        "item1Description": "Construo landing pages, sites corporativos, blogs e lojas online focadas em SEO, performance e conversão. Tudo pensado para ser encontrado no Google e transformar visitas em vendas.",
+        "item2Title": "Design e Redesenho",
+        "item2Description": "Crio interfaces customizadas e intuitivas que se adaptam à sua marca. Seja criando uma nova experiência ou atualizando seu site atual, cada detalhe conecta design e usabilidade.",
+        "item3Title": "Manutenção e otimização",
+        "item3Description": "Seu site está lento, desatualizado ou com problemas no mobile? Encontro e corrijo cada falha, otimizando desempenho e mantendo a segurança em dia para seus visitantes terem a melhor experiência.",
+        "item4Title": "Sistemas Personalizados",
+        "item4Description": "Tiro sua ideia do papel e construo soluções que resolvem problemas reais. Do cadastro ao pagamento, crio uma experiência intuitiva com foco em segurança, performance e escalabilidade.",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    "projects": {
+      "en": {
+        "heading": "Projects"
+      },
+      "pt-BR": {
+        "heading": "Projetos"
+      }
+    },
+    "contact-me": {
+      "en": {
+        "heading": "Contact Me",
+        "supportText": "Have an idea, a brand, or a website that deserves a fresh perspective? Let's talk about what you want to communicate and create a unique digital experience.",
+        "email": "marianadonascimentoevangelista@gmail.com",
+        "phone": "+55 (16) 98833-0890",
+        "github": "https://github.com/Mariana-Evangelista",
+        "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/"
+      },
+      "pt-BR": {
+        "heading": "Contato",
+        "supportText": "Tem uma ideia, uma marca ou um site que merece um novo olhar? Vamos conversar sobre o que você quer comunicar e criar uma experiência digital única.",
+        "email": "marianadonascimentoevangelista@gmail.com",
+        "phone": "+55 (16) 98833-0890",
+        "github": "https://github.com/Mariana-Evangelista",
+        "linkedin": "https://www.linkedin.com/in/mariananascimentoevangelista/"
+      }
+    },
+    "footer": {
+      "en": {
+        "name": "Mariana Evangelista",
+        "role": "Software Developer | UI/UX Designer",
+        "home": "Home",
+        "aboutMe": "About Me",
+        "services": "Services",
+        "projects": "Projects",
+        "contactMe": "Contact Me",
+        "cta": "Let's Talk!"
+      },
+      "pt-BR": {
+        "name": "Mariana Evangelista",
+        "role": "Software Developer | UI/UX Designer",
+        "home": "Home",
+        "aboutMe": "Sobre mim",
+        "services": "Serviços",
+        "projects": "Projetos",
+        "contactMe": "Contato",
+        "cta": "Fale comigo!"
+      }
+    }
+  },
+  "notFound": {
+    "en": {
+      "title": "Page not found",
+      "message": "The link may be broken or the page may have moved. Let's get you back on track.",
+      "cta": "Back to home"
+    },
+    "pt-BR": {
+      "title": "Página não encontrada",
+      "message": "O link pode estar quebrado ou a página mudou de lugar. Vamos te colocar de volta nos trilhos.",
+      "cta": "Voltar ao início"
+    }
+  }
+}

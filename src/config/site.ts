@@ -1,4 +1,4 @@
-import pageSpec from "../../page-spec.json";
+import siteData from "../static-data/site.json";
 import type { Locale } from "../types/i18n";
 
 export interface LocalizedSeo {
@@ -18,7 +18,14 @@ interface SpecSeo {
   robots: string;
 }
 
-const specSeo = pageSpec.seo as SpecSeo;
+interface SiteAsset {
+  id: string;
+  path: string;
+  alt?: string;
+}
+
+const specSeo = siteData.seo as SpecSeo;
+const assets = siteData.assets as readonly SiteAsset[];
 
 export const seoFor = (locale: Locale): LocalizedSeo => {
   const translation = specSeo.translations?.[locale];
@@ -30,21 +37,24 @@ export const seoFor = (locale: Locale): LocalizedSeo => {
   };
 };
 
+export const assetAlt = (assetId: string): string | undefined =>
+  assets.find((asset) => asset.id === assetId)?.alt;
+
 export const ogLocale: Record<Locale, string> = {
   en: "en_US",
   "pt-BR": "pt_BR",
 };
 
-const baseUrl = specSeo.canonical ?? pageSpec.project.baseUrl;
+const baseUrl = specSeo.canonical ?? siteData.project.baseUrl;
 
 if (!baseUrl) {
-  throw new Error("page-spec.json: project.baseUrl or seo.canonical is required.");
+  throw new Error("site.json: project.baseUrl or seo.canonical is required.");
 }
 
 const normalizedUrl = new URL(baseUrl).href;
 
 export const site = {
-  name: pageSpec.project.name,
+  name: siteData.project.name,
   url: normalizedUrl,
 
   canonical: normalizedUrl,
@@ -59,6 +69,10 @@ export const site = {
   twitterCard: "summary_large_image",
   structuredData: specSeo.structuredData ?? [],
 } as const;
+
+export const siteLanguage = siteData.project.language;
+
+export const sectionOrder = siteData.sectionOrder;
 
 export const absoluteUrl = (path: string): string =>
   new URL(path, site.url).href;
