@@ -38,7 +38,8 @@ const channels = [
   "instagram",
 ] as const;
 
-const dialable = (value: string): string => value.replace(/[^\d+]/g, "");
+const whatsappHref = (phone: string, message: string): string =>
+  `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
@@ -84,7 +85,7 @@ test.describe("contact me", () => {
     );
     await expect(channel(page, "phone")).toHaveAttribute(
       "href",
-      `tel:${dialable(contactMeCopy.en.phone)}`,
+      whatsappHref(contactMeCopy.en.phone, contactMeCopy.en.whatsappMessage),
     );
     await expect(channel(page, "github")).toHaveAttribute(
       "href",
@@ -99,7 +100,7 @@ test.describe("contact me", () => {
       contactMeCopy.en.instagram,
     );
 
-    for (const id of ["github", "linkedin", "instagram"] as const) {
+    for (const id of ["phone", "github", "linkedin", "instagram"] as const) {
       await expect(channel(page, id), id).toHaveAttribute("target", "_blank");
       await expect(channel(page, id), id).toHaveAttribute(
         "rel",
@@ -204,5 +205,13 @@ test.describe("contact me", () => {
 
       await expect(channel(page, id)).toHaveText(expectedText);
     }
+
+    await expect(channel(page, "phone")).toHaveAttribute(
+      "href",
+      whatsappHref(
+        contactMeCopy["pt-BR"].phone,
+        contactMeCopy["pt-BR"].whatsappMessage,
+      ),
+    );
   });
 });

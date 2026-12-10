@@ -19,7 +19,7 @@ interface ChannelDefinition {
 }
 
 const CHANNELS: readonly ChannelDefinition[] = [
-  { id: "phone", key: "phone", prefix: "tel:", external: false },
+  { id: "phone", key: "phone", external: true },
   { id: "email", key: "email", prefix: "mailto:", external: false },
   { id: "linkedin", key: "linkedin", external: true },
   { id: "github", key: "github", external: true },
@@ -31,18 +31,25 @@ const CHANNELS: readonly ChannelDefinition[] = [
   },
 ];
 
-const toDialable = (value: string): string => value.replace(/[^\d+]/g, "");
+const toWhatsAppHref = (locale: Locale): string => {
+  const phone = contactCopy[locale].phone.replace(/\D/g, "");
+  const message = contactCopy[locale].whatsappMessage.trim();
 
-const toHref = ({ prefix = "", key }: ChannelDefinition): string => {
-  const value = contactCopy.en[key].trim();
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+};
 
-  return `${prefix}${key === "phone" ? toDialable(value) : value}`;
+const toHref = (channel: ChannelDefinition, locale: Locale): string => {
+  if (channel.id === "phone") return toWhatsAppHref(locale);
+
+  const value = contactCopy[locale][channel.key].trim();
+
+  return `${channel.prefix ?? ""}${value}`;
 };
 
 export const buildContactChannels = (locale: Locale): ContactChannel[] =>
   CHANNELS.map((channel) => ({
     id: channel.id,
-    href: toHref(channel),
+    href: toHref(channel, locale),
     label: localizedText(
       contactCopy,
       channel.displayKey ?? channel.key,

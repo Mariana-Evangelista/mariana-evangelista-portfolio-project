@@ -144,6 +144,15 @@ test.describe("footer", () => {
       "href",
       contactMeCopy.en.instagram,
     );
+
+    const whatsapp = footer.locator(
+      '[data-social-links] a[aria-label="WhatsApp"]',
+    );
+
+    await expect(whatsapp).toHaveAttribute(
+      "href",
+      `https://wa.me/${contactMeCopy.en.phone.replace(/\D/g, "")}?text=${encodeURIComponent(contactMeCopy.en.whatsappMessage)}`,
+    );
   });
 
   test("names both footer landmarks and localizes the social label", async ({

@@ -6,6 +6,7 @@ const contactKeys = [
   "supportText",
   "email",
   "phone",
+  "whatsappMessage",
   "github",
   "linkedin",
   "instagram",

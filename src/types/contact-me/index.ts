@@ -11,6 +11,8 @@ export interface ContactCopy {
 
   phone: string;
 
+  whatsappMessage: string;
+
   github: string;
 
   linkedin: string;
