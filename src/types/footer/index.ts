@@ -19,6 +19,8 @@ export interface FooterCopy {
 
   cta: string;
 
+  rights: string;
+
   primaryNavLabel: string;
 
   socialNavLabel: string;

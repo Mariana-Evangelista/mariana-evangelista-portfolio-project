@@ -12,6 +12,7 @@ const footerSpecKeys = [
   "projects",
   "contactMe",
   "cta",
+  "rights",
 ] as const satisfies readonly (keyof FooterCopy)[];
 
 type FooterSpecCopy = Pick<FooterCopy, (typeof footerSpecKeys)[number]>;

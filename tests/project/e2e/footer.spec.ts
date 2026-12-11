@@ -44,6 +44,9 @@ test.describe("footer", () => {
       "https://linktr.ee/mevangelista",
     );
     await expect(footerCta(page)).toHaveAttribute("target", "_blank");
+    await expect(page.locator("#footer [data-footer-copyright]")).toHaveText(
+      footerCopy.en.rights,
+    );
   });
 
   test("mirrors the header navigation", async ({ page }) => {
@@ -186,6 +189,9 @@ test.describe("footer", () => {
 
     await expect(brand).toContainText(footerCopy["pt-BR"].name);
     await expect(brand).toContainText(footerCopy["pt-BR"].role);
+    await expect(page.locator("#footer [data-footer-copyright]")).toHaveText(
+      footerCopy["pt-BR"].rights,
+    );
 
     for (const key of NAV_KEYS) {
       await expect(

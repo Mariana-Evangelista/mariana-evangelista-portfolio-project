@@ -139,7 +139,8 @@
         "services": "Services",
         "projects": "Projects",
         "contactMe": "Contact Me",
-        "cta": "Let's Talk!"
+        "cta": "Let's Talk!",
+        "rights": "© 2026 Mariana Evangelista. All rights reserved."
       },
       "pt-BR": {
         "name": "Mariana Evangelista",
@@ -149,7 +150,8 @@
         "services": "Serviços",
         "projects": "Projetos",
         "contactMe": "Contato",
-        "cta": "Fale comigo!"
+        "cta": "Fale comigo!",
+        "rights": "© 2026 Mariana Evangelista. Todos os direitos reservados."
       }
     }
   },
