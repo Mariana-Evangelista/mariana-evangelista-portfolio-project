@@ -4,7 +4,6 @@ import type { LocalizedText } from "../i18n";
 export interface ProjectsCopy {
   heading: string;
   watchVideo: string;
-  readCaseStudy: string;
 }
 
 export interface ProjectLinkRecord {
@@ -32,8 +31,6 @@ export type ProjectCaseStudyBlock =
 
 export interface ProjectCaseStudy {
 
-  title: string;
-
   blocks: ProjectCaseStudyBlock[];
 }
 
@@ -43,7 +40,7 @@ export interface ProjectRecord {
 
   title: string;
 
-  description: string;
+  description: string[];
 
   caseStudy?: ProjectCaseStudy;
 
@@ -91,7 +88,7 @@ export interface ProjectEntry {
 
   title: LocalizedText;
 
-  description: LocalizedText;
+  description: LocalizedText[];
 
   caseStudy?: ProjectCaseStudy;
 

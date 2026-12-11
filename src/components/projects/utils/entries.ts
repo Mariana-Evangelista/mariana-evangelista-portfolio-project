@@ -153,7 +153,13 @@ const buildEntry = (
   return {
     id: en.id,
     title,
-    description: localizedPair(en.description, ptBR.description, locale),
+    description: en.description.map((paragraph, index) =>
+      localizedPair(
+        paragraph,
+        ptBR.description[index] ?? paragraph,
+        locale,
+      ),
+    ),
     ...(caseStudy ? { caseStudy } : {}),
     image: resolveImage(en.image || ptBR.image),
     imageAlt: title.text,

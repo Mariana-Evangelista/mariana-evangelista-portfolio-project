@@ -2,8 +2,11 @@
   "pt-BR": [
     {
       "id": "lume-studio",
-      "title": "Lume Studio",
-      "description": "Landing page para um estúdio de pilates, com design editorial, apresentação das aulas e fluxo de agendamento de aula experimental.",
+      "title": "Lume Studio — uma presença digital que facilita o primeiro passo",
+      "description": [
+        "O Lume Studio é um projeto conceitual de landing page para um estúdio boutique de Pilates. A proposta parte de uma situação comum: uma pessoa se interessa pelo estúdio nas redes sociais, mas precisa enviar mensagens para descobrir informações básicas antes de decidir se quer agendar.",
+        "A página reúne em um só lugar os formatos de aula, os preços, a apresentação dos instrutores, as orientações para a primeira visita e as respostas às dúvidas frequentes. Os convites para agendar aparecem ao longo da experiência, para que a próxima ação esteja sempre fácil de encontrar. O conteúdo foi pensado especialmente para quem nunca fez Pilates e quer saber o que esperar antes de marcar uma aula."
+      ],
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
@@ -23,16 +26,7 @@
         }
       ],
       "caseStudy": {
-        "title": "Lume Studio — uma presença digital que facilita o primeiro passo",
         "blocks": [
-          {
-            "type": "paragraph",
-            "text": "O Lume Studio é um projeto conceitual de landing page para um estúdio boutique de Pilates. A proposta parte de uma situação comum: uma pessoa se interessa pelo estúdio nas redes sociais, mas precisa enviar mensagens para descobrir informações básicas antes de decidir se quer agendar."
-          },
-          {
-            "type": "paragraph",
-            "text": "A página reúne em um só lugar os formatos de aula, os preços, a apresentação dos instrutores, as orientações para a primeira visita e as respostas às dúvidas frequentes. Os convites para agendar aparecem ao longo da experiência, para que a próxima ação esteja sempre fácil de encontrar. O conteúdo foi pensado especialmente para quem nunca fez Pilates e quer saber o que esperar antes de marcar uma aula."
-          },
           {
             "type": "heading",
             "text": "Conteúdo fácil de atualizar, site leve para visitar"
@@ -96,7 +90,9 @@
     {
       "id": "quimera",
       "title": "Quimera",
-      "description": "Plataforma de experimentos interativos para aulas de medicina veterinária, com área do professor, acompanhamento dos alunos e relatórios.",
+      "description": [
+        "Plataforma de experimentos interativos para aulas de medicina veterinária, com área do professor, acompanhamento dos alunos e relatórios."
+      ],
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
@@ -126,8 +122,11 @@
   "en": [
     {
       "id": "lume-studio",
-      "title": "Lume Studio",
-      "description": "Landing page for a Pilates studio with editorial design, class presentation, and a trial class booking flow.",
+      "title": "Lume Studio — a digital presence that makes the first step easier",
+      "description": [
+        "Lume Studio is a conceptual landing page project for a boutique Pilates studio. The idea starts from a common situation: someone discovers the studio on social media but has to send direct messages to find out basic information before deciding whether they want to book.",
+        "The page brings together the class formats, pricing, instructor profiles, first-visit guidance, and answers to frequently asked questions in one place. Booking invitations appear at several points throughout the experience, so the next action is always easy to find. The content was written especially for people who have never done Pilates and want to know what to expect before scheduling a class."
+      ],
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
@@ -147,16 +146,7 @@
         }
       ],
       "caseStudy": {
-        "title": "Lume Studio — a digital presence that makes the first step easier",
         "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Lume Studio is a conceptual landing page project for a boutique Pilates studio. The idea starts from a common situation: someone discovers the studio on social media but has to send direct messages to find out basic information before deciding whether they want to book."
-          },
-          {
-            "type": "paragraph",
-            "text": "The page brings together the class formats, pricing, instructor profiles, first-visit guidance, and answers to frequently asked questions in one place. Booking invitations appear at several points throughout the experience, so the next action is always easy to find. The content was written especially for people who have never done Pilates and want to know what to expect before scheduling a class."
-          },
           {
             "type": "heading",
             "text": "Content that is easy to update, a site that is light to visit"
@@ -220,7 +210,9 @@
     {
       "id": "quimera",
       "title": "Quimera",
-      "description": "Interactive experiment platform for veterinary medicine classes, with a teacher dashboard, student progress, and reports.",
+      "description": [
+        "Interactive experiment platform for veterinary medicine classes, with a teacher dashboard, student progress, and reports."
+      ],
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",

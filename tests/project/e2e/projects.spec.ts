@@ -27,14 +27,13 @@ type ProjectCaseStudyBlock =
   | { type: "metrics"; items: ProjectMetric[] };
 
 interface ProjectCaseStudy {
-  title: string;
   blocks: ProjectCaseStudyBlock[];
 }
 
 interface ProjectRecord {
   id: string;
   title: string;
-  description: string;
+  description: string[];
   caseStudy?: ProjectCaseStudy;
   image: string;
   video?: string;
@@ -47,10 +46,11 @@ const records = projectsData as unknown as Record<Locale, ProjectRecord[]>;
 
 const hostOf = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
 
-const caseStudyChars = (caseStudy: ProjectCaseStudy): number =>
+const caseStudyChars = (project: ProjectRecord): number =>
   [
-    caseStudy.title,
-    ...caseStudy.blocks.flatMap((block) =>
+    project.title,
+    ...project.description,
+    ...(project.caseStudy?.blocks ?? []).flatMap((block) =>
       block.type === "metrics"
         ? block.items.flatMap((item) => [
             item.label,
@@ -178,7 +178,7 @@ test.describe("projects", () => {
     }
   });
 
-  test("keeps the case study collapsed until the visitor opens it", async ({
+  test("renders the full case study inline after the links", async ({
     page,
   }) => {
     const project = records.en.find((entry) => entry.caseStudy);
@@ -190,21 +190,33 @@ test.describe("projects", () => {
     }
 
     const card = page.locator(`[data-project-id="${project.id}"]`);
-    const details = card.locator("[data-project-case-study]");
-    const summary = details.locator("summary");
 
-    await expect(details).not.toHaveAttribute("open", "");
-    await expect(summary).toContainText(projectsCopy.en.readCaseStudy);
-    await expect(
-      card.locator("[data-project-case-study-title]"),
-    ).toBeHidden();
+    await expect(card.locator("[data-project-case-study] summary")).toHaveCount(
+      0,
+    );
 
-    await summary.click();
+    const order = await card.evaluate((element) => {
+      const nodes = Array.from(element.querySelectorAll("*"));
+      const positions = (selector: string) =>
+        nodes.flatMap((node, index) => (node.matches(selector) ? [index] : []));
 
-    await expect(details).toHaveAttribute("open", "");
-    await expect(
-      card.locator("[data-project-case-study-title]"),
-    ).toHaveText(caseStudy.title);
+      return {
+        title: positions("h3")[0] ?? -1,
+        descriptions: positions("[data-project-description]"),
+        link: positions("[data-project-link]")[0] ?? -1,
+        caseStudy: positions("[data-project-case-study]")[0] ?? -1,
+      };
+    });
+
+    expect(order.title).toBeGreaterThanOrEqual(0);
+    expect(order.descriptions).toHaveLength(project.description.length);
+    expect(
+      Math.max(...order.descriptions),
+      "descriptions should come before the links",
+    ).toBeLessThan(order.link);
+    expect(order.link, "links should come before the case study").toBeLessThan(
+      order.caseStudy,
+    );
 
     const headings = caseStudy.blocks.flatMap((block) =>
       block.type === "heading" ? [block.text] : [],
@@ -216,6 +228,7 @@ test.describe("projects", () => {
       block.type === "metrics" ? block.items : [],
     );
 
+    await expect(card.locator("[data-project-case-study]")).toBeVisible();
     await expect(
       card.locator("[data-project-case-study-heading]"),
     ).toHaveText(headings);
@@ -253,20 +266,24 @@ test.describe("projects", () => {
       return;
     }
 
+    const metrics = caseStudy.blocks.flatMap((block) =>
+      block.type === "metrics" ? block.items : [],
+    );
     const card = page.locator(`[data-project-id="${project.id}"]`);
-    const summary = card.locator("[data-project-case-study] summary");
 
-    await expect(summary).toContainText(projectsCopy["pt-BR"].readCaseStudy);
-
-    await summary.click();
-
-    await expect(
-      card.locator("[data-project-case-study-title]"),
-    ).toHaveText(caseStudy.title);
+    await expect(card.getByRole("heading", { level: 3 })).toHaveText(
+      project.title,
+    );
+    await expect(card.locator("[data-project-description]")).toHaveText(
+      project.description,
+    );
     await expect(
       card.locator("[data-project-case-study-heading]").first(),
     ).toHaveText(
       caseStudy.blocks.find((block) => block.type === "heading")?.text ?? "",
+    );
+    await expect(card.locator("[data-project-metric]")).toHaveCount(
+      metrics.length,
     );
   });
 
@@ -282,9 +299,7 @@ test.describe("projects", () => {
         throw new Error(`missing pt-BR case study for ${project.id}`);
       }
 
-      const ratio =
-        caseStudyChars(project.caseStudy) /
-        caseStudyChars(ptProject.caseStudy);
+      const ratio = caseStudyChars(project) / caseStudyChars(ptProject);
 
       expect(
         ratio,
