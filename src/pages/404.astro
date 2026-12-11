@@ -6,8 +6,10 @@ import { defaultLocale } from "../i18n/locale";
 import { notFoundCopy } from "../i18n/sections/not-found";
 import TornPaperFilters from "../components/ui/TornPaperFilters.astro";
 
-const locale = Astro.locals.locale ?? defaultLocale;
+const locale = defaultLocale;
 const copy = notFoundCopy[locale];
+const copyPt = notFoundCopy["pt-BR"];
+const titlePt = `${copyPt.title} — ${site.name}`;
 ---
 
 <Base
@@ -24,6 +26,20 @@ const copy = notFoundCopy[locale];
     id="main"
     class="flex min-h-screen items-center justify-center bg-surface-canvas px-2 py-12"
   >
-    <NotFound />
+    <div
+      data-not-found-scope="en"
+      class="flex w-full items-center justify-center"
+    >
+      <NotFound locale="en" />
+    </div>
+    <div
+      data-not-found-scope="pt-BR"
+      data-not-found-title={titlePt}
+      data-not-found-description={copyPt.message}
+      class="hidden w-full items-center justify-center"
+    >
+      <NotFound locale="pt-BR" />
+    </div>
   </main>
+  <script is:inline src="/scripts/not-found-locale.js" defer></script>
 </Base>

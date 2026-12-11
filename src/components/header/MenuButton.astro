@@ -2,9 +2,9 @@
 
 import { FiMenu, FiX } from "react-icons/fi";
 
-import { headerCopy } from "../../i18n";
+import { getPageLocale, headerCopy } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const text = headerCopy[locale];
 
 const menuLabels = {

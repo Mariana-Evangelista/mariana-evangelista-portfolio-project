@@ -11,6 +11,13 @@ test.describe("not found", () => {
 
     expect(response?.status()).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator('[data-not-found-scope="en"]')).toBeVisible();
+    await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeHidden();
+    expect(await page.title()).toContain(notFoundCopy.en.title);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      "content",
+      "en_US",
+    );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
       "noindex,follow",
@@ -27,7 +34,9 @@ test.describe("not found", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
 
-    const sketch = page.locator(`img[src*="${X_SKETCH}"]`);
+    const sketch = page.locator(
+      `[data-not-found-scope="en"] img[src*="${X_SKETCH}"]`,
+    );
     await expect(sketch).toHaveAttribute("aria-hidden", "true");
     await expect(sketch).toHaveAttribute("alt", "");
   });
@@ -39,6 +48,17 @@ test.describe("not found", () => {
 
     expect(response?.status()).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeVisible();
+    await expect(page.locator('[data-not-found-scope="en"]')).toBeHidden();
+    expect(await page.title()).toContain(notFoundCopy["pt-BR"].title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      notFoundCopy["pt-BR"].message,
+    );
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      "content",
+      "pt_BR",
+    );
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       notFoundCopy["pt-BR"].title,
     );

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
 
-import { LOCALE_COOKIE_NAME } from "../../../src/i18n/request-locale";
+import { LOCALE_COOKIE_NAME } from "../../../src/i18n/locale";
 import { headerCopy, localeCodes } from "../../utils/copy";
 
 test.describe("language toggle", () => {

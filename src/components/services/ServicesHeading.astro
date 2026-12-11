@@ -3,9 +3,9 @@
 import { Image } from "astro:assets";
 import arrow from "../../assets/services/right-arrow.webp";
 import { assetAlt } from "../../config/site";
-import { localizedText, servicesCopy } from "../../i18n";
+import { getPageLocale, localizedText, servicesCopy } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const heading = localizedText(servicesCopy, "heading", locale);
 const arrowAlt = assetAlt("services-arrow-illustration") ?? "";
 ---

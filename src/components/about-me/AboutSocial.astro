@@ -1,9 +1,9 @@
 ---
-import { aboutMeCopy, localizedText } from "../../i18n";
+import { aboutMeCopy, localizedText, getPageLocale } from "../../i18n";
 import { buildSocialLinks } from "../social/utils/social-links";
 import SocialLinks from "../ui/SocialLinks.astro";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const links = buildSocialLinks(locale, [
   "github",
   "linkedin",

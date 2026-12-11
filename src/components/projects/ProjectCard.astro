@@ -1,12 +1,12 @@
 ﻿---
 import { Image } from "astro:assets";
 import type { ProjectCardProps } from "../../types/projects";
-import { localizedText, projectsCopy } from "../../i18n";
+import { getPageLocale, localizedText, projectsCopy } from "../../i18n";
 import ProjectLink from "./ProjectLink.astro";
 import ProjectVideo from "./ProjectVideo.astro";
 
 const { project } = Astro.props as ProjectCardProps;
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const videoLabel = localizedText(projectsCopy, "watchVideo", locale).text;
 const caseStudy = project.caseStudy;
 const videoAriaLabel = project.title.text + ": " + videoLabel;

@@ -3,9 +3,9 @@ import SectionDivider from "../ui/SectionDivider.astro";
 import HeroActions from "./HeroActions.astro";
 import SupportLine from "./SupportLine.astro";
 import ThoughtBubble from "./ThoughtBubble.astro";
-import { heroCopy, localizedText } from "../../i18n";
+import { heroCopy, localizedText, getPageLocale } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const name = localizedText(heroCopy, "name", locale);
 const role = localizedText(heroCopy, "role", locale);
 const subtitle = localizedText(heroCopy, "subtitle", locale);

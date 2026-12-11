@@ -3,9 +3,9 @@
 import emphasis from "../../assets/contactme/emphasis-bright.webp";
 import ContactSketch from "./ContactSketch.astro";
 import { assetAlt } from "../../config/site";
-import { contactCopy, localizedText } from "../../i18n";
+import { contactCopy, getPageLocale, localizedText } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const heading = localizedText(contactCopy, "heading", locale);
 const emphasisAlt = assetAlt("contact-emphasis") ?? "";
 ---

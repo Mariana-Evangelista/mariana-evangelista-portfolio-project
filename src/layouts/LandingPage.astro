@@ -4,6 +4,7 @@ import Default from "./Default.astro";
 import Footer from "../components/footer/index.astro";
 import PageSections from "../components/global/index.astro";
 import SkipLink from "../components/ui/SkipLink.astro";
+import { setPageLocale } from "../i18n";
 import type { Locale } from "../types/i18n";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+setPageLocale(Astro, locale);
 ---
 
 <Base locale={locale}>

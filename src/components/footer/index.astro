@@ -5,13 +5,14 @@ import FooterLinks from "./FooterLinks.astro";
 import { buildSocialLinks } from "../social/utils/social-links";
 import { ctaHref } from "../../config/site";
 import {
+  getPageLocale,
   footerCopy,
   footerLinks,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const navLabel = localizedAria(
   footerCopy.en.primaryNavLabel,
   footerCopy["pt-BR"].primaryNavLabel,

@@ -1,4 +1,5 @@
 ---
+import { getPageLocale } from "../../i18n";
 
 import ProjectCard from "./ProjectCard.astro";
 import ProjectsHeader from "./ProjectsHeader.astro";
@@ -9,7 +10,7 @@ import SectionDivider from "../ui/SectionDivider.astro";
 
 const projects = buildProjectEntries(
   projectsData as ProjectsData,
-  Astro.locals.locale,
+  getPageLocale(Astro),
 );
 ---
 

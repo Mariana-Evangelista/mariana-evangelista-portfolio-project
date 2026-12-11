@@ -16,18 +16,13 @@ export {
 } from "./routing";
 
 export { copyFromSection, listFromSection } from "./copy";
+export { getPageLocale, setPageLocale } from "./page-locale";
 export {
   localizedAria,
   localizedContent,
   localizedPair,
   localizedText,
 } from "./localized";
-
-export {
-  localeFromAcceptLanguage,
-  localeFromLanguageTag,
-  resolveRequestLocale,
-} from "./request-locale";
 
 export { aboutMeCopy } from "./sections/about-me";
 export { contactCopy } from "./sections/contact-me";

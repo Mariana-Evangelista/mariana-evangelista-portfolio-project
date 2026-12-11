@@ -6,13 +6,14 @@ import LanguageToggle from "./LanguageToggle.astro";
 import MenuButton from "./MenuButton.astro";
 import { assetAlt, ctaHref } from "../../config/site";
 import {
+  getPageLocale,
   headerCopy,
   headerLinks,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const logoAlt = assetAlt("header-footer-logo");
 const navLabel = localizedAria(
   headerCopy.en.primaryNavLabel,

@@ -1,0 +1,33 @@
+# Static hosting configuration for Apache/LiteSpeed (Hostinger).
+# Keep this file small and test it on staging before production.
+
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Canonical trailing slash for the Portuguese route.
+RedirectMatch 301 ^/pt-br$ /pt-br/
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # frame-ancestors is ignored inside a <meta> CSP, so it is delivered as a header.
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(woff2|webp|png|jpg|jpeg|svg|mp4|webm)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Astro fingerprints this directory, so the files can be cached indefinitely.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_astro/" IMMUTABLE_ASSET
+  </IfModule>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE_ASSET
+</IfModule>

@@ -272,25 +272,3 @@ test.describe("crawler files", () => {
     });
   });
 });
-
-test.describe("response headers", () => {
-  test("sets the locale, cache, and security headers", async ({ request }) => {
-    const response = await request.get("/");
-
-    expect(response.headers()["content-language"]).toBe("en");
-    expect(response.headers()["cache-control"]).toContain("public");
-    expect(response.headers()["cache-control"]).toContain("s-maxage=3600");
-    expect(response.headers()["x-content-type-options"]).toBe("nosniff");
-    expect(response.headers()["x-frame-options"]).toBe("DENY");
-  });
-
-  test("publishes a Content Security Policy with hashed inline scripts", async ({
-    request,
-  }) => {
-    const response = await request.get("/");
-    const policy = response.headers()["content-security-policy"];
-
-    expect(policy).toContain("default-src 'self'");
-    expect(policy).toContain("script-src 'self' 'sha256-");
-  });
-});

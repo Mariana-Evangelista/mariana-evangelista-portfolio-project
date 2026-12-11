@@ -3,13 +3,14 @@
 import CtaButton from "../ui/CtaButton.astro";
 import { ctaHref } from "../../config/site";
 import {
+  getPageLocale,
   headerCopy,
   headerLinks,
   localizedAria,
   localizedText,
 } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const navLabel = localizedAria(
   headerCopy.en.primaryNavLabel,
   headerCopy["pt-BR"].primaryNavLabel,

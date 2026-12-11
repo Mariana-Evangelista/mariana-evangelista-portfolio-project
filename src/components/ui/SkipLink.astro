@@ -1,8 +1,8 @@
 ---
 
-import { headerCopy, localizedText } from "../../i18n";
+import { headerCopy, localizedText, getPageLocale } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const skip = localizedText(headerCopy, "skipLink", locale);
 const skipLinkClass =
   "sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:border focus:border-action-primary/70 focus:bg-surface-canvas/95 focus:px-3 focus:py-1.5 focus:text-xs focus:font-medium focus:text-content-primary focus:shadow-asset focus:backdrop-blur-sm";

@@ -2,6 +2,7 @@
 import { FiGlobe } from "react-icons/fi";
 
 import {
+  getPageLocale,
   headerCopy,
   localeCodes,
   localizedAria,
@@ -9,7 +10,7 @@ import {
 } from "../../i18n";
 import { alternateLocalePath } from "../../i18n/routing";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const nextLocale = locale === "en" ? "pt-BR" : "en";
 const href = alternateLocalePath(locale);
 

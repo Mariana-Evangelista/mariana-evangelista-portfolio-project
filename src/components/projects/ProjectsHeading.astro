@@ -3,9 +3,9 @@
 import underline from "../../assets/shared/underline.webp";
 import ProjectsSketch from "./ProjectsSketch.astro";
 import { assetAlt } from "../../config/site";
-import { localizedText, projectsCopy } from "../../i18n";
+import { getPageLocale, localizedText, projectsCopy } from "../../i18n";
 
-const locale = Astro.locals.locale;
+const locale = getPageLocale(Astro);
 const heading = localizedText(projectsCopy, "heading", locale);
 const underlineAlt = assetAlt("projects-title-underline");
 ---
