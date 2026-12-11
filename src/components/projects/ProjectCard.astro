@@ -68,19 +68,19 @@ const bodyParagraphClass =
     ))
   }
 
-  <ul class="mt-3 flex flex-col gap-1">
+  <ul class="mt-2 flex flex-col gap-1">
     {project.links.map((link) => <ProjectLink link={link} />)}
   </ul>
 
   {
     caseStudy && (
-      <div data-project-case-study class="mt-3 flex flex-col">
+      <div data-project-case-study class="mt-2 flex flex-col">
         {caseStudy.blocks.map((block) => {
           if (block.type === "heading") {
             return (
               <h4
                 data-project-case-study-heading
-                class="mt-6 font-body text-base font-medium leading-tight text-content-primary text-pretty first:mt-0 sm:text-lg"
+                class="mt-4 font-body text-base font-medium leading-tight text-content-primary text-pretty first:mt-0 sm:text-lg"
               >
                 {block.text}
               </h4>
@@ -91,7 +91,7 @@ const bodyParagraphClass =
             return (
               <ul
                 data-project-case-study-metrics
-                class="mt-3 flex list-disc flex-col gap-2 pl-5 first:mt-0"
+                class="mt-2 flex list-disc flex-col gap-2 pl-5 first:mt-0"
               >
                 {block.items.map((item) => (
                   <li
