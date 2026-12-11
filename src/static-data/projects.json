@@ -4,17 +4,13 @@
       "id": "lume-studio",
       "title": "Lume Studio — uma presença digital que facilita o primeiro passo",
       "description": [
-        "O Lume Studio é um projeto conceitual de landing page para um estúdio boutique de Pilates. A proposta parte de uma situação comum: uma pessoa se interessa pelo estúdio nas redes sociais, mas precisa enviar mensagens para descobrir informações básicas antes de decidir se quer agendar.",
+        "O Lume Studio é um projeto conceitual de landing page para um estúdio de Pilates. A proposta parte de uma situação comum: uma pessoa se interessa pelo estúdio nas redes sociais, mas precisa enviar mensagens para descobrir informações básicas antes de decidir se quer agendar.",
         "A página reúne em um só lugar os formatos de aula, os preços, a apresentação dos instrutores, as orientações para a primeira visita e as respostas às dúvidas frequentes. Os convites para agendar aparecem ao longo da experiência, para que a próxima ação esteja sempre fácil de encontrar. O conteúdo foi pensado especialmente para quem nunca fez Pilates e quer saber o que esperar antes de marcar uma aula."
       ],
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
-      "tags": [
-        "Design Web",
-        "UI/UX",
-        "Landing Page"
-      ],
+      "tags": ["Design Web", "UI/UX", "Landing Page"],
       "links": [
         {
           "type": "github",
@@ -82,7 +78,7 @@
           },
           {
             "type": "paragraph",
-            "text": "O Lume Studio demonstra como uma página objetiva pode responder às dúvidas mais comuns, apresentar a oferta com clareza e facilitar o contato. É um projeto de portfólio que reúne estratégia de conteúdo, desenvolvimento web e um fluxo editorial preparado para manter as informações atualizadas."
+            "text": "O Lume Studio demonstra como uma página objetiva pode responder às dúvidas mais comuns, apresentar a oferta com clareza e facilitar o contato. É um projeto que reúne estratégia de conteúdo, desenvolvimento web e um fluxo editorial preparado para manter as informações atualizadas."
           }
         ]
       }
@@ -96,11 +92,7 @@
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
-      "tags": [
-        "EdTech",
-        "UI/UX",
-        "Dashboard"
-      ],
+      "tags": ["EdTech", "UI/UX", "Dashboard"],
       "links": [
         {
           "type": "github",
@@ -124,17 +116,13 @@
       "id": "lume-studio",
       "title": "Lume Studio — a digital presence that makes the first step easier",
       "description": [
-        "Lume Studio is a conceptual landing page project for a boutique Pilates studio. The idea starts from a common situation: someone discovers the studio on social media but has to send direct messages to find out basic information before deciding whether they want to book.",
+        "Lume Studio is a conceptual landing page project for a Pilates studio. The idea starts from a common situation: someone discovers the studio on social media but has to send direct messages to find out basic information before deciding whether they want to book.",
         "The page brings together the class formats, pricing, instructor profiles, first-visit guidance, and answers to frequently asked questions in one place. Booking invitations appear at several points throughout the experience, so the next action is always easy to find. The content was written especially for people who have never done Pilates and want to know what to expect before scheduling a class."
       ],
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
-      "tags": [
-        "Web Design",
-        "UI/UX",
-        "Landing Page"
-      ],
+      "tags": ["Web Design", "UI/UX", "Landing Page"],
       "links": [
         {
           "type": "github",
@@ -202,7 +190,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Lume Studio demonstrates how an objective page can answer the most common questions, present the offer clearly, and make contact easier. It is a portfolio project that combines content strategy, web development, and an editorial workflow that is prepared to keep all information up to date."
+            "text": "Lume Studio demonstrates how an objective page can answer the most common questions, present the offer clearly, and make contact easier. It is a project that combines content strategy, web development, and an editorial workflow that is prepared to keep all information up to date."
           }
         ]
       }
@@ -216,11 +204,7 @@
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
-      "tags": [
-        "EdTech",
-        "UI/UX",
-        "Dashboard"
-      ],
+      "tags": ["EdTech", "UI/UX", "Dashboard"],
       "links": [
         {
           "type": "github",

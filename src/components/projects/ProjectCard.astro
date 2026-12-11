@@ -10,6 +10,8 @@ const locale = Astro.locals.locale;
 const videoLabel = localizedText(projectsCopy, "watchVideo", locale).text;
 const caseStudy = project.caseStudy;
 const videoAriaLabel = project.title.text + ": " + videoLabel;
+const bodyParagraphClass =
+  "mt-2 font-body text-sm leading-snug text-content-muted text-pretty sm:text-base";
 ---
 
 <article data-project-id={project.id} class="flex w-full flex-col">
@@ -59,7 +61,7 @@ const videoAriaLabel = project.title.text + ": " + videoLabel;
     project.description.map((paragraph) => (
       <p
         data-project-description
-        class="mt-2 font-body text-sm leading-snug text-content-muted text-pretty sm:text-base lg:text-lg"
+        class={bodyParagraphClass}
       >
         <span {...paragraph.attrs}>{paragraph.text}</span>
       </p>
@@ -121,7 +123,7 @@ const videoAriaLabel = project.title.text + ": " + videoLabel;
           return (
             <p
               data-project-case-study-paragraph
-              class="mt-2 font-body text-sm leading-snug text-content-muted text-pretty first:mt-0 sm:text-base"
+              class:list={[bodyParagraphClass, "first:mt-0"]}
             >
               {block.text}
             </p>
