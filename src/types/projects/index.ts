@@ -11,6 +11,8 @@ export interface ProjectLinkRecord {
   type: string;
 
   url: string;
+
+  label?: string;
 }
 
 export interface ProjectRecord {
@@ -44,6 +46,8 @@ export interface ProjectLinkEntry {
   url: string;
 
   host: string;
+
+  label?: string;
 }
 
 export interface ProjectImageAltAttrs {

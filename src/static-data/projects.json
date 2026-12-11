@@ -12,7 +12,16 @@
         "UI/UX",
         "Landing Page"
       ],
-      "links": []
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/lume-studio-landing-page"
+        },
+        {
+          "type": "website",
+          "url": "https://lumestudio.mevangelista.com"
+        }
+      ]
     },
     {
       "id": "quimera",
@@ -26,7 +35,22 @@
         "UI/UX",
         "Dashboard"
       ],
-      "links": []
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/Projeto-Quimera-PIC-Frontend",
+          "label": "Frontend"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/Projeto-Quimera-PIC-2024",
+          "label": "Backend"
+        },
+        {
+          "type": "website",
+          "url": "https://quimera.mevangelista.com"
+        }
+      ]
     }
   ],
   "en": [
@@ -42,7 +66,16 @@
         "UI/UX",
         "Landing Page"
       ],
-      "links": []
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/lume-studio-landing-page"
+        },
+        {
+          "type": "website",
+          "url": "https://lumestudio.mevangelista.com"
+        }
+      ]
     },
     {
       "id": "quimera",
@@ -56,7 +89,22 @@
         "UI/UX",
         "Dashboard"
       ],
-      "links": []
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/Projeto-Quimera-PIC-Frontend",
+          "label": "Frontend"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Mariana-Evangelista/Projeto-Quimera-PIC-2024",
+          "label": "Backend"
+        },
+        {
+          "type": "website",
+          "url": "https://quimera.mevangelista.com"
+        }
+      ]
     }
   ]
 }

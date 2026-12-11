@@ -5,7 +5,8 @@ import { projectLinkIcon } from "./utils/link-icons";
 
 const { link } = Astro.props as ProjectLinkProps;
 const LinkIcon = projectLinkIcon(link.type);
-const linkLabel = `${link.type}: ${link.host}`;
+const linkText = link.label ?? link.host;
+const linkLabel = `${link.label ?? link.type}: ${link.host}`;
 ---
 
 <li>
@@ -23,6 +24,6 @@ const linkLabel = `${link.type}: ${link.host}`;
     >
       <LinkIcon className="size-2.5" aria-hidden="true" focusable="false" />
     </span>
-    <span class="wrap-break-word" translate="no">{link.host}</span>
+    <span class="wrap-break-word" translate="no">{linkText}</span>
   </a>
 </li>

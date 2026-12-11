@@ -134,6 +134,7 @@ const toLinks = (links: ProjectRecord["links"]): ProjectLinkEntry[] =>
     type: link.type,
     url: link.url,
     host: hostOf(link.url),
+    ...(link.label ? { label: link.label } : {}),
   }));
 
 const buildEntry = (

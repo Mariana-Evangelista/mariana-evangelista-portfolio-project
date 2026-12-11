@@ -12,6 +12,7 @@ type Locale = "en" | "pt-BR";
 interface ProjectLinkRecord {
   type: string;
   url: string;
+  label?: string;
 }
 
 interface ProjectRecord {
@@ -88,11 +89,14 @@ test.describe("projects", () => {
 
         await expect(anchor).toHaveAttribute("href", link.url);
         await expect(anchor).toHaveAttribute("data-project-link", link.type);
+        const linkHost = hostOf(link.url);
+        const linkText = link.label ?? linkHost;
+
         await expect(anchor).toHaveAttribute(
           "aria-label",
-          `${link.type}: ${hostOf(link.url)}`,
+          `${link.label ?? link.type}: ${linkHost}`,
         );
-        await expect(anchor).toContainText(hostOf(link.url));
+        await expect(anchor).toContainText(linkText);
         await expect(
           anchor.locator(`[data-link-icon="${link.type}"] svg`),
           `link ${index + 1} of "${project.id}" should render its icon`,
