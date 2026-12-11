@@ -47,7 +47,7 @@ test.describe("not found", () => {
     ).toHaveAttribute("href", "/pt-br/");
   });
 
-  test("negotiates the locale for an unprefixed missing path", async ({
+  test("serves the English 404 for an unprefixed missing path", async ({
     request,
   }) => {
     const response = await request.get("/missing-page", {
@@ -56,7 +56,7 @@ test.describe("not found", () => {
     const html = await response.text();
 
     expect(response.status()).toBe(404);
-    expect(html).toContain('lang="pt-BR"');
-    expect(html).toContain(notFoundCopy["pt-BR"].title);
+    expect(html).toContain('lang="en"');
+    expect(html).toContain(notFoundCopy.en.title);
   });
 });

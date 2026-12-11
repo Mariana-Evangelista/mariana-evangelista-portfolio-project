@@ -5,8 +5,8 @@
     "baseUrl": "https://mevangelista.com"
   },
   "seo": {
-    "title": "Mariana Evangelista - Software Developer | UI/UX Designer",
-    "description": "Software Developer and designer building websites and landing pages for brands, with original design, intuitive UX, performance and technical SEO. Explore my projects and get in touch.",
+    "title": "Mariana Evangelista | Software Developer & UI/UX Designer",
+    "description": "Software developer and UI/UX designer creating high-performance, accessible websites and landing pages with optimized SEO. Explore my projects and get in touch.",
     "canonical": "https://mevangelista.com/",
     "keywords": [
       "Software Developer",
@@ -22,12 +22,22 @@
       "React",
       "Next.js",
       "TypeScript",
-      "Portfolio"
+      "Portfolio",
+      "Astro",
+      "Sanity",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+      "Accessibility",
+      "Web Performance",
+      "Technical SEO"
     ],
     "translations": {
       "pt-BR": {
-        "title": "Mariana Evangelista - Desenvolvedora de Softwares | UI/UX Designer",
-        "description": "Desenvolvedora de software e designer criando sites e landing pages para marcas, com design original, UX intuitiva, performance e SEO técnico. Explore meus projetos e entre em contato.",
+        "title": "Mariana Evangelista | Software Developer & UI/UX Designer",
+        "description": "Desenvolvedora e UI/UX designer criando sites e landing pages com alta performance, acessíveis e com SEO otimizado. Explore meus projetos e entre em contato.",
         "keywords": [
           "Desenvolvedora de Software",
           "Desenvolvedora Frontend",
@@ -42,7 +52,17 @@
           "React",
           "Next.js",
           "TypeScript",
-          "Portfólio"
+          "Portfólio",
+          "Astro",
+          "Sanity",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "Acessibilidade",
+          "Performance Web",
+          "SEO Técnico"
         ]
       }
     },
@@ -170,7 +190,7 @@
     },
     {
       "id": "not-found-x-sketch",
-      "path": "src/assets/not-found/x-circle.svg"
+      "path": "src/assets/not-found/x-circle.webp"
     }
   ]
 }

@@ -2,7 +2,6 @@ import { defineMiddleware } from "astro:middleware";
 
 import { defaultLocale } from "./i18n/locale";
 import { isLocalePath, localeFromPath, localePath } from "./i18n/routing";
-import { resolveRequestLocale } from "./i18n/request-locale";
 
 const localeRedirect = (location: string, status: number): Response => {
   const response = new Response(null, {
@@ -50,13 +49,16 @@ const applyCacheHeaders = (response: Response, pathname: string): void => {
   }
 
   if (response.headers.get("Content-Type")?.includes("text/html")) {
-    response.headers.set("Cache-Control", "no-cache");
-  }
-};
+    if (response.status >= 400) {
+      response.headers.set("Cache-Control", "no-store");
+      return;
+    }
 
-const appendVary = (response: Response): void => {
-  response.headers.append("Vary", "Cookie");
-  response.headers.append("Vary", "Accept-Language");
+    response.headers.set(
+      "Cache-Control",
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    );
+  }
 };
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -71,29 +73,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return localeRedirect(localePath("pt-BR"), 301);
   }
 
-  const preferred = resolveRequestLocale(context.request);
-
-  if (pathname === "/" && preferred === "pt-BR") {
-    return localeRedirect(localePath("pt-BR"), 302);
-  }
-
   const locale =
     pathname === "/"
       ? "en"
       : isLocalePath(pathname)
         ? localeFromPath(pathname)
-        : preferred;
+        : defaultLocale;
 
   context.locals.locale = locale;
 
   const response = await next();
 
   response.headers.set("Content-Language", locale);
-
-  if (pathname === "/" || !isLocalePath(pathname)) {
-    appendVary(response);
-  }
-
   applySecurityHeaders(response);
   applyCacheHeaders(response, pathname);
 

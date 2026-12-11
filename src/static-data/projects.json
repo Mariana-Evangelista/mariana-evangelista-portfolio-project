@@ -89,7 +89,8 @@
             "text": "O Lume Studio demonstra como uma página objetiva pode responder às dúvidas mais comuns, apresentar a oferta com clareza e facilitar o contato. É um projeto que reúne estratégia de conteúdo, desenvolvimento web e um fluxo editorial preparado para manter as informações atualizadas."
           }
         ]
-      }
+      },
+      "imageAlt": "Página inicial do Lume Studio com a chamada A calmer way to move e convite para aula experimental"
     },
     {
       "id": "quimera",
@@ -201,7 +202,8 @@
             "text": "O Quimera teve origem em um projeto de iniciação científica e evoluiu de um protótipo com um experimento para uma plataforma com múltiplas atividades e ferramentas de gestão. Essa evolução incorporou melhorias na interface, acompanhamento em tempo real e validações automatizadas, com o objetivo de aproximar a aplicação das necessidades de uso em aulas reais."
           }
         ]
-      }
+      },
+      "imageAlt": "Painel do Quimera com experimentos de Fisiologia Animal e gráficos de respostas em tempo real"
     }
   ],
   "en": [
@@ -294,7 +296,8 @@
             "text": "Lume Studio demonstrates how an objective page can answer the most common questions, present the offer clearly, and make contact easier. It is a project that combines content strategy, web development, and an editorial workflow that is prepared to keep all information up to date."
           }
         ]
-      }
+      },
+      "imageAlt": "Lume Studio homepage with the A calmer way to move headline and a trial class call to action"
     },
     {
       "id": "quimera",
@@ -406,7 +409,8 @@
             "text": "Quimera began as a scientific initiation project and evolved from a prototype with one experiment into a platform with multiple activities and management tools. This evolution incorporated interface improvements, real-time tracking, and automated validations, aiming to bring the application closer to the needs of real classroom use."
           }
         ]
-      }
+      },
+      "imageAlt": "Quimera dashboard with Animal Physiology experiments and real-time response charts"
     }
   ]
 }

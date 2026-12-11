@@ -31,10 +31,11 @@ test.describe("language toggle", () => {
     expect(stored?.value).toBe("pt-BR");
   });
 
-  test("redirects the root route to pt-BR when the preference is saved", async ({
+  test("keeps the root route in English when the Portuguese preference is saved", async ({
     page,
   }) => {
     await gotoPage(page);
+
     await Promise.all([
       page.waitForURL("**/pt-br/"),
       page.locator("#language-toggle").click(),
@@ -42,11 +43,13 @@ test.describe("language toggle", () => {
 
     await gotoPage(page);
 
-    await expect(page).toHaveURL(/\/pt-br\/$/);
-    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-    await expect(
-      page.locator('#mobile-menu a[href="#about-me"]'),
-    ).toHaveText(headerCopy["pt-BR"].aboutMe);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    const stored = (await page.context().cookies()).find(
+      (cookie) => cookie.name === LOCALE_COOKIE_NAME,
+    );
+    expect(stored?.value).toBe("pt-BR");
   });
 
   test("returns to English from the pt-BR route", async ({ page }) => {

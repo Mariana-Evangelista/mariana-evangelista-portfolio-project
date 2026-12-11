@@ -144,6 +144,8 @@ const buildEntry = (
 ): ProjectEntry => {
   const title = localizedPair(en.title, ptBR.title, locale);
   const subtitle = en.subtitle ?? ptBR.subtitle;
+  const imageAltEn = en.imageAlt ?? en.title;
+  const imageAltPt = ptBR.imageAlt ?? ptBR.title;
   const video = en.video ?? ptBR.video;
   const videoPoster = en.videoPoster ?? ptBR.videoPoster;
   const caseStudy =
@@ -172,10 +174,10 @@ const buildEntry = (
     ),
     ...(caseStudy ? { caseStudy } : {}),
     image: resolveImage(en.image || ptBR.image),
-    imageAlt: title.text,
+    imageAlt: locale === "pt-BR" ? imageAltPt : imageAltEn,
     imageAltAttrs: {
-      "data-i18n-alt-en": en.title,
-      "data-i18n-alt-pt-br": ptBR.title,
+      "data-i18n-alt-en": imageAltEn,
+      "data-i18n-alt-pt-br": imageAltPt,
     },
     ...(video ? { video: resolveVideo(video, videoPoster) } : {}),
     tags: en.tags.map((tag, index) =>

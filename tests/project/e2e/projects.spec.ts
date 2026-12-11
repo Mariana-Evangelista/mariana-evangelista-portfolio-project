@@ -43,6 +43,7 @@ interface ProjectRecord {
   description: string[];
   caseStudy?: ProjectCaseStudy;
   image: string;
+  imageAlt?: string;
   video?: string;
   videoPoster?: string;
   tags: string[];
@@ -93,6 +94,7 @@ test.describe("projects", () => {
       const card = page.locator(`[data-project-id="${project.id}"]`);
 
       await expect(card).toHaveCount(1);
+      await expect(card).toHaveAttribute("id", project.id);
       await expect(
         card.getByRole("heading", { level: 3 }),
       ).toHaveText(project.title);
@@ -110,7 +112,10 @@ test.describe("projects", () => {
       );
 
       const image = card.locator("[data-project-image]");
-      await expect(image).toHaveAttribute("alt", project.title);
+      await expect(image).toHaveAttribute(
+        "alt",
+        project.imageAlt ?? project.title,
+      );
       await expect(image).toHaveAttribute(
         "src",
         new RegExp(imageStem(project.image)),
@@ -186,7 +191,10 @@ test.describe("projects", () => {
       await expect(card.locator("[data-project-description]")).toHaveText(
         project.description,
       );
-      await expect(card.locator("[data-project-image]")).toHaveAttribute("alt", project.title);
+      await expect(card.locator("[data-project-image]")).toHaveAttribute(
+        "alt",
+        project.imageAlt ?? project.title,
+      );
       await expect(
         card.locator("[data-project-tag]"),
         `tags of "${enProject.id}" should switch locale`,

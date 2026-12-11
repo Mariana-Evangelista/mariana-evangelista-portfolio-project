@@ -8,21 +8,25 @@ const { seo } = siteData;
 const seoPt = seo.translations["pt-BR"];
 
 const titleOf = (html: string): string | undefined =>
-  html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1];
+  html
+    .match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]
+    ?.replace(/&amp;/g, "&");
 
 test.describe("server-side locale routing", () => {
-  test("redirects a Portuguese browser to the pt-BR route", async ({
+  test("serves English on the root route even for a Portuguese browser", async ({
     request,
   }) => {
     const response = await request.get("/", {
       headers: { "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8" },
       maxRedirects: 0,
     });
+    const html = await response.text();
 
-    expect(response.status()).toBe(302);
-    expect(response.headers()["location"]).toBe("/pt-br/");
-    expect(response.headers().vary).toContain("Accept-Language");
-    expect(response.headers()["cache-control"]).toBe("no-store");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-language"]).toBe("en");
+    expect(html).toContain('lang="en"');
+    expect(titleOf(html)).toBe(seo.title);
+    expect(html).toContain(`content="${seo.description}"`);
   });
 
   test("serves English on the root route for an English browser", async ({
@@ -34,13 +38,12 @@ test.describe("server-side locale routing", () => {
     const html = await response.text();
 
     expect(response.headers()["content-language"]).toBe("en");
-    expect(response.headers().vary).toContain("Accept-Language");
     expect(html).toContain('lang="en"');
     expect(titleOf(html)).toBe(seo.title);
     expect(html).toContain(`content="${seo.description}"`);
   });
 
-  test("prefers the saved cookie over the browser language", async ({
+  test("keeps the English root even with a saved pt-BR cookie", async ({
     request,
   }) => {
     const response = await request.get("/", {
@@ -50,9 +53,12 @@ test.describe("server-side locale routing", () => {
       },
       maxRedirects: 0,
     });
+    const html = await response.text();
 
-    expect(response.status()).toBe(302);
-    expect(response.headers()["location"]).toBe("/pt-br/");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-language"]).toBe("en");
+    expect(html).toContain('lang="en"');
+    expect(titleOf(html)).toBe(seo.title);
   });
 
   test("serves the pt-BR route regardless of the browser language", async ({

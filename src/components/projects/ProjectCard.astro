@@ -16,7 +16,11 @@ const sectionLabelClass =
   "mt-4 flex items-center gap-2 font-body text-base font-medium leading-snug text-technology-primary first:mt-0 sm:text-lg";
 ---
 
-<article data-project-id={project.id} class="flex w-full flex-col">
+<article
+  id={project.id}
+  data-project-id={project.id}
+  class="flex w-full flex-col"
+>
   {project.video && (
     <ProjectVideo video={project.video} label={videoAriaLabel} />
   )}

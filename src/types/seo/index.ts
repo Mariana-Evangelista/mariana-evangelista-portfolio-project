@@ -6,7 +6,6 @@ export interface SeoProps {
   robots?: string;
   image?: string;
   imageAlt?: string;
-  keywords?: string[];
   structuredData?: Record<string, unknown>[];
   type?: "website" | "article";
   alternates?: boolean;

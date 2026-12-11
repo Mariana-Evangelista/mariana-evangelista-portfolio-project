@@ -56,6 +56,8 @@ export interface ProjectRecord {
 
   image: string;
 
+  imageAlt?: string;
+
   video?: string;
 
   videoPoster?: string;

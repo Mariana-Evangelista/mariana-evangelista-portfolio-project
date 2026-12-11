@@ -13,19 +13,29 @@ test.describe("page metadata", () => {
     await gotoPage(page);
   });
 
-  test("title, description, canonical, keywords, and robots match the site data", async ({
+  test("title, description, canonical, robots, and metadata length match the site data", async ({
     page,
   }) => {
     await expect(page).toHaveTitle(seo.title);
+
+    expect(seo.title.length).toBeLessThanOrEqual(60);
+    expect(seo.translations["pt-BR"].title.length).toBeLessThanOrEqual(60);
+    expect(seo.translations["pt-BR"].title).toBe(seo.title);
+
+    expect(seo.description.length).toBeGreaterThanOrEqual(150);
+    expect(seo.description.length).toBeLessThanOrEqual(160);
+    expect(seo.translations["pt-BR"].description.length).toBeGreaterThanOrEqual(
+      150,
+    );
+    expect(
+      seo.translations["pt-BR"].description.length,
+    ).toBeLessThanOrEqual(160);
 
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       seo.description,
     );
-    await expect(page.locator('meta[name="keywords"]')).toHaveAttribute(
-      "content",
-      seo.keywords.join(", "),
-    );
+    await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
       seo.robots,
@@ -160,7 +170,7 @@ test.describe("localized metadata", () => {
     ).toHaveAttribute("content", "630");
   });
 
-  test("publishes Person, WebSite, and ProfilePage structured data", async ({
+  test("publishes Person, WebSite, ProfilePage, projects, and services structured data", async ({
     page,
   }) => {
     await gotoPage(page);
@@ -177,14 +187,35 @@ test.describe("localized metadata", () => {
       "Person",
       "WebSite",
       "ProfilePage",
+      "ItemList",
+      "OfferCatalog",
     ]);
     expect(entries[0].name).toBe("Mariana Evangelista");
     expect(entries[0].jobTitle).toBe("Software Developer | UI/UX Designer");
+    expect(entries[0].knowsAbout).toEqual(
+      expect.arrayContaining(["Astro", "Sanity", "Tailwind CSS", "Accessibility"]),
+    );
     expect(entries[0].sameAs).toEqual([
       contactMeCopy.en.github,
       contactMeCopy.en.linkedin,
       contactMeCopy.en.instagram,
     ]);
+
+    const projects = entries[3].itemListElement as Array<{
+      item: Record<string, unknown>;
+    }>;
+    expect(projects).toHaveLength(2);
+    expect(projects[0].item.name).toBe("Lume Studio");
+    expect(projects[0].item["@id"]).toBe(`${seo.canonical}#lume-studio`);
+    expect(projects[1].item.name).toBe("Quimera");
+    expect(projects[1].item["@type"]).toBe("SoftwareApplication");
+    expect(projects[1].item.applicationCategory).toBe("EducationalApplication");
+
+    const services = entries[4].itemListElement as Array<{
+      itemOffered: Record<string, unknown>;
+    }>;
+    expect(services).toHaveLength(4);
+    expect(services[0].itemOffered.name).toBe("Websites");
   });
 });
 
@@ -247,7 +278,8 @@ test.describe("response headers", () => {
     const response = await request.get("/");
 
     expect(response.headers()["content-language"]).toBe("en");
-    expect(response.headers()["cache-control"]).toContain("no-cache");
+    expect(response.headers()["cache-control"]).toContain("public");
+    expect(response.headers()["cache-control"]).toContain("s-maxage=3600");
     expect(response.headers()["x-content-type-options"]).toBe("nosniff");
     expect(response.headers()["x-frame-options"]).toBe("DENY");
   });

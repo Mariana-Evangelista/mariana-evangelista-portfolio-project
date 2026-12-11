@@ -5,8 +5,10 @@ import { otherLocale } from "../../i18n";
 import { localePath } from "../../i18n/routing";
 import type { SeoProps } from "../../types/seo";
 import {
-  buildProfilePageJsonLd,
   buildPersonJsonLd,
+  buildProfilePageJsonLd,
+  buildProjectsJsonLd,
+  buildServicesJsonLd,
   buildWebSiteJsonLd,
   toJsonLd,
 } from "./utils/json-ld";
@@ -22,7 +24,6 @@ const {
   canonical,
   robots = site.robots,
   image = site.ogImage.path,
-  keywords = current.keywords,
   structuredData,
   type = "website",
   alternates = true,
@@ -31,7 +32,6 @@ const {
 
 const titleText = props.title ?? current.title;
 const descriptionText = props.description ?? current.description;
-const keywordsText = keywords.join(", ");
 const imageAltText = props.imageAlt ?? current.title;
 
 const canonicalUrl =
@@ -44,6 +44,8 @@ const generatedStructuredData = structuredData ?? [
   buildPersonJsonLd(locale),
   buildWebSiteJsonLd(locale),
   buildProfilePageJsonLd(locale),
+  buildProjectsJsonLd(locale),
+  buildServicesJsonLd(locale),
 ];
 const jsonLd = toJsonLd([
   ...generatedStructuredData,
@@ -53,11 +55,6 @@ const jsonLd = toJsonLd([
 
 <title>{titleText}</title>
 <meta name="description" content={descriptionText} />
-{
-  keywordsText.length > 0 && (
-    <meta name="keywords" content={keywordsText} />
-  )
-}
 <meta name="robots" content={robots} />
 {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
