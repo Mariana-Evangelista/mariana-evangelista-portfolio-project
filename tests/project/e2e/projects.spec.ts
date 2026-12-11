@@ -15,10 +15,27 @@ interface ProjectLinkRecord {
   label?: string;
 }
 
+interface ProjectMetric {
+  label: string;
+  score: number;
+  description: string;
+}
+
+type ProjectCaseStudyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "metrics"; items: ProjectMetric[] };
+
+interface ProjectCaseStudy {
+  title: string;
+  blocks: ProjectCaseStudyBlock[];
+}
+
 interface ProjectRecord {
   id: string;
   title: string;
   description: string;
+  caseStudy?: ProjectCaseStudy;
   image: string;
   video?: string;
   videoPoster?: string;
@@ -29,6 +46,20 @@ interface ProjectRecord {
 const records = projectsData as unknown as Record<Locale, ProjectRecord[]>;
 
 const hostOf = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
+
+const caseStudyChars = (caseStudy: ProjectCaseStudy): number =>
+  [
+    caseStudy.title,
+    ...caseStudy.blocks.flatMap((block) =>
+      block.type === "metrics"
+        ? block.items.flatMap((item) => [
+            item.label,
+            String(item.score),
+            item.description,
+          ])
+        : [block.text],
+    ),
+  ].join(" ").length;
 
 const imageStem = (image: string): string =>
   (image.replace(/\\/g, "/").split("/").pop() ?? image).replace(/\.[^.]+$/, "");
@@ -55,7 +86,9 @@ test.describe("projects", () => {
       await expect(
         card.getByRole("heading", { level: 3 }),
       ).toHaveText(project.title);
-      await expect(card.locator("p")).toHaveText(project.description);
+      await expect(card.locator("[data-project-description]")).toHaveText(
+        project.description,
+      );
 
       const image = card.locator("[data-project-image]");
       await expect(image).toHaveAttribute("alt", project.title);
@@ -122,12 +155,145 @@ test.describe("projects", () => {
       await expect(card.getByRole("heading", { level: 3 })).toHaveText(
         project.title,
       );
-      await expect(card.locator("p")).toHaveText(project.description);
+      await expect(card.locator("[data-project-description]")).toHaveText(
+        project.description,
+      );
       await expect(card.locator("[data-project-image]")).toHaveAttribute("alt", project.title);
       await expect(
         card.locator("[data-project-tag]"),
         `tags of "${enProject.id}" should switch locale`,
       ).toHaveText(project.tags);
+    }
+  });
+
+  test("renders the case study only for projects that declare one", async ({
+    page,
+  }) => {
+    for (const project of records.en) {
+      const details = page.locator(
+        `[data-project-id="${project.id}"] [data-project-case-study]`,
+      );
+
+      await expect(details).toHaveCount(project.caseStudy ? 1 : 0);
+    }
+  });
+
+  test("keeps the case study collapsed until the visitor opens it", async ({
+    page,
+  }) => {
+    const project = records.en.find((entry) => entry.caseStudy);
+    const caseStudy = project?.caseStudy;
+
+    if (!project || !caseStudy) {
+      test.skip(true, "No project declares a case study.");
+      return;
+    }
+
+    const card = page.locator(`[data-project-id="${project.id}"]`);
+    const details = card.locator("[data-project-case-study]");
+    const summary = details.locator("summary");
+
+    await expect(details).not.toHaveAttribute("open", "");
+    await expect(summary).toContainText(projectsCopy.en.readCaseStudy);
+    await expect(
+      card.locator("[data-project-case-study-title]"),
+    ).toBeHidden();
+
+    await summary.click();
+
+    await expect(details).toHaveAttribute("open", "");
+    await expect(
+      card.locator("[data-project-case-study-title]"),
+    ).toHaveText(caseStudy.title);
+
+    const headings = caseStudy.blocks.flatMap((block) =>
+      block.type === "heading" ? [block.text] : [],
+    );
+    const paragraphs = caseStudy.blocks.flatMap((block) =>
+      block.type === "paragraph" ? [block.text] : [],
+    );
+    const metrics = caseStudy.blocks.flatMap((block) =>
+      block.type === "metrics" ? block.items : [],
+    );
+
+    await expect(
+      card.locator("[data-project-case-study-heading]"),
+    ).toHaveText(headings);
+    await expect(
+      card.locator("[data-project-case-study-paragraph]"),
+    ).toHaveText(paragraphs);
+
+    const metricItems = card.locator("[data-project-metric]");
+
+    await expect(metricItems).toHaveCount(metrics.length);
+
+    for (const [index, metric] of metrics.entries()) {
+      const item = metricItems.nth(index);
+
+      await expect(item.locator("[data-metric-label]")).toHaveText(
+        metric.label,
+      );
+      await expect(item.locator("[data-metric-score]")).toHaveText(
+        String(metric.score),
+      );
+      await expect(item.locator("[data-metric-description]")).toHaveText(
+        metric.description,
+      );
+    }
+  });
+
+  test("renders the case study in the selected locale", async ({ page }) => {
+    await gotoPage(page, "/pt-br/");
+
+    const project = records["pt-BR"].find((entry) => entry.caseStudy);
+    const caseStudy = project?.caseStudy;
+
+    if (!project || !caseStudy) {
+      test.skip(true, "No project declares a case study.");
+      return;
+    }
+
+    const card = page.locator(`[data-project-id="${project.id}"]`);
+    const summary = card.locator("[data-project-case-study] summary");
+
+    await expect(summary).toContainText(projectsCopy["pt-BR"].readCaseStudy);
+
+    await summary.click();
+
+    await expect(
+      card.locator("[data-project-case-study-title]"),
+    ).toHaveText(caseStudy.title);
+    await expect(
+      card.locator("[data-project-case-study-heading]").first(),
+    ).toHaveText(
+      caseStudy.blocks.find((block) => block.type === "heading")?.text ?? "",
+    );
+  });
+
+  test("keeps the English and Portuguese case studies close in length", () => {
+    for (const project of records.en) {
+      if (!project.caseStudy) continue;
+
+      const ptProject = records["pt-BR"].find(
+        (entry) => entry.id === project.id,
+      );
+
+      if (!ptProject?.caseStudy) {
+        throw new Error(`missing pt-BR case study for ${project.id}`);
+      }
+
+      const ratio =
+        caseStudyChars(project.caseStudy) /
+        caseStudyChars(ptProject.caseStudy);
+
+      expect(
+        ratio,
+        `${project.id} EN/PT character ratio`,
+      ).toBeGreaterThanOrEqual(0.95);
+      expect(
+        ratio,
+        `${project.id} EN/PT character ratio`,
+      ).toBeLessThanOrEqual(1.05);
     }
   });
 

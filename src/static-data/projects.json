@@ -21,7 +21,77 @@
           "type": "website",
           "url": "https://lumestudio.mevangelista.com"
         }
-      ]
+      ],
+      "caseStudy": {
+        "title": "Lume Studio — uma presença digital que facilita o primeiro passo",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "O Lume Studio é um projeto conceitual de landing page para um estúdio boutique de Pilates. A proposta parte de uma situação comum: uma pessoa se interessa pelo estúdio nas redes sociais, mas precisa enviar mensagens para descobrir informações básicas antes de decidir se quer agendar."
+          },
+          {
+            "type": "paragraph",
+            "text": "A página reúne em um só lugar os formatos de aula, os preços, a apresentação dos instrutores, as orientações para a primeira visita e as respostas às dúvidas frequentes. Os convites para agendar aparecem ao longo da experiência, para que a próxima ação esteja sempre fácil de encontrar. O conteúdo foi pensado especialmente para quem nunca fez Pilates e quer saber o que esperar antes de marcar uma aula."
+          },
+          {
+            "type": "heading",
+            "text": "Conteúdo fácil de atualizar, site leve para visitar"
+          },
+          {
+            "type": "paragraph",
+            "text": "O projeto combina Astro com Sanity: a equipe edita textos e imagens em um painel de conteúdo, enquanto a página pública é gerada como um site estático. Antes de publicar, é possível revisar o rascunho em uma prévia visual, comparar as mudanças com o conteúdo publicado e acompanhar cada etapa da publicação."
+          },
+          {
+            "type": "paragraph",
+            "text": "Quando uma atualização é aprovada, uma pipeline automatizada valida o conteúdo, executa verificações e testes, gera o site e o publica. Essa abordagem permite manter o conteúdo editável sem fazer o site depender do CMS a cada visita. O resultado é uma experiência pública simples de acessar e um processo de atualização mais organizado."
+          },
+          {
+            "type": "heading",
+            "text": "Métricas de qualidade"
+          },
+          {
+            "type": "paragraph",
+            "text": "Os testes registrados mostram pontuação 100 no Lighthouse para Performance, Acessibilidade, Boas práticas e SEO, tanto em desktop quanto em dispositivos móveis. O relatório de acessibilidade WCAG também marcou 100/100, sem falhas automáticas nos critérios A e AA verificados."
+          },
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "label": "Performance",
+                "score": 100,
+                "description": "indica que a página carregou e respondeu rapidamente nas condições do teste. Uma experiência ágil ajuda a evitar que visitantes desistam enquanto esperam, principalmente em conexões e dispositivos móveis."
+              },
+              {
+                "label": "Acessibilidade",
+                "score": 100,
+                "description": "mostra que as verificações automatizadas avaliaram positivamente aspectos como estrutura da página e uso por diferentes pessoas. Isso ajuda a tornar as informações e ações mais acessíveis."
+              },
+              {
+                "label": "Boas práticas",
+                "score": 100,
+                "description": "indica que o site passou nas verificações dessa categoria do Lighthouse, relacionadas à implementação e à experiência segura e consistente."
+              },
+              {
+                "label": "SEO",
+                "score": 100,
+                "description": "mostra que a página atende aos critérios técnicos avaliados pelo Lighthouse, como metadados e organização do conteúdo. Isso cria uma boa base técnica para mecanismos de busca entenderem a página."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Em conjunto, essas pontuações mostram uma página tecnicamente bem preparada: rápida, acessível, alinhada às boas práticas e estruturada para mecanismos de busca. Esses atributos ajudam a oferecer uma experiência de qualidade e fortalecem a presença digital do negócio."
+          },
+          {
+            "type": "heading",
+            "text": "Um caminho mais claro para agendar"
+          },
+          {
+            "type": "paragraph",
+            "text": "O Lume Studio demonstra como uma página objetiva pode responder às dúvidas mais comuns, apresentar a oferta com clareza e facilitar o contato. É um projeto de portfólio que reúne estratégia de conteúdo, desenvolvimento web e um fluxo editorial preparado para manter as informações atualizadas."
+          }
+        ]
+      }
     },
     {
       "id": "quimera",
@@ -75,7 +145,77 @@
           "type": "website",
           "url": "https://lumestudio.mevangelista.com"
         }
-      ]
+      ],
+      "caseStudy": {
+        "title": "Lume Studio — a digital presence that makes the first step easier",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Lume Studio is a conceptual landing page project for a boutique Pilates studio. The idea starts from a common situation: someone discovers the studio on social media but has to send direct messages to find out basic information before deciding whether they want to book."
+          },
+          {
+            "type": "paragraph",
+            "text": "The page brings together the class formats, pricing, instructor profiles, first-visit guidance, and answers to frequently asked questions in one place. Booking invitations appear at several points throughout the experience, so the next action is always easy to find. The content was written especially for people who have never done Pilates and want to know what to expect before scheduling a class."
+          },
+          {
+            "type": "heading",
+            "text": "Content that is easy to update, a site that is light to visit"
+          },
+          {
+            "type": "paragraph",
+            "text": "The project combines Astro with Sanity: the team edits text and images in a content panel, while the public page is generated as a static site. Before publishing, it is possible to review the draft version in a visual preview, compare changes with the published content, and follow each stage of the publishing process."
+          },
+          {
+            "type": "paragraph",
+            "text": "When an update is approved, an automated pipeline validates the content, runs checks and tests, builds the site, and publishes it. This approach keeps the content editable without making the site depend on the CMS on every visit. The result is a public experience that is simple to access and a more organized process for updating the site."
+          },
+          {
+            "type": "heading",
+            "text": "Quality metrics"
+          },
+          {
+            "type": "paragraph",
+            "text": "The recorded tests show a score of 100 in Lighthouse for Performance, Accessibility, Best Practices, and SEO, on both desktop and mobile devices alike. The WCAG accessibility report also scored 100/100, with no automatic failures detected in the verified A and AA criteria."
+          },
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "label": "Performance",
+                "score": 100,
+                "description": "indicates that the page loaded and responded quickly under the test conditions. A fast experience helps prevent visitors from giving up while they wait, especially on mobile connections and devices."
+              },
+              {
+                "label": "Accessibility",
+                "score": 100,
+                "description": "shows that automated checks positively evaluated aspects such as page structure and use by different people. This helps make information and actions more accessible."
+              },
+              {
+                "label": "Best Practices",
+                "score": 100,
+                "description": "indicates that the site passed the checks in this Lighthouse category, related to implementation and a safe, consistent experience."
+              },
+              {
+                "label": "SEO",
+                "score": 100,
+                "description": "shows that the page meets the technical criteria evaluated by Lighthouse, such as metadata and content organization. This creates a good technical foundation for search engines to understand and rank the page."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Together, these scores show a technically well-prepared page: fast, accessible, aligned with best practices, and structured for search engines. These attributes help deliver a high-quality experience and strengthen the business's digital presence."
+          },
+          {
+            "type": "heading",
+            "text": "A clearer path to booking"
+          },
+          {
+            "type": "paragraph",
+            "text": "Lume Studio demonstrates how an objective page can answer the most common questions, present the offer clearly, and make contact easier. It is a portfolio project that combines content strategy, web development, and an editorial workflow that is prepared to keep all information up to date."
+          }
+        ]
+      }
     },
     {
       "id": "quimera",

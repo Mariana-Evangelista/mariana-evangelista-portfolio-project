@@ -3,10 +3,14 @@
 import ProjectCard from "./ProjectCard.astro";
 import ProjectsHeader from "./ProjectsHeader.astro";
 import { buildProjectEntries } from "./utils/entries";
+import type { ProjectsData } from "../../types/projects";
 import projectsData from "../../static-data/projects.json";
 import SectionDivider from "../ui/SectionDivider.astro";
 
-const projects = buildProjectEntries(projectsData, Astro.locals.locale);
+const projects = buildProjectEntries(
+  projectsData as ProjectsData,
+  Astro.locals.locale,
+);
 ---
 
 <div id="projects" class="relative overflow-x-clip bg-surface-canvas">

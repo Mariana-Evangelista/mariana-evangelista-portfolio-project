@@ -145,11 +145,16 @@ const buildEntry = (
   const title = localizedPair(en.title, ptBR.title, locale);
   const video = en.video ?? ptBR.video;
   const videoPoster = en.videoPoster ?? ptBR.videoPoster;
+  const caseStudy =
+    locale === "pt-BR"
+      ? (ptBR.caseStudy ?? en.caseStudy)
+      : (en.caseStudy ?? ptBR.caseStudy);
 
   return {
     id: en.id,
     title,
     description: localizedPair(en.description, ptBR.description, locale),
+    ...(caseStudy ? { caseStudy } : {}),
     image: resolveImage(en.image || ptBR.image),
     imageAlt: title.text,
     imageAltAttrs: {

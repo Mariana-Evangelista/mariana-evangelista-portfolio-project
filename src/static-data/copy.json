@@ -99,11 +99,13 @@
     "projects": {
       "en": {
         "heading": "Projects",
-        "watchVideo": "Watch video"
+        "watchVideo": "Watch video",
+        "readCaseStudy": "Read case study"
       },
       "pt-BR": {
         "heading": "Projetos",
-        "watchVideo": "Assistir vídeo"
+        "watchVideo": "Assistir vídeo",
+        "readCaseStudy": "Ler estudo de caso"
       }
     },
     "contact-me": {
