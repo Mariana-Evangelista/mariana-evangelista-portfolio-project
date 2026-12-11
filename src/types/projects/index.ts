@@ -24,10 +24,18 @@ export interface ProjectMetric {
   description: string;
 }
 
+export interface ProjectListItem {
+
+  label?: string;
+
+  text: string;
+}
+
 export type ProjectCaseStudyBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
-  | { type: "metrics"; items: ProjectMetric[] };
+  | { type: "metrics"; items: ProjectMetric[] }
+  | { type: "list"; items: ProjectListItem[] };
 
 export interface ProjectCaseStudy {
 

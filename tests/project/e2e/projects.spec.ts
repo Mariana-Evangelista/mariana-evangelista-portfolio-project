@@ -21,10 +21,16 @@ interface ProjectMetric {
   description: string;
 }
 
+interface ProjectListItem {
+  label?: string;
+  text: string;
+}
+
 type ProjectCaseStudyBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
-  | { type: "metrics"; items: ProjectMetric[] };
+  | { type: "metrics"; items: ProjectMetric[] }
+  | { type: "list"; items: ProjectListItem[] };
 
 interface ProjectCaseStudy {
   blocks: ProjectCaseStudyBlock[];
@@ -59,7 +65,9 @@ const caseStudyChars = (project: ProjectRecord): number =>
             String(item.score),
             item.description,
           ])
-        : [block.text],
+        : block.type === "list"
+          ? block.items.flatMap((item) => [item.label ?? "", item.text])
+          : [block.text],
     ),
   ].join(" ").length;
 
@@ -321,6 +329,55 @@ test.describe("projects", () => {
     );
     await expect(card.locator("[data-project-metric]")).toHaveCount(
       metrics.length,
+    );
+  });
+
+  test("renders the Quimera case study with its section lists", async ({
+    page,
+  }) => {
+    const project = records.en.find((entry) => entry.id === "quimera");
+    const caseStudy = project?.caseStudy;
+
+    if (!project || !caseStudy) {
+      test.skip(true, "Quimera has no case study.");
+      return;
+    }
+
+    const card = page.locator(`[data-project-id="${project.id}"]`);
+    const headings = caseStudy.blocks.flatMap((block) =>
+      block.type === "heading" ? [block.text] : [],
+    );
+    const listItems = caseStudy.blocks.flatMap((block) =>
+      block.type === "list" ? block.items : [],
+    );
+    const renderedItems = card.locator("[data-project-list-item]");
+
+    await expect(card.locator("[data-project-subtitle]")).toHaveText(
+      project.subtitle ?? "",
+    );
+    await expect(
+      card.locator("[data-project-case-study-heading]"),
+    ).toHaveText(headings);
+    await expect(renderedItems).toHaveCount(listItems.length);
+
+    for (const [index, item] of listItems.entries()) {
+      const rendered = renderedItems.nth(index);
+
+      if (item.label) {
+        await expect(rendered.locator("[data-list-label]")).toHaveText(
+          item.label,
+        );
+      } else {
+        await expect(rendered.locator("[data-list-label]")).toHaveCount(0);
+      }
+
+      await expect(rendered.locator("[data-list-text]")).toHaveText(item.text);
+    }
+
+    await gotoPage(page, "/pt-br/");
+
+    await expect(card.locator("[data-project-subtitle]")).toHaveText(
+      records["pt-BR"].find((entry) => entry.id === project.id)?.subtitle ?? "",
     );
   });
 

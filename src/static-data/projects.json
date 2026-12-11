@@ -91,16 +91,20 @@
         ]
       }
     },
-    {
+        {
       "id": "quimera",
       "title": "Quimera",
       "description": [
-        "Plataforma de experimentos interativos para aulas de medicina veterinária, com área do professor, acompanhamento dos alunos e relatórios."
+        "Em aulas expositivas, o professor muitas vezes só descobre onde a turma errou quando chega a prova. O Quimera resolve isso: transforma casos clínicos veterinários em uma atividade colaborativa, em que cada aluno responde pelo próprio celular e o professor enxerga as dificuldades da turma na hora, a tempo de discutir e ajustar a aula."
       ],
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
-      "tags": ["EdTech", "UI/UX", "Dashboard"],
+      "tags": [
+        "EdTech",
+        "UI/UX",
+        "Dashboard"
+      ],
       "links": [
         {
           "type": "github",
@@ -116,7 +120,99 @@
           "type": "website",
           "url": "https://quimera.mevangelista.com"
         }
-      ]
+      ],
+      "subtitle": "Sala de aula interativa para estudo de Fisiologia Animal",
+      "caseStudy": {
+        "blocks": [
+          {
+            "type": "heading",
+            "text": "Como funciona"
+          },
+          {
+            "type": "paragraph",
+            "text": "O professor escolhe um experimento e cria uma sala com um PIN de 6 caracteres. Os alunos entram só com o PIN, sem cadastro e sem matrícula, e aguardam na sala de espera. Com todos presentes, o professor libera o envio de respostas. Os alunos leem o conteúdo e o caso clínico e respondem às questões. Enquanto isso, o professor acompanha as respostas chegando e os gráficos mudando em tempo real. No fim, ele libera os resultados: cada aluno vê o gabarito e o próprio desempenho, e a turma discute os erros mais comuns."
+          },
+          {
+            "type": "paragraph",
+            "text": "Esses dois \"interruptores\" do professor (envio e resultados) são uma escolha pedagógica: dão tempo para todos entrarem e permitem que os alunos troquem ideias antes de responder."
+          },
+          {
+            "type": "heading",
+            "text": "O que o professor pode fazer"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "Criar, editar e excluir experimentos a partir de modelos prontos"
+              },
+              {
+                "text": "Filtrar e ordenar a lista de experimentos"
+              },
+              {
+                "text": "Controlar a sala: status da atividade, liberação de envio e de resultados"
+              },
+              {
+                "text": "Acompanhar um painel ao vivo com gráficos e indicadores, como total de respostas e nota média"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Experimentos disponíveis"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "label": "Perda de Água Corporal",
+                "text": "como a perda de água afeta o organismo e quais mecanismos mantêm o equilíbrio hídrico."
+              },
+              {
+                "label": "Controle Glicêmico",
+                "text": "como os hormônios regulam a glicose no sangue e como se diagnostica o Diabetes Mellitus, a partir de um caso clínico canino."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Pensado para o uso real em sala"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "label": "Feito para celular",
+                "text": "a interface é responsiva e projetada para os alunos usarem no telefone durante a aula."
+              },
+              {
+                "label": "Tudo sincronizado",
+                "text": "entradas, andamento da atividade e novas respostas aparecem instantaneamente, com tratamento de quedas de conexão."
+              },
+              {
+                "label": "Sem ações fora de ordem",
+                "text": "o professor não consegue, por exemplo, liberar resultados antes de abrir as respostas. O erro simplesmente não existe na interface."
+              },
+              {
+                "label": "Fácil de expandir",
+                "text": "novos experimentos podem ser adicionados com baixo custo, e o conteúdo educativo pode ser editado sem mexer no código."
+              },
+              {
+                "label": "Publicação confiável",
+                "text": "mais de 20 cenários de teste automatizados rodam antes de cada atualização, e só o que passa nos testes vai ao ar."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Origem e evolução"
+          },
+          {
+            "type": "paragraph",
+            "text": "O Quimera teve origem em um projeto de iniciação científica e evoluiu de um protótipo com um experimento para uma plataforma com múltiplas atividades e ferramentas de gestão. Essa evolução incorporou melhorias na interface, acompanhamento em tempo real e validações automatizadas, com o objetivo de aproximar a aplicação das necessidades de uso em aulas reais."
+          }
+        ]
+      }
     }
   ],
   "en": [
@@ -211,16 +307,20 @@
         ]
       }
     },
-    {
+        {
       "id": "quimera",
       "title": "Quimera",
       "description": [
-        "Interactive experiment platform for veterinary medicine classes, with a teacher dashboard, student progress, and reports."
+        "In traditional lecture-based classes, teachers often only discover where the class went wrong when the exam arrives. Quimera solves this: it turns veterinary clinical cases into a collaborative activity, where each student answers on their own phone and the teacher can see the class's difficulties in real time, with time to discuss and adjust the lesson."
       ],
       "image": "src/assets/projects/quimera.webp",
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
-      "tags": ["EdTech", "UI/UX", "Dashboard"],
+      "tags": [
+        "EdTech",
+        "UI/UX",
+        "Dashboard"
+      ],
       "links": [
         {
           "type": "github",
@@ -236,7 +336,99 @@
           "type": "website",
           "url": "https://quimera.mevangelista.com"
         }
-      ]
+      ],
+      "subtitle": "Interactive classroom for studying Animal Physiology",
+      "caseStudy": {
+        "blocks": [
+          {
+            "type": "heading",
+            "text": "How it works"
+          },
+          {
+            "type": "paragraph",
+            "text": "The teacher selects an experiment and creates a room with a 6-character PIN. Students join using only the PIN, without signing up or enrolling, and wait in the waiting room. Once all students are present, the teacher opens answer submission. Students read the content and the clinical case and answer the questions. In the meantime, the teacher watches answers arrive and charts change in real time. At the end of the activity, the teacher releases the results: each student sees the answer key and their own performance, and the class discusses the most common mistakes."
+          },
+          {
+            "type": "paragraph",
+            "text": "These two teacher \"switches\" (submission and results) are a pedagogical choice: they give everyone time to join and allow students to exchange ideas before answering."
+          },
+          {
+            "type": "heading",
+            "text": "What the teacher can do"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "Create, edit, and delete experiments using ready-made templates"
+              },
+              {
+                "text": "Filter and sort the experiment list"
+              },
+              {
+                "text": "Control the room: activity status, answer submission, and result release"
+              },
+              {
+                "text": "Follow a live dashboard with charts and indicators such as total responses and average score"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Available experiments"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "label": "Body Water Loss",
+                "text": "how water loss affects the body and which mechanisms maintain fluid balance."
+              },
+              {
+                "label": "Glycemic Control",
+                "text": "how hormones regulate blood glucose and how Diabetes Mellitus is diagnosed, based on a canine clinical case."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Designed for real-world classroom use"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "label": "Made for mobile",
+                "text": "the interface is responsive and designed for students to use on their phones during class."
+              },
+              {
+                "label": "Everything synchronized",
+                "text": "joins, activity progress, and new answers appear instantly, with handling for connection drops."
+              },
+              {
+                "label": "No out-of-order actions",
+                "text": "the teacher cannot, for example, release results before opening answers. The error simply does not exist in the interface."
+              },
+              {
+                "label": "Easy to expand",
+                "text": "new experiments can be added at low cost, and educational content can be edited without touching the code."
+              },
+              {
+                "label": "Reliable publishing process",
+                "text": "more than 20 automated test scenarios are run before every update, and only what passes the tests goes live."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Origin and evolution"
+          },
+          {
+            "type": "paragraph",
+            "text": "Quimera began as a scientific initiation project and evolved from a prototype with one experiment into a platform with multiple activities and management tools. This evolution incorporated interface improvements, real-time tracking, and automated validations, aiming to bring the application closer to the needs of real classroom use."
+          }
+        ]
+      }
     }
   ]
 }

@@ -127,6 +127,35 @@ const sectionLabelClass =
             );
           }
 
+          if (block.type === "list") {
+            return (
+              <ul
+                data-project-case-study-list
+                class="mt-2 flex list-disc flex-col gap-2 pl-5 first:mt-0"
+              >
+                {block.items.map((item) => (
+                  <li
+                    data-project-list-item
+                    class="pl-1 font-body text-sm leading-relaxed text-content-muted text-pretty sm:text-base"
+                  >
+                    {item.label && (
+                      <>
+                        <span
+                          data-list-label
+                          class="font-medium text-content-primary"
+                        >
+                          {item.label}
+                        </span>
+                        <span aria-hidden="true">: </span>
+                      </>
+                    )}
+                    <span data-list-text>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+          }
+
           return (
             <p
               data-project-case-study-paragraph
