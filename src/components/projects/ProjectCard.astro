@@ -10,8 +10,6 @@ const locale = Astro.locals.locale;
 const videoLabel = localizedText(projectsCopy, "watchVideo", locale).text;
 const caseStudy = project.caseStudy;
 const videoAriaLabel = project.title.text + ": " + videoLabel;
-const leadParagraphClass =
-  "mt-2 font-body text-base leading-relaxed text-content-primary text-pretty sm:text-lg";
 const bodyParagraphClass =
   "mt-2 font-body text-sm leading-relaxed text-content-muted text-pretty sm:text-base";
 const sectionLabelClass =
@@ -41,116 +39,104 @@ const sectionLabelClass =
   </div>
 
   <div class="mt-4 w-full max-w-3xl">
-    <h3
-      class="font-body text-2xl font-semibold leading-tight text-content-primary text-balance sm:text-3xl"
-    >
+    <h3 class="font-body text-2xl font-semibold leading-tight text-content-primary text-balance sm:text-3xl">
       <span {...project.title.attrs}>{project.title.text}</span>
     </h3>
 
-    {
-      project.subtitle && (
-        <p
-          data-project-subtitle
-          class="mt-1 font-body text-base font-medium leading-snug text-technology-primary text-pretty sm:text-lg"
-        >
-          <span {...project.subtitle.attrs}>{project.subtitle.text}</span>
-        </p>
-      )
-    }
+    {project.subtitle && (
+      <p
+        data-project-subtitle
+        class="mt-1 font-body text-base font-medium leading-snug text-content-primary text-pretty sm:text-lg"
+      >
+        <span {...project.subtitle.attrs}>{project.subtitle.text}</span>
+      </p>
+    )}
 
     <ul class="mt-3 flex flex-wrap gap-2">
-      {
-        project.tags.map((tag) => (
-          <li
-            data-project-tag
-            class="rounded-full bg-technology-primary px-2 py-1 font-body text-xs leading-none text-surface-canvas"
-          >
-            <span translate="no" {...tag.attrs}>
-              {tag.text}
-            </span>
-          </li>
-        ))
-      }
+      {project.tags.map((tag) => (
+        <li
+          data-project-tag
+          class="rounded-full bg-technology-primary px-2 py-1 font-body text-xs leading-none text-surface-canvas"
+        >
+          <span translate="no" {...tag.attrs}>
+            {tag.text}
+          </span>
+        </li>
+      ))}
     </ul>
 
-    {
-      project.description.map((paragraph, index) => (
-        <p
-          data-project-description
-          class={index === 0 ? leadParagraphClass : bodyParagraphClass}
-        >
-          <span {...paragraph.attrs}>{paragraph.text}</span>
-        </p>
-      ))
-    }
+    {project.description.map((paragraph) => (
+      <p data-project-description class={bodyParagraphClass}>
+        <span {...paragraph.attrs}>{paragraph.text}</span>
+      </p>
+    ))}
 
     <ul class="mt-2 flex flex-col gap-1">
-      {project.links.map((link) => <ProjectLink link={link} />)}
+      {project.links.map((link) => (
+        <ProjectLink link={link} />
+      ))}
     </ul>
 
-    {
-      caseStudy && (
-        <div data-project-case-study class="mt-2 flex flex-col">
-          {caseStudy.blocks.map((block) => {
-            if (block.type === "heading") {
-              return (
-                <h4
-                  data-project-case-study-heading
-                  class={sectionLabelClass}
-                >
-                  <span
-                    aria-hidden="true"
-                    class="h-px w-8 shrink-0 bg-technology-primary/60"
-                  />
-                  <span>{block.text}</span>
-                </h4>
-              );
-            }
-
-            if (block.type === "metrics") {
-              return (
-                <ul
-                  data-project-case-study-metrics
-                  class="mt-2 flex list-disc flex-col gap-2 pl-5 first:mt-0"
-                >
-                  {block.items.map((item) => (
-                    <li
-                      data-project-metric
-                      class="pl-1 font-body text-sm leading-relaxed text-content-muted text-pretty marker:text-technology-primary sm:text-base"
-                    >
-                      <span
-                        data-metric-label
-                        translate="no"
-                        class="font-medium text-content-primary"
-                      >
-                        {item.label}
-                      </span>
-                      <span aria-hidden="true"> — </span>
-                      <span
-                        data-metric-score
-                        class="font-medium text-content-primary tabular-nums"
-                      >
-                        {item.score}
-                      </span>
-                      <span aria-hidden="true">: </span>
-                      <span data-metric-description>{item.description}</span>
-                    </li>
-                  ))}
-                </ul>
-              );
-            }
-
+    {caseStudy && (
+      <div data-project-case-study class="mt-2 flex flex-col">
+        {caseStudy.blocks.map((block) => {
+          if (block.type === "heading") {
             return (
-              <p
-                data-project-case-study-paragraph
-                class:list={[bodyParagraphClass, "first:mt-0"]}
-              >
-                {block.text}
-              </p>
+              <h4 data-project-case-study-heading class={sectionLabelClass}>
+                <span
+                  aria-hidden="true"
+                  class="h-px w-8 shrink-0 bg-action-primary"
+                />
+                <span class="font-medium text-action-primary">
+                  {block.text}
+                </span>
+              </h4>
             );
-          })}
-        </div>
-      )
-    }
+          }
+
+          if (block.type === "metrics") {
+            return (
+              <ul
+                data-project-case-study-metrics
+                class="mt-2 flex list-disc flex-col gap-2 pl-5 first:mt-0"
+              >
+                {block.items.map((item) => (
+                  <li
+                    data-project-metric
+                    class="pl-1 font-body text-sm leading-relaxed text-content-muted text-pretty sm:text-base"
+                  >
+                    <span
+                      data-metric-label
+                      translate="no"
+                      class="font-medium text-content-primary"
+                    >
+                      {item.label}
+                    </span>
+                    <span aria-hidden="true"> — </span>
+                    <span
+                      data-metric-score
+                      class="font-medium text-content-primary tabular-nums"
+                    >
+                      {item.score}
+                    </span>
+                    <span aria-hidden="true">: </span>
+                    <span data-metric-description>{item.description}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+          }
+
+          return (
+            <p
+              data-project-case-study-paragraph
+              class:list={[bodyParagraphClass, "first:mt-0"]}
+            >
+              {block.text}
+            </p>
+          );
+        })}
+      </div>
+    )}
   </div>
 </article>

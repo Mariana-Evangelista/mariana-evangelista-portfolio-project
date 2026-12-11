@@ -11,7 +11,14 @@
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
-      "tags": ["Design Web", "UI/UX", "Landing Page"],
+      "tags": [
+        "Landing Page",
+        "Astro",
+        "TypeScript",
+        "Tailwind CSS",
+        "Sanity",
+        "CMS"
+      ],
       "links": [
         {
           "type": "github",
@@ -124,7 +131,14 @@
       "image": "src/assets/projects/lume-studio.webp",
       "video": "src/assets/videos/lume-studio.mp4",
       "videoPoster": "src/assets/videos/lume-studio-poster.webp",
-      "tags": ["Web Design", "UI/UX", "Landing Page"],
+      "tags": [
+        "Landing Page",
+        "Astro",
+        "TypeScript",
+        "Tailwind CSS",
+        "Sanity",
+        "CMS"
+      ],
       "links": [
         {
           "type": "github",

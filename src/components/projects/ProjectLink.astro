@@ -1,5 +1,4 @@
 ---
-
 import type { ProjectLinkProps } from "../../types/projects";
 import { projectLinkIcon } from "./utils/link-icons";
 
@@ -15,7 +14,7 @@ const linkLabel = `${link.label ?? link.type}: ${link.host}`;
     aria-label={linkLabel}
     data-project-link={link.type}
     target="_blank"
-    class="inline-flex min-w-0 items-center gap-2 font-body text-sm leading-snug text-action-primary underline decoration-action-primary/50 underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover focus-visible:text-action-hover focus-visible:decoration-action-hover sm:text-base"
+    class="inline-flex min-w-0 items-center gap-2 font-body text-sm leading-snug text-content-primary underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover focus-visible:text-action-hover focus-visible:decoration-action-hover sm:text-base"
   >
     <span
       data-link-icon={link.type}
@@ -24,6 +23,8 @@ const linkLabel = `${link.label ?? link.type}: ${link.host}`;
     >
       <LinkIcon className="size-2.5" aria-hidden="true" focusable="false" />
     </span>
-    <span class="wrap-break-word" translate="no">{linkText}</span>
+    <span class="wrap-break-word" translate="no">
+      {linkText}
+    </span>
   </a>
 </li>
