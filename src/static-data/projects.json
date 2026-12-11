@@ -137,6 +137,10 @@
             "text": "Esses dois \"interruptores\" do professor (envio e resultados) são uma escolha pedagógica: dão tempo para todos entrarem e permitem que os alunos troquem ideias antes de responder."
           },
           {
+            "type": "paragraph",
+            "text": "Na prática, o professor pode:"
+          },
+          {
             "type": "list",
             "items": [
               {
@@ -330,6 +334,10 @@
           {
             "type": "paragraph",
             "text": "These two teacher \"switches\" (submission and results) are a pedagogical choice: they give everyone time to join and allow students to exchange ideas before answering."
+          },
+          {
+            "type": "paragraph",
+            "text": "In practice, the teacher can:"
           },
           {
             "type": "list",
