@@ -40,6 +40,8 @@ export interface ProjectRecord {
 
   title: string;
 
+  subtitle?: string;
+
   description: string[];
 
   caseStudy?: ProjectCaseStudy;
@@ -87,6 +89,8 @@ export interface ProjectEntry {
   id: string;
 
   title: LocalizedText;
+
+  subtitle?: LocalizedText;
 
   description: LocalizedText[];
 

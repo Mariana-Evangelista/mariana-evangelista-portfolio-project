@@ -143,6 +143,7 @@ const buildEntry = (
   locale: Locale,
 ): ProjectEntry => {
   const title = localizedPair(en.title, ptBR.title, locale);
+  const subtitle = en.subtitle ?? ptBR.subtitle;
   const video = en.video ?? ptBR.video;
   const videoPoster = en.videoPoster ?? ptBR.videoPoster;
   const caseStudy =
@@ -153,6 +154,15 @@ const buildEntry = (
   return {
     id: en.id,
     title,
+    ...(subtitle
+      ? {
+          subtitle: localizedPair(
+            en.subtitle ?? subtitle,
+            ptBR.subtitle ?? subtitle,
+            locale,
+          ),
+        }
+      : {}),
     description: en.description.map((paragraph, index) =>
       localizedPair(
         paragraph,

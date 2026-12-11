@@ -33,6 +33,7 @@ interface ProjectCaseStudy {
 interface ProjectRecord {
   id: string;
   title: string;
+  subtitle?: string;
   description: string[];
   caseStudy?: ProjectCaseStudy;
   image: string;
@@ -49,6 +50,7 @@ const hostOf = (url: string): string => new URL(url).hostname.replace(/^www\./, 
 const caseStudyChars = (project: ProjectRecord): number =>
   [
     project.title,
+    project.subtitle ?? "",
     ...project.description,
     ...(project.caseStudy?.blocks ?? []).flatMap((block) =>
       block.type === "metrics"
@@ -86,6 +88,15 @@ test.describe("projects", () => {
       await expect(
         card.getByRole("heading", { level: 3 }),
       ).toHaveText(project.title);
+
+      const subtitle = card.locator("[data-project-subtitle]");
+
+      if (project.subtitle) {
+        await expect(subtitle).toHaveText(project.subtitle);
+      } else {
+        await expect(subtitle).toHaveCount(0);
+      }
+
       await expect(card.locator("[data-project-description]")).toHaveText(
         project.description,
       );
@@ -155,6 +166,15 @@ test.describe("projects", () => {
       await expect(card.getByRole("heading", { level: 3 })).toHaveText(
         project.title,
       );
+
+      const subtitle = card.locator("[data-project-subtitle]");
+
+      if (project.subtitle) {
+        await expect(subtitle).toHaveText(project.subtitle);
+      } else {
+        await expect(subtitle).toHaveCount(0);
+      }
+
       await expect(card.locator("[data-project-description]")).toHaveText(
         project.description,
       );
@@ -202,6 +222,8 @@ test.describe("projects", () => {
 
       return {
         title: positions("h3")[0] ?? -1,
+        subtitle: positions("[data-project-subtitle]")[0] ?? -1,
+        tags: positions("[data-project-tag]")[0] ?? -1,
         descriptions: positions("[data-project-description]"),
         link: positions("[data-project-link]")[0] ?? -1,
         caseStudy: positions("[data-project-case-study]")[0] ?? -1,
@@ -209,7 +231,22 @@ test.describe("projects", () => {
     });
 
     expect(order.title).toBeGreaterThanOrEqual(0);
+
+    if (project.subtitle) {
+      expect(
+        order.subtitle,
+        "subtitle should follow the title",
+      ).toBeGreaterThan(order.title);
+      expect(order.tags, "tags should follow the subtitle").toBeGreaterThan(
+        order.subtitle,
+      );
+    }
+
     expect(order.descriptions).toHaveLength(project.description.length);
+    expect(
+      Math.min(...order.descriptions),
+      "descriptions should follow the tags",
+    ).toBeGreaterThan(order.tags);
     expect(
       Math.max(...order.descriptions),
       "descriptions should come before the links",
