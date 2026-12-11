@@ -137,10 +137,6 @@
             "text": "Esses dois \"interruptores\" do professor (envio e resultados) são uma escolha pedagógica: dão tempo para todos entrarem e permitem que os alunos troquem ideias antes de responder."
           },
           {
-            "type": "heading",
-            "text": "O que o professor pode fazer"
-          },
-          {
             "type": "list",
             "items": [
               {
@@ -154,23 +150,6 @@
               },
               {
                 "text": "Acompanhar um painel ao vivo com gráficos e indicadores, como total de respostas e nota média"
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "text": "Experimentos disponíveis"
-          },
-          {
-            "type": "list",
-            "items": [
-              {
-                "label": "Perda de Água Corporal",
-                "text": "como a perda de água afeta o organismo e quais mecanismos mantêm o equilíbrio hídrico."
-              },
-              {
-                "label": "Controle Glicêmico",
-                "text": "como os hormônios regulam a glicose no sangue e como se diagnostica o Diabetes Mellitus, a partir de um caso clínico canino."
               }
             ]
           },
@@ -353,10 +332,6 @@
             "text": "These two teacher \"switches\" (submission and results) are a pedagogical choice: they give everyone time to join and allow students to exchange ideas before answering."
           },
           {
-            "type": "heading",
-            "text": "What the teacher can do"
-          },
-          {
             "type": "list",
             "items": [
               {
@@ -370,23 +345,6 @@
               },
               {
                 "text": "Follow a live dashboard with charts and indicators such as total responses and average score"
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "text": "Available experiments"
-          },
-          {
-            "type": "list",
-            "items": [
-              {
-                "label": "Body Water Loss",
-                "text": "how water loss affects the body and which mechanisms maintain fluid balance."
-              },
-              {
-                "label": "Glycemic Control",
-                "text": "how hormones regulate blood glucose and how Diabetes Mellitus is diagnosed, based on a canine clinical case."
               }
             ]
           },
