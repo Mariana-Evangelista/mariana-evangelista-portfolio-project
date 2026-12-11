@@ -143,11 +143,17 @@ test.describe("services", () => {
       expect(surface.fiberFilter).toContain("url(");
       expect(surface.sheetFilter).toContain("url(");
       expect(surface.fiberFilter).not.toBe(surface.sheetFilter);
+
+      await expect(band).toHaveCSS(
+        "background-color",
+        hexToRgb(colors["paper-fiber"]),
+      );
     } else {
       await expect(
         paper,
         "phones should replace the band with torn cards",
       ).toBeHidden();
+      await expect(band).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     }
 
     const arrow = asset(page, "services-arrow-illustration");

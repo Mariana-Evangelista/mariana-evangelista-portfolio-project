@@ -251,6 +251,11 @@
   }
 
   @media (min-width: 40rem) {
+    .torn-paper--band {
+      /* A real background lets automated contrast checks resolve the paper layer. */
+      background-color: var(--paper-edge);
+    }
+
     .torn-paper--card {
       width: auto;
       margin-inline: 0;
