@@ -91,7 +91,7 @@
         ]
       }
     },
-        {
+    {
       "id": "quimera",
       "title": "Quimera",
       "description": [
@@ -101,9 +101,15 @@
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
       "tags": [
+        "FullStack",
         "EdTech",
-        "UI/UX",
-        "Dashboard"
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.IO"
       ],
       "links": [
         {
@@ -290,7 +296,7 @@
         ]
       }
     },
-        {
+    {
       "id": "quimera",
       "title": "Quimera",
       "description": [
@@ -300,9 +306,15 @@
       "video": "src/assets/videos/quimera.mp4",
       "videoPoster": "src/assets/videos/quimera-poster.webp",
       "tags": [
+        "FullStack",
         "EdTech",
-        "UI/UX",
-        "Dashboard"
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.IO"
       ],
       "links": [
         {
