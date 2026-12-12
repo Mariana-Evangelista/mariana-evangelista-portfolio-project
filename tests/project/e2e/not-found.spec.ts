@@ -1,9 +1,32 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { gotoPage } from "../../utils/navigation";
 
 import { notFoundCopy } from "../../utils/copy";
 
 const X_SKETCH = "x-circle";
+
+const expectCenteredScope = async (
+  page: Page,
+  scope: "en" | "pt-BR",
+): Promise<void> => {
+  const panel = page.locator(`[data-not-found-scope="${scope}"]`);
+  await expect(panel).toHaveCSS("display", "flex");
+
+  const sheet = page.locator(
+    `[data-not-found-scope="${scope}"] .torn-paper`,
+  );
+  const box = await sheet.boundingBox();
+  const viewport = page.viewportSize();
+
+  expect(box).not.toBeNull();
+  expect(viewport).not.toBeNull();
+
+  if (!box || !viewport) return;
+
+  expect(
+    Math.abs(box.x + box.width / 2 - viewport.width / 2),
+  ).toBeLessThan(1);
+};
 
 test.describe("not found", () => {
   test("serves the localized English page with noindex", async ({ page }) => {
@@ -13,6 +36,7 @@ test.describe("not found", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator('[data-not-found-scope="en"]')).toBeVisible();
     await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeHidden();
+    await expectCenteredScope(page, "en");
     expect(await page.title()).toContain(notFoundCopy.en.title);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
       "content",
@@ -50,6 +74,7 @@ test.describe("not found", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeVisible();
     await expect(page.locator('[data-not-found-scope="en"]')).toBeHidden();
+    await expectCenteredScope(page, "pt-BR");
     expect(await page.title()).toContain(notFoundCopy["pt-BR"].title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
