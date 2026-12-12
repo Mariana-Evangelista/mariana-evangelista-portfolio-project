@@ -1,17 +1,32 @@
 ---
 import type { ProjectLinkProps } from "../../types/projects";
+import { getPageLocale, projectsCopy } from "../../i18n";
 import { projectLinkIcon } from "./utils/link-icons";
 
 const { link } = Astro.props as ProjectLinkProps;
+const locale = getPageLocale(Astro);
+const copy = projectsCopy[locale];
 const LinkIcon = projectLinkIcon(link.type);
-const linkText = link.label ?? link.host;
-const linkLabel = `${link.label ?? link.type}: ${link.host}`;
+
+const linkType = link.type.trim().toLowerCase();
+const actionLabel =
+  linkType === "github"
+    ? copy.repositoryLink
+    : linkType === "website" || linkType === "site" || linkType === "demo"
+      ? copy.liveProjectLink
+      : null;
+
+const linkText = actionLabel
+  ? link.label
+    ? `${actionLabel} (${link.label})`
+    : actionLabel
+  : (link.label ?? link.host);
 ---
 
 <li>
   <a
     href={link.url}
-    aria-label={linkLabel}
+    aria-label={linkText}
     data-project-link={link.type}
     target="_blank"
     class="inline-flex min-w-0 items-center gap-2 font-body text-sm leading-snug text-content-primary underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover focus-visible:text-action-hover focus-visible:decoration-action-hover sm:text-base"
@@ -23,7 +38,7 @@ const linkLabel = `${link.label ?? link.type}: ${link.host}`;
     >
       <LinkIcon className="size-2.5" aria-hidden="true" focusable="false" />
     </span>
-    <span class="wrap-break-word" translate="no">
+    <span class="wrap-break-word">
       {linkText}
     </span>
   </a>

@@ -4,6 +4,8 @@ import { copyFromSection } from "../copy";
 const projectsKeys = [
   "heading",
   "watchVideo",
+  "repositoryLink",
+  "liveProjectLink",
 ] as const satisfies readonly (keyof ProjectsCopy)[];
 
 export const projectsCopy = copyFromSection<ProjectsCopy>(

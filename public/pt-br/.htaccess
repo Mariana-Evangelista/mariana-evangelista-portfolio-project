@@ -1,0 +1,2 @@
+# Serve the localized 404 for requests under /pt-br/.
+ErrorDocument 404 /pt-br/404/index.html

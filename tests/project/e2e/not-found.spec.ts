@@ -116,4 +116,26 @@ test.describe("not found", () => {
     expect(html).toContain('lang="en"');
     expect(html).toContain(notFoundCopy.en.title);
   });
+
+  test("serves the dedicated pt-BR 404 without the locale script", async ({
+    page,
+  }) => {
+    const response = await gotoPage(page, "/pt-br/404/");
+
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex,follow",
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      notFoundCopy["pt-BR"].title,
+    );
+    await expect(
+      page.getByRole("link", { name: notFoundCopy["pt-BR"].cta }),
+    ).toHaveAttribute("href", "/pt-br/");
+    await expect(
+      page.locator('script[src*="not-found-locale"]'),
+    ).toHaveCount(0);
+  });
 });
