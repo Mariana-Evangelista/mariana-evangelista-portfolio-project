@@ -17,6 +17,13 @@ test.describe("page metadata", () => {
     page,
   }) => {
     await expect(page).toHaveTitle(seo.title);
+    await expect(page).toHaveTitle(
+      "Mariana Evangelista | Software Developer & UI/UX Designer",
+    );
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+      "content",
+      "Mariana Evangelista",
+    );
 
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.translations["pt-BR"].title.length).toBeLessThanOrEqual(60);
@@ -146,6 +153,10 @@ test.describe("localized metadata", () => {
       ptBrUrl,
     );
     await expect(page).toHaveTitle(seo.translations["pt-BR"].title);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+      "content",
+      "Mariana Evangelista",
+    );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       "content",
       ptBrUrl,
@@ -192,6 +203,8 @@ test.describe("localized metadata", () => {
     ]);
     expect(entries[0].name).toBe("Mariana Evangelista");
     expect(entries[0].jobTitle).toBe("Software Developer | UI/UX Designer");
+    expect(entries[1].name).toBe("Mariana Evangelista");
+    expect(entries[2].name).toBe("Mariana Evangelista");
     expect(entries[0].knowsAbout).toEqual(
       expect.arrayContaining(["Astro", "Sanity", "Tailwind CSS", "Accessibility"]),
     );
@@ -270,5 +283,36 @@ test.describe("crawler files", () => {
       width: 1200,
       height: 630,
     });
+  });
+
+  test("publishes opaque gold app icons", async ({ request }) => {
+    const icons = [
+      { path: "/icon-192.png", size: 192 },
+      { path: "/icon-512.png", size: 512 },
+      { path: "/apple-touch-icon.png", size: 180 },
+    ];
+
+    for (const { path, size } of icons) {
+      const response = await request.get(path);
+      const image = PNG.sync.read(await response.body());
+
+      expect(response.status()).toBe(200);
+      expect({ width: image.width, height: image.height }).toEqual({
+        width: size,
+        height: size,
+      });
+
+      for (const [x, y] of [
+        [0, 0],
+        [size - 1, 0],
+        [0, size - 1],
+        [size - 1, size - 1],
+      ]) {
+        const index = (image.width * y + x) << 2;
+        expect(Array.from(image.data.subarray(index, index + 4))).toEqual([
+          204, 156, 51, 255,
+        ]);
+      }
+    }
   });
 });
