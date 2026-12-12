@@ -11,9 +11,9 @@ const webkitFontArgs = {
 };
 
 /*
- * The tablet project uses WebKit, which rejects Chromium-only font flags on
- * Linux. Keep the local Windows visual baselines stable, but launch WebKit
- * cleanly in CI, where the visual suite is skipped.
+ * The tablet project uses WebKit for the local Windows visual baselines, but
+ * CI runs the same viewport with Chromium to avoid WebKit timeouts on shared
+ * Linux runners. The visual suite still uses WebKit locally.
  */
 const tabletLaunchOptions = process.env.CI ? {} : webkitFontArgs;
 
@@ -59,6 +59,7 @@ export default defineConfig({
       name: "tablet",
       use: {
         ...devices["iPad (gen 7)"],
+        ...(process.env.CI ? { browserName: "chromium" } : {}),
         viewport: { width: 768, height: 1024 },
         ...tabletLaunchOptions,
       },
