@@ -41,9 +41,6 @@ if (isPortuguese) {
   }
 
   document.querySelectorAll("[data-not-found-scope]").forEach((element) => {
-    element.classList.toggle(
-      "hidden",
-      element.dataset.notFoundScope !== "pt-BR",
-    );
+    element.hidden = element.dataset.notFoundScope !== "pt-BR";
   });
 }

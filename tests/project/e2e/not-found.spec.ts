@@ -36,6 +36,12 @@ test.describe("not found", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator('[data-not-found-scope="en"]')).toBeVisible();
     await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeHidden();
+    await expect(
+      page.locator('[data-not-found-scope="pt-BR"]'),
+    ).toHaveAttribute("hidden", "");
+    await expect(
+      page.locator('[data-not-found-scope="en"]'),
+    ).not.toHaveAttribute("hidden", "");
     await expectCenteredScope(page, "en");
     expect(await page.title()).toContain(notFoundCopy.en.title);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
@@ -74,6 +80,12 @@ test.describe("not found", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('[data-not-found-scope="pt-BR"]')).toBeVisible();
     await expect(page.locator('[data-not-found-scope="en"]')).toBeHidden();
+    await expect(
+      page.locator('[data-not-found-scope="en"]'),
+    ).toHaveAttribute("hidden", "");
+    await expect(
+      page.locator('[data-not-found-scope="pt-BR"]'),
+    ).not.toHaveAttribute("hidden", "");
     await expectCenteredScope(page, "pt-BR");
     expect(await page.title()).toContain(notFoundCopy["pt-BR"].title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
