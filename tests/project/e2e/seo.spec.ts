@@ -18,7 +18,7 @@ test.describe("page metadata", () => {
   }) => {
     await expect(page).toHaveTitle(seo.title);
     await expect(page).toHaveTitle(
-      "Mariana Evangelista | Software Developer & UI/UX Designer",
+      "Mariana Evangelista - Software Developer & UI/UX Designer",
     );
     await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
       "content",
@@ -27,7 +27,9 @@ test.describe("page metadata", () => {
 
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.translations["pt-BR"].title.length).toBeLessThanOrEqual(60);
-    expect(seo.translations["pt-BR"].title).toBe(seo.title);
+    expect(seo.translations["pt-BR"].title).toBe(
+      "Mariana Evangelista - Desenvolvedora de Software e UI/UX",
+    );
 
     expect(seo.description.length).toBeGreaterThanOrEqual(150);
     expect(seo.description.length).toBeLessThanOrEqual(160);
