@@ -1,5 +1,22 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const webkitFontArgs = {
+  launchOptions: {
+    args: [
+      "--font-render-hinting=none",
+      "--disable-font-subpixel-positioning",
+      "--disable-lcd-text",
+    ],
+  },
+};
+
+/*
+ * The tablet project uses WebKit, which rejects Chromium-only font flags on
+ * Linux. Keep the local Windows visual baselines stable, but launch WebKit
+ * cleanly in CI, where the visual suite is skipped.
+ */
+const tabletLaunchOptions = process.env.CI ? {} : webkitFontArgs;
+
 export default defineConfig({
   testDir: "./tests/project",
   testMatch: /.*\.spec\.ts$/,
@@ -41,15 +58,9 @@ export default defineConfig({
     {
       name: "tablet",
       use: {
-        ...devices["iPad (gen 7)"] ,
+        ...devices["iPad (gen 7)"],
         viewport: { width: 768, height: 1024 },
-        launchOptions: {
-          args: [
-            "--font-render-hinting=none",
-            "--disable-font-subpixel-positioning",
-            "--disable-lcd-text",
-          ],
-        },
+        ...tabletLaunchOptions,
       },
     },
     {
