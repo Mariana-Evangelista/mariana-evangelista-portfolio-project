@@ -54,6 +54,31 @@ const records = projectsData as unknown as Record<Locale, ProjectRecord[]>;
 
 const hostOf = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
 
+const linkAction = (locale: Locale, type: string): string => {
+  const normalized = type.trim().toLowerCase();
+
+  if (normalized === "github") return projectsCopy[locale].repositoryLink;
+  if (
+    normalized === "website" ||
+    normalized === "site" ||
+    normalized === "demo"
+  ) {
+    return projectsCopy[locale].liveProjectLink;
+  }
+
+  return "";
+};
+
+const linkTextFor = (locale: Locale, link: ProjectLinkRecord): string => {
+  const action = linkAction(locale, link.type);
+
+  if (action) {
+    return link.label ? `${action} (${link.label})` : action;
+  }
+
+  return link.label ?? hostOf(link.url);
+};
+
 const caseStudyChars = (project: ProjectRecord): number =>
   [
     project.title,
@@ -146,18 +171,33 @@ test.describe("projects", () => {
 
         await expect(anchor).toHaveAttribute("href", link.url);
         await expect(anchor).toHaveAttribute("data-project-link", link.type);
-        const linkHost = hostOf(link.url);
-        const linkText = link.label ?? linkHost;
+        const linkText = linkTextFor("en", link);
 
-        await expect(anchor).toHaveAttribute(
-          "aria-label",
-          `${link.label ?? link.type}: ${linkHost}`,
-        );
+        await expect(anchor).toHaveAttribute("aria-label", linkText);
         await expect(anchor).toContainText(linkText);
         await expect(
           anchor.locator(`[data-link-icon="${link.type}"] svg`),
           `link ${index + 1} of "${project.id}" should render its icon`,
         ).toHaveCount(1);
+      }
+    }
+  });
+
+  test("localizes the project link actions", async ({ page }) => {
+    await gotoPage(page, "/pt-br/");
+
+    for (const project of records["pt-BR"]) {
+      const card = page.locator(`[data-project-id="${project.id}"]`);
+      const links = card.locator("a[data-project-link]");
+
+      await expect(links).toHaveCount(project.links.length);
+
+      for (const [index, link] of project.links.entries()) {
+        const anchor = links.nth(index);
+        const linkText = linkTextFor("pt-BR", link);
+
+        await expect(anchor).toHaveAttribute("aria-label", linkText);
+        await expect(anchor).toContainText(linkText);
       }
     }
   });

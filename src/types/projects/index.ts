@@ -4,6 +4,8 @@ import type { LocalizedText } from "../i18n";
 export interface ProjectsCopy {
   heading: string;
   watchVideo: string;
+  repositoryLink: string;
+  liveProjectLink: string;
 }
 
 export interface ProjectLinkRecord {

@@ -99,11 +99,15 @@
     "projects": {
       "en": {
         "heading": "Projects",
-        "watchVideo": "Watch video"
+        "watchVideo": "Watch video",
+        "repositoryLink": "View Repository",
+        "liveProjectLink": "View Live Project"
       },
       "pt-BR": {
         "heading": "Projetos",
-        "watchVideo": "Assistir vídeo"
+        "watchVideo": "Assistir vídeo",
+        "repositoryLink": "Acessar Repositório",
+        "liveProjectLink": "Acessar Projeto Online"
       }
     },
     "contact-me": {
