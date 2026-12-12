@@ -9,6 +9,7 @@ test.describe("static hosting artifacts", () => {
     expect(existsSync(resolve("dist/index.html"))).toBe(true);
     expect(existsSync(resolve("dist/pt-br/index.html"))).toBe(true);
     expect(existsSync(resolve("dist/404.html"))).toBe(true);
+    expect(existsSync(resolve("dist/pt-br/404/index.html"))).toBe(true);
     expect(existsSync(resolve("dist/scripts/not-found-locale.js"))).toBe(true);
     expect(existsSync(resolve("dist/server/entry.mjs"))).toBe(false);
   });
@@ -32,8 +33,12 @@ test.describe("static hosting artifacts", () => {
 
   test("keeps the hosting redirects, cache, and security rules", () => {
     const htaccess = read("dist/.htaccess");
+    const ptHtaccess = read("dist/pt-br/.htaccess");
 
     expect(htaccess).toContain("ErrorDocument 404 /404.html");
+    expect(ptHtaccess).toContain(
+      "ErrorDocument 404 /pt-br/404/index.html",
+    );
     expect(htaccess).toContain("RedirectMatch 301 ^/pt-br$ /pt-br/");
     expect(htaccess).toContain('X-Content-Type-Options "nosniff"');
     expect(htaccess).toContain('X-Frame-Options "DENY"');
