@@ -20,7 +20,7 @@ test.describe("CI workflow", () => {
     expect(workflow).toContain("npm run typecheck");
     expect(workflow).toContain("npm run build");
     expect(workflow).toContain(
-      "npx playwright install --with-deps chromium webkit",
+      "npx playwright install --with-deps chromium",
     );
     expect(workflow).toContain("npm run test:e2e:ci");
   });
