@@ -1,18 +1,18 @@
 <div align="center">
 
-# Mariana Evangelista — Portfólio
+# Mariana Evangelista — Portfolio
 
-**Portfólio bilíngue de desenvolvimento de software e design UI/UX.**
+**Bilingual portfolio for software development and UI/UX design.**
 
-O site reúne minha apresentação profissional, serviços, projetos e canais de contato. Este README documenta principalmente as decisões de implementação que sustentam a experiência.
+The site brings together my professional introduction, services, projects, and contact channels. This README mainly documents the implementation decisions behind the experience.
 
-**[Acesse o site](https://mevangelista.com)**
+**[Visit the site](https://mevangelista.com)**
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-testes_E2E-2EAD33?logo=playwright&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-E2E_tests-2EAD33?logo=playwright&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white)
 
 <img width="1920" height="1080" alt="mevangelista-banner" src="https://github.com/user-attachments/assets/b02c79fa-6704-4849-95b6-676224b05860" />
@@ -22,123 +22,123 @@ O site reúne minha apresentação profissional, serviços, projetos e canais de
 
 ---
 
-## Visão geral
+## Overview
 
-O portfólio é um site estático construído com Astro. Ele tem duas versões localizadas — inglês em `/` e português brasileiro em `/pt-br/` — e usa componentes React apenas onde há interação no navegador. A estrutura separa conteúdo, rotas, componentes visuais e metadados, permitindo evoluir cada parte sem concentrar a lógica em uma única página.
+The portfolio is a static site built with Astro. It has two localized versions — English at `/` and Brazilian Portuguese at `/pt-br/` — and uses React components only where browser interaction is needed. The structure separates content, routes, visual components, and metadata, so each part can evolve without concentrating logic in a single page.
 
-## Decisões de arquitetura
+## Architecture decisions
 
-| Necessidade | Decisão | Como foi aplicada |
+| Need | Decision | How it was applied |
 | --- | --- | --- |
-| Entregar páginas rápidas e simples de hospedar | Renderização estática com Astro | As rotas são geradas para `/` e `/pt-br/`; JavaScript de cliente fica restrito às interações que precisam dele. |
-| Manter texto separado da apresentação | Conteúdo em arquivos de dados | `src/static-data/copy.json` concentra textos de interface por seção e idioma; `projects.json` guarda conteúdo localizado dos projetos. |
-| Detectar erros de conteúdo cedo | Leitura tipada e validação explícita | Os leitores de copy exigem valores não vazios em ambos os idiomas e interrompem a geração quando falta conteúdo esperado. |
-| Localizar sem duplicar páginas e componentes | Rotas e seleção de idioma explícitas | Um mesmo conjunto de componentes recebe o locale da rota e resolve textos, navegação e metadados correspondentes. |
-| Evitar carregar mídia pesada antes da interação | Carregamento sob demanda | Imagens de projetos e posters usam carregamento lazy; os vídeos começam com `preload="none"` e só recebem a origem quando a pessoa aciona a reprodução. |
-| Verificar comportamento em diferentes telas | Testes E2E e visuais com viewports definidos | Playwright cobre desktop, tablet e mobile, com verificações de navegação, conteúdo, responsividade, SEO e screenshots. |
+| Deliver fast pages that are simple to host | Static rendering with Astro | Routes are generated for `/` and `/pt-br/`; client-side JavaScript is restricted to the interactions that need it. |
+| Keep text separate from presentation | Content in data files | `src/static-data/copy.json` holds interface text by section and language; `projects.json` stores localized project content. |
+| Catch content errors early | Typed reading and explicit validation | The copy readers require non-empty values in both languages and halt generation when expected content is missing. |
+| Localize without duplicating pages and components | Explicit routes and language selection | The same set of components receives the route's locale and resolves the corresponding text, navigation, and metadata. |
+| Avoid loading heavy media before interaction | On-demand loading | Project images and posters use lazy loading; videos start with `preload="none"` and only receive their source when the user triggers playback. |
+| Verify behavior across screen sizes | E2E and visual tests with defined viewports | Playwright covers desktop, tablet, and mobile, with checks for navigation, content, responsiveness, SEO, and screenshots. |
 
-## Conteúdo e copy
+## Content and copy
 
-Os textos da interface são organizados em `src/static-data/copy.json`, agrupados por seção e locale (`en` e `pt-BR`). Os módulos em `src/i18n/sections/` descrevem os campos esperados para cada seção. `src/i18n/copy.ts` centraliza a leitura e valida que os campos sejam strings preenchidas ou listas de strings não vazias.
+Interface text is organized in `src/static-data/copy.json`, grouped by section and locale (`en` and `pt-BR`). The modules in `src/i18n/sections/` describe the fields expected for each section. `src/i18n/copy.ts` centralizes reading and validates that fields are non-empty strings or lists of non-empty strings.
 
-Os dados dos projetos ficam separados em `src/static-data/projects.json`. Descrições, tags, links, vídeos, textos alternativos e blocos de estudos de caso são tratados como dados, não como marcação embutida nos componentes. A montagem dos cartões em `src/components/projects/utils/entries.ts` associa os dados ao idioma e verifica correspondência entre entradas localizadas.
+Project data is kept separately in `src/static-data/projects.json`. Descriptions, tags, links, videos, alternative texts, and case study blocks are treated as data, not as markup embedded in components. The assembly of project cards in `src/components/projects/utils/entries.ts` associates the data with the language and checks that localized entries match.
 
-Essa separação torna copy e interface mais fáceis de revisar. Conteúdo ausente ou incompleto pode ser identificado durante o desenvolvimento ou build, em vez de resultar silenciosamente em uma seção vazia.
+This separation makes copy and interface easier to review. Missing or incomplete content can be identified during development or build, instead of silently resulting in an empty section.
 
-## Internacionalização
+## Internationalization
 
-O site possui inglês (`en`) e português brasileiro (`pt-BR`). O idioma padrão fica em `/`; a versão pt-BR usa `/pt-br/`. `src/i18n/routing.ts` centraliza o mapeamento entre locale e caminho, e as páginas passam o idioma ao layout antes da renderização.
+The site is available in English (`en`) and Brazilian Portuguese (`pt-BR`). The default language lives at `/`; the pt-BR version uses `/pt-br/`. `src/i18n/routing.ts` centralizes the mapping between locale and path, and pages pass the language to the layout before rendering.
 
-A seleção do idioma troca entre as rotas correspondentes. A preferência também é gravada em um cookie, mas não determina o idioma da resposta: o caminho acessado controla o conteúdo. Assim, `/` continua em inglês independentemente da preferência do navegador, e `/pt-br/` continua em português.
+Language selection switches between the corresponding routes. The preference is also stored in a cookie, but it does not determine the response language: the requested path controls the content. This way, `/` stays in English regardless of the browser's preference, and `/pt-br/` stays in Portuguese.
 
-Essa regra é testada em `tests/project/e2e/locale-resolution.spec.ts`. O `lang` do elemento HTML, a navegação localizada e as versões alternativas para mecanismos de busca são derivados do locale da página.
+This rule is tested in `tests/project/e2e/locale-resolution.spec.ts`. The HTML element's `lang`, the localized navigation, and the alternate versions for search engines are all derived from the page's locale.
 
-## SEO técnico
+## Technical SEO
 
-A implementação concentra os metadados em `src/components/seo/SeoHead.astro`, incluído pelo layout compartilhado. A configuração localizada define title e description; cada página recebe canonical, metadados Open Graph e Twitter Card, além de links `hreflang` para inglês, pt-BR e `x-default`.
+The implementation centralizes metadata in `src/components/seo/SeoHead.astro`, included by the shared layout. The localized configuration defines the title and description; each page receives a canonical URL, Open Graph and Twitter Card metadata, as well as `hreflang` links for English, pt-BR, and `x-default`.
 
-O componente também gera JSON-LD para `Person`, `WebSite`, `ProfilePage`, lista de projetos e catálogo de serviços. O conteúdo estruturado é serializado por uma função que escapa caracteres especiais antes de inseri-lo no HTML.
+The component also generates JSON-LD for `Person`, `WebSite`, `ProfilePage`, the project list, and the service catalog. The structured content is serialized by a function that escapes special characters before inserting it into the HTML.
 
-`src/pages/sitemap.xml.ts` gera as URLs localizadas e seus alternates. `src/pages/robots.txt.ts` publica as regras de rastreamento e a URL do sitemap. Um teste dedicado verifica metadados, canonical, hreflang, JSON-LD, sitemap, robots, manifest e recursos relacionados em `tests/project/e2e/seo.spec.ts`.
+`src/pages/sitemap.xml.ts` generates the localized URLs and their alternates. `src/pages/robots.txt.ts` publishes the crawling rules and the sitemap URL. A dedicated test checks metadata, canonical, hreflang, JSON-LD, sitemap, robots, manifest, and related resources in `tests/project/e2e/seo.spec.ts`.
 
-## Imagens e vídeos
+## Images and videos
 
-Os assets são versionados localmente em `src/assets/`. Componentes que exibem imagens usam o componente `Image` de `astro:assets`. Imagens dos cartões de projeto e posters usam `loading="lazy"` e `decoding="async"`, com texto alternativo para as imagens de conteúdo e `alt` vazio quando a imagem é decorativa.
+Assets are versioned locally in `src/assets/`. Components that display images use the `Image` component from `astro:assets`. Project card images and posters use `loading="lazy"` and `decoding="async"`, with alternative text for content images and an empty `alt` when the image is decorative.
 
-As ilustrações responsivas usam layouts constrained e atributos `sizes` nos componentes correspondentes. A apresentação de projetos mantém uma proporção de mídia estável para organizar imagens e vídeos nos cartões.
+Responsive illustrations use constrained layouts and `sizes` attributes in the corresponding components. The project presentation keeps a stable media aspect ratio to organize images and videos within the cards.
 
-Os vídeos de projeto começam sem fonte anexada ao elemento `<video>` e com `preload="none"`. O poster funciona como prévia; ao acionar a reprodução, o script `src/components/projects/scripts/project-video.ts` atribui a URL do vídeo, ativa o carregamento e mostra os controles nativos. Isso evita baixar os arquivos de vídeo antes de uma intenção explícita de assistir.
+Project videos start with no source attached to the `<video>` element and with `preload="none"`. The poster works as a preview; when playback is triggered, the script `src/components/projects/scripts/project-video.ts` assigns the video URL, enables loading, and shows the native controls. This avoids downloading video files before an explicit intent to watch.
 
-## Testes e qualidade
+## Testing and quality
 
-A suíte Playwright cobre comportamento das seções, navegação e menu móvel, seleção de idioma, rotas de erro, presença de metadados, verificações de acessibilidade implementadas no projeto e estabilidade do layout. Testes visuais mantêm snapshots de áreas principais em viewports de desktop, tablet e mobile.
+The Playwright suite covers section behavior, navigation and the mobile menu, language selection, error routes, metadata presence, accessibility checks implemented in the project, and layout stability. Visual tests keep snapshots of key areas across desktop, tablet, and mobile viewports.
 
-A configuração em `playwright.config.ts` define três projetos e usa o servidor de preview do Astro para testar a saída gerada. Os testes visuais têm comando próprio e não fazem parte da execução E2E do CI, que filtra os casos marcados como `@visual`.
+The configuration in `playwright.config.ts` defines three projects and uses Astro's preview server to test the generated output. Visual tests have their own command and are not part of the CI E2E run, which filters out cases tagged `@visual`.
 
-O workflow `.github/workflows/ci.yml` executa lint, verificação de tipos, build e testes E2E em pull requests e pushes para `master` e `develop`. Quando os testes falham, o relatório Playwright é publicado como artefato do workflow.
+The `.github/workflows/ci.yml` workflow runs lint, type checking, build, and E2E tests on pull requests and pushes to `master` and `develop`. When tests fail, the Playwright report is published as a workflow artifact.
 
-## Métricas Lighthouse e acessibilidade WCAG
+## Lighthouse metrics and WCAG accessibility
 
-Medição da página inicial em `https://mevangelista.com`, realizada em 12/12/2026 com Lighthouse 13.6.0, Chrome 159 e perfil Desktop emulado. As pontuações reportadas para mobile são iguais às de desktop.
+Measurement of the home page at `https://mevangelista.com`, taken on 12/12/2026 with Lighthouse 13.6.0, Chrome 159, and an emulated Desktop profile. The scores reported for mobile are the same as for desktop.
 
-| Lighthouse | Desktop emulado | Mobile |
+| Lighthouse | Emulated desktop | Mobile |
 | --- | --- | --- |
 | Performance | 100 | 100 |
-| Acessibilidade | 100 | 100 |
-| Boas práticas | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
 
 
 <img width="1917" height="928" alt="lightsouse-report" src="https://github.com/user-attachments/assets/a3a7f080-643f-4596-96bc-e50f6e5d53ed" />
 
-As métricas detalhadas abaixo são as exibidas no relatório Lighthouse recebido.
+The detailed metrics below are those shown in the Lighthouse report received.
 
-| Métrica de desempenho | Resultado |
+| Performance metric | Result |
 | --- | --- |
-| First Contentful Paint (FCP) | 0,3 s |
-| Largest Contentful Paint (LCP) | 0,3 s |
+| First Contentful Paint (FCP) | 0.3 s |
+| Largest Contentful Paint (LCP) | 0.3 s |
 | Total Blocking Time (TBT) | 0 ms |
 | Cumulative Layout Shift (CLS) | 0 |
-| Speed Index | 0,3 s |
+| Speed Index | 0.3 s |
 
-O relatório também apresenta **2/2 em Agentic Browsing**. Entre as oportunidades estimadas, aponta economia de 35 KiB com cache e 119 KiB na entrega de imagens.
+The report also shows **2/2 in Agentic Browsing**. Among the estimated opportunities, it points to savings of 35 KiB with caching and 119 KiB in image delivery.
 
-### Auditoria WCAG
+### WCAG audit
 
-A auditoria de acessibilidade reporta **100/100** e não identifica barreiras significativas. Todos os critérios WCAG A e AA avaliados passaram; o relatório registra um apontamento exclusivo de AAA e uma verificação manual de contraste.
+The accessibility audit reports **100/100** and identifies no significant barriers. All evaluated WCAG A and AA criteria passed; the report records one AAA-only finding and one manual contrast check.
 
-| Padrão | Aprovados | Reprovados |
+| Standard | Passed | Failed |
 | --- | --- | --- |
 | WCAG A | 7 | 0 |
 | WCAG AA | 11 | 0 |
 | WCAG AAA | 12 | 1 |
 | EN 301 549 | 10 | 0 |
 
-O apontamento AAA refere-se ao contraste do texto na seção de serviços: a ferramenta mediu 5:1, abaixo do alvo aprimorado de 7:1 exigido por AAA. Essa relação atende ao mínimo AA de 4,5:1 para texto normal. A escolha visual é mantida; o resultado não reprova os níveis A ou AA nem impede a leitura do conteúdo segundo os critérios avaliados.
+The AAA finding concerns the text contrast in the services section: the tool measured 5:1, below the enhanced 7:1 target required by AAA. This ratio meets the AA minimum of 4.5:1 for normal text. The visual choice is kept; the result does not fail levels A or AA, nor does it prevent reading the content under the evaluated criteria.
 
 <img width="967" height="946" alt="Captura de tela 2026-12-12 181720" src="https://github.com/user-attachments/assets/d46ddef8-06f5-4b28-9807-f0b3c1357807" />
 
 
 
-| Comando | Descrição |
+| Command | Description |
 | --- | --- |
-| `npm run lint` | Executa ESLint. |
-| `npm run typecheck` | Verifica tipos e componentes Astro. |
-| `npm run build` | Gera o site estático. |
-| `npm run test:e2e:ci` | Executa a suíte E2E sem os testes visuais. |
-| `npm run test:e2e:visual` | Executa os testes de regressão visual. |
-| `npm run test:e2e:visual:update` | Atualiza os snapshots visuais. |
+| `npm run lint` | Runs ESLint. |
+| `npm run typecheck` | Checks types and Astro components. |
+| `npm run build` | Generates the static site. |
+| `npm run test:e2e:ci` | Runs the E2E suite without the visual tests. |
+| `npm run test:e2e:visual` | Runs the visual regression tests. |
+| `npm run test:e2e:visual:update` | Updates the visual snapshots. |
 
 ## Stack
 
 **Framework:** Astro 7 · React 19 · TypeScript 6
-**Estilos:** Tailwind CSS 4
-**Testes:** Playwright
-**Qualidade e CI:** ESLint · Astro Check · GitHub Actions
+**Styles:** Tailwind CSS 4
+**Testing:** Playwright
+**Quality and CI:** ESLint · Astro Check · GitHub Actions
 
-## Executar localmente
+## Running locally
 
-**Requisitos:** Node.js `22.23.4` ou superior e npm.
+**Requirements:** Node.js `22.23.4` or higher and npm.
 
 ```bash
 git clone https://github.com/Mariana-Evangelista/mariana-evangelista-portfolio-project.git
@@ -147,38 +147,38 @@ npm install
 npm run dev
 ```
 
-Para executar os testes Playwright, gere primeiro o build; a configuração de testes inicia `astro preview`.
+To run the Playwright tests, build first; the test configuration starts `astro preview`.
 
 ```bash
 npm run build
 npm run test:e2e:ci
 ```
 
-## Estrutura do repositório
+## Repository structure
 
 ```
 src/
-├── assets/              # Imagens, ilustrações, posters e vídeos locais
-├── components/          # Seções, UI, SEO e comportamento interativo
-├── config/              # Configuração do site e metadados localizados
-├── i18n/                # Resolução de copy, rotas e locale
-├── layouts/             # Layouts compartilhados
-├── pages/               # Rotas em inglês e português
-├── static-data/         # Copy, configurações e dados de projetos
-├── styles/              # Estilos globais e tokens visuais
-└── types/               # Tipos de conteúdo e componentes
+├── assets/              # Local images, illustrations, posters, and videos
+├── components/          # Sections, UI, SEO, and interactive behavior
+├── config/              # Site configuration and localized metadata
+├── i18n/                # Copy resolution, routes, and locale
+├── layouts/             # Shared layouts
+├── pages/               # English and Portuguese routes
+├── static-data/         # Copy, settings, and project data
+├── styles/              # Global styles and visual tokens
+└── types/               # Content and component types
 
 tests/project/
-├── e2e/                 # Fluxos, conteúdo, SEO, acessibilidade e responsividade
-├── foundation/          # Verificações de tokens e estrutura
-└── visual/              # Testes e snapshots visuais
+├── e2e/                 # Flows, content, SEO, accessibility, and responsiveness
+├── foundation/          # Token and structure checks
+└── visual/              # Visual tests and snapshots
 
-.github/workflows/ci.yml # Verificações automatizadas no GitHub Actions
+.github/workflows/ci.yml # Automated checks on GitHub Actions
 ```
 
 ## Links
 
-- [Portfólio online](https://mevangelista.com)
+- [Live portfolio](https://mevangelista.com)
 
 - [GitHub](https://github.com/Mariana-Evangelista)
 
@@ -186,4 +186,4 @@ tests/project/
 
 - [Instagram](https://www.instagram.com/mevangelista.dev/)
 
-- [Contato por e-mail](mailto:marianadonascimentoevangelista@gmail.com)
+- [Contact by email](mailto:marianadonascimentoevangelista@gmail.com)
