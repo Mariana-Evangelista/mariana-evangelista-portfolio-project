@@ -157,7 +157,23 @@
     --torn-paper-surface: url(#torn-paper-footer-surface);
     --torn-paper-inset: 0.55rem;
     --torn-paper-footer-top: 1.5rem;
+    /*
+     * Keep the ragged fiber and surface gaps over the navy, exactly as before,
+     * while the footer's computed background stays paper for contrast checks.
+     * The paper backing starts below the deepest ragged gap.
+     */
+    --torn-paper-footer-paper-start: calc(
+      var(--torn-paper-footer-top) + var(--torn-paper-inset) + 1.5rem
+    );
     overflow: clip;
+    background-color: var(--paper-color);
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-surface-canvas) 0
+        var(--torn-paper-footer-paper-start),
+      transparent var(--torn-paper-footer-paper-start)
+    );
+    background-repeat: no-repeat;
   }
 
   .torn-paper--footer > .torn-paper__background::before {

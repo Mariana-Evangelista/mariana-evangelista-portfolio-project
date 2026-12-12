@@ -162,15 +162,11 @@ test.describe("global verification pass", () => {
             const color = parse(styles.backgroundColor);
 
             /*
-             * The services band paints a real paper background clipped to the
-             * inner surface. Other torn-paper elements still rely on their
-             * pseudo-element surface, so keep the paper fallback for them.
+             * Services, the footer, and any other torn-paper block that paints
+             * a real background resolve that colour. Elements that only draw
+             * their surface with pseudo-elements keep the paper fallback.
              */
-            if (
-              color &&
-              color.alpha > 0 &&
-              styles.backgroundClip === "content-box"
-            ) {
+            if (color && color.alpha > 0) {
               return blend(color, accumulated);
             }
 
