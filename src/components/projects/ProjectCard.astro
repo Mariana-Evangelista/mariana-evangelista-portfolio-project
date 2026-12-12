@@ -60,7 +60,7 @@ const sectionLabelClass =
       {project.tags.map((tag) => (
         <li
           data-project-tag
-          class="rounded-full bg-technology-primary px-2 py-1 font-body text-xs leading-none text-surface-canvas"
+          class="rounded-full bg-action-primary px-2 py-1 font-body text-xs leading-none text-surface-canvas"
         >
           <span translate="no" {...tag.attrs}>
             {tag.text}
@@ -77,7 +77,7 @@ const sectionLabelClass =
 
     <ul class="mt-2 flex flex-col gap-1">
       {project.links.map((link) => (
-        <ProjectLink link={link} />
+        <ProjectLink link={link} projectTitle={project.title.text} />
       ))}
     </ul>
 

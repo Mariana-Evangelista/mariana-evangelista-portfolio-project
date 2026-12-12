@@ -3,7 +3,7 @@ import type { ProjectLinkProps } from "../../types/projects";
 import { getPageLocale, projectsCopy } from "../../i18n";
 import { projectLinkIcon } from "./utils/link-icons";
 
-const { link } = Astro.props as ProjectLinkProps;
+const { link, projectTitle } = Astro.props as ProjectLinkProps;
 const locale = getPageLocale(Astro);
 const copy = projectsCopy[locale];
 const LinkIcon = projectLinkIcon(link.type);
@@ -21,12 +21,15 @@ const linkText = actionLabel
     ? `${actionLabel} (${link.label})`
     : actionLabel
   : (link.label ?? link.host);
+const linkLabel = projectTitle
+  ? `${linkText} — ${projectTitle}`
+  : linkText;
 ---
 
 <li>
   <a
     href={link.url}
-    aria-label={linkText}
+    aria-label={linkLabel}
     data-project-link={link.type}
     target="_blank"
     class="inline-flex min-w-0 items-center gap-2 font-body text-sm leading-snug text-content-primary underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:decoration-action-hover focus-visible:text-action-hover focus-visible:decoration-action-hover sm:text-base"

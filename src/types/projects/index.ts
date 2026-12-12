@@ -127,6 +127,7 @@ export interface ProjectCardProps {
 
 export interface ProjectLinkProps {
   link: ProjectLinkEntry;
+  projectTitle?: string;
 }
 
 export interface ProjectsListProps {

@@ -79,6 +79,40 @@ const linkTextFor = (locale: Locale, link: ProjectLinkRecord): string => {
   return link.label ?? hostOf(link.url);
 };
 
+const linkLabelFor = (
+  locale: Locale,
+  project: ProjectRecord,
+  link: ProjectLinkRecord,
+): string => `${linkTextFor(locale, link)} — ${project.title}`;
+
+const rgbChannels = (value: string): [number, number, number] => {
+  const match = value.match(/rgba?\(([^)]+)\)/);
+
+  if (!match) throw new Error(`Unsupported color value: ${value}`);
+
+  const [red, green, blue] = match[1].split(",").map(Number);
+
+  return [red, green, blue];
+};
+
+const contrastRatio = (first: string, second: string): number => {
+  const luminance = (value: string) => {
+    const [red, green, blue] = rgbChannels(value).map((channel) => {
+      const normalized = channel / 255;
+      return normalized <= 0.03928
+        ? normalized / 12.92
+        : ((normalized + 0.055) / 1.055) ** 2.4;
+    });
+
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  };
+
+  const light = luminance(first);
+  const dark = luminance(second);
+
+  return (Math.max(light, dark) + 0.05) / (Math.min(light, dark) + 0.05);
+};
+
 const caseStudyChars = (project: ProjectRecord): number =>
   [
     project.title,
@@ -159,6 +193,29 @@ test.describe("projects", () => {
     }
   });
 
+  test("paints every chip gold with AAA contrast", async ({ page }) => {
+    const chips = page.locator("[data-project-tag]");
+
+    await expect(chips).not.toHaveCount(0);
+
+    const count = await chips.count();
+
+    for (let index = 0; index < count; index += 1) {
+      const styles = await chips.nth(index).evaluate((element) => {
+        const computed = getComputedStyle(element);
+
+        return { background: computed.backgroundColor, color: computed.color };
+      });
+
+      expect(styles.background).toBe("rgb(204, 156, 51)");
+      expect(styles.color).toBe("rgb(1, 21, 38)");
+      expect(
+        contrastRatio(styles.color, styles.background),
+        `chip ${index + 1} contrast`,
+      ).toBeGreaterThanOrEqual(7);
+    }
+  });
+
   test("renders one icon and one destination per link", async ({ page }) => {
     for (const project of records.en) {
       const card = page.locator(`[data-project-id="${project.id}"]`);
@@ -173,7 +230,10 @@ test.describe("projects", () => {
         await expect(anchor).toHaveAttribute("data-project-link", link.type);
         const linkText = linkTextFor("en", link);
 
-        await expect(anchor).toHaveAttribute("aria-label", linkText);
+        await expect(anchor).toHaveAttribute(
+          "aria-label",
+          linkLabelFor("en", project, link),
+        );
         await expect(anchor).toContainText(linkText);
         await expect(
           anchor.locator(`[data-link-icon="${link.type}"] svg`),
@@ -196,7 +256,10 @@ test.describe("projects", () => {
         const anchor = links.nth(index);
         const linkText = linkTextFor("pt-BR", link);
 
-        await expect(anchor).toHaveAttribute("aria-label", linkText);
+        await expect(anchor).toHaveAttribute(
+          "aria-label",
+          linkLabelFor("pt-BR", project, link),
+        );
         await expect(anchor).toContainText(linkText);
       }
     }
