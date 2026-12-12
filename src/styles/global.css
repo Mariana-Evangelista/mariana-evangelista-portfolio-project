@@ -252,8 +252,13 @@
 
   @media (min-width: 40rem) {
     .torn-paper--band {
-      /* A real background lets automated contrast checks resolve the paper layer. */
-      background-color: var(--paper-edge);
+      /*
+       * Paint a real paper background so automated contrast checks can resolve
+       * the text surface. background-clip keeps the torn fiber edge transparent.
+       */
+      background-color: var(--paper-color);
+      background-clip: content-box;
+      padding-inline: var(--torn-paper-inset);
     }
 
     .torn-paper--card {
@@ -334,5 +339,28 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/*
+ * Unlayered so it wins over the Tailwind width/margin utilities on the list.
+ * The band padding insets the real paper background; this keeps the grid at
+ * its original width and centring at every viewport.
+ */
+@media (min-width: 40rem) {
+  .torn-paper--band > ul {
+    width: min(
+      calc(100% + 2 * var(--torn-paper-inset)),
+      var(--container-content)
+    );
+    margin-inline: calc(
+      (
+          100% -
+            min(
+              100% + 2 * var(--torn-paper-inset),
+              var(--container-content)
+            )
+        ) / 2
+    );
   }
 }

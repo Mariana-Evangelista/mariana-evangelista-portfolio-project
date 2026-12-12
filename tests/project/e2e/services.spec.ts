@@ -146,7 +146,33 @@ test.describe("services", () => {
 
       await expect(band).toHaveCSS(
         "background-color",
-        hexToRgb(colors["paper-fiber"]),
+        hexToRgb(colors["paper-surface"]),
+      );
+
+      const bandLayout = await band.evaluate((element) => {
+        const style = window.getComputedStyle(element);
+
+        return {
+          backgroundClip: style.backgroundClip,
+          paddingLeft: style.paddingLeft,
+          paddingRight: style.paddingRight,
+        };
+      });
+
+      expect(bandLayout.backgroundClip).toBe("content-box");
+      expect(Number.parseFloat(bandLayout.paddingLeft)).toBeGreaterThan(0);
+      expect(bandLayout.paddingLeft).toBe(bandLayout.paddingRight);
+
+      const bandBox = await boxOf(band);
+      const listBox = await boxOf(band.locator(":scope > ul"));
+
+      expect(listBox.width).toBeCloseTo(
+        Math.min(bandBox.width, 1440),
+        0,
+      );
+      expect(listBox.x - bandBox.x).toBeCloseTo(
+        (bandBox.width - listBox.width) / 2,
+        0,
       );
     } else {
       await expect(
