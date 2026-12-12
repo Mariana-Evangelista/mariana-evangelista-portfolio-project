@@ -158,6 +158,22 @@ test.describe("global verification pass", () => {
         while (node) {
 
           if (node.classList.contains("torn-paper")) {
+            const styles = getComputedStyle(node);
+            const color = parse(styles.backgroundColor);
+
+            /*
+             * The services band paints a real paper background clipped to the
+             * inner surface. Other torn-paper elements still rely on their
+             * pseudo-element surface, so keep the paper fallback for them.
+             */
+            if (
+              color &&
+              color.alpha > 0 &&
+              styles.backgroundClip === "content-box"
+            ) {
+              return blend(color, accumulated);
+            }
+
             return blend(paper, accumulated);
           }
 
