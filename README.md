@@ -6,7 +6,7 @@
 
 The site brings together my professional introduction, services, projects, and contact channels. This README mainly documents the implementation decisions behind the experience.
 
-**[Visit the site](https://mevangelista.com)**
+**[Visit the site](https://mevangelista.com/)**
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
